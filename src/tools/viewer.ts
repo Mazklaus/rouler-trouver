@@ -198,7 +198,7 @@ async function start(): Promise<void> {
     const t = ms / 1000;
     controls.update();
     lighting.update(controls.target, t);
-    view.update(t, camera);
+    view.update(t, camera, controls.target, 1 / 60);
     renderer.render(scene, camera);
     labelRenderer.render(scene, camera);
   });
