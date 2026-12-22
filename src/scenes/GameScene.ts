@@ -7,6 +7,7 @@ import { createLighting, applyAtticBackground, type AtticLighting } from '../art
 import { applyWake } from '../art/materials';
 import { loadSettings } from '../game/cameraSettings';
 import { BALL } from '../game/control';
+import { ENDING, endingFrame, steerToward } from '../game/ending';
 import { emptyFrame, type InputFrame } from '../game/input';
 import type { EventBus } from '../game/events';
 import type { Progress } from '../game/progress';
@@ -31,6 +32,8 @@ function settingsStore(): Storage | undefined {
 }
 /** Délai après une arrivée pendant lequel les portails sont ignorés (évite l'aller-retour immédiat). */
 const PORTAL_COOLDOWN = 0.75;
+/** Fin atteinte hors du Plancher : on laisse le « +1 secret » se jouer, puis on part vers la trappe. */
+const ENDING_TRAVEL_DELAY = 1.6;
 
 export class GameScene {
   private readonly scene = new THREE.Scene();
@@ -52,6 +55,11 @@ export class GameScene {
   private portalCooldown = 0;
   private lockedPortalShown: string | null = null;
   private endingSent: boolean;
+  /** Séquence de fin en cours (t en s), ou départ vers la trappe en attente (travel en s). */
+  private ending: { t: number } | null = null;
+  private endingTravel: number | null = null;
+  /** Bouli est sur la trappe fermée (l'étiquette ne s'affiche qu'une fois par passage). */
+  private onTrapdoor = false;
 
   constructor(
     private readonly renderer: THREE.WebGLRenderer,
@@ -105,6 +113,7 @@ export class GameScene {
     this.meches = new MecheAnimator(this.view.meches, (position) => this.bus.emit('meche:click', { position }));
     this.nookWake = new NookWake(zone, this.view.root, (n) => this.foundInNook(n), this.progress.wake(zone.id) >= 1);
     this.applyWakes();
+    if (this.endingSent && !this.ending) this.view.setTrapdoorOpen(1);
 
     this.bouli.position.set(at.x, at.y, at.z);
     this.rig.snapTo(this.bouli.position);
@@ -128,6 +137,8 @@ export class GameScene {
   /** Appelée à chaque image avec le temps écoulé en secondes. */
   update(dt: number): void {
     this.input = this.controls.poll(dt);
+    // Pendant la séquence de fin, le joueur regarde : ni carnet, ni saut, ni caméra.
+    if (this.ending) this.input = emptyFrame();
     if (this.input.notebook) this.setPaused(!this.paused);
     // En pause, les menus sont pilotés par l'UI (src/ui/UiInput.ts).
     else if (!this.paused && this.input.jump) this.jumpQueued = true;
@@ -139,6 +150,7 @@ export class GameScene {
         if (this.fixedStep()) return; // changement de zone : on reprend à l'image suivante
       }
       this.elapsed += dt;
+      this.updateEnding(dt);
       const p = this.world.position;
       const v = this.world.velocity;
       this.bus.emit('ball:roll', { speed: Math.hypot(v.x, v.y, v.z), surface: this.world.surface, position: p });
@@ -159,6 +171,7 @@ export class GameScene {
 
   /** Un pas de simulation. Renvoie vrai si la zone a changé. */
   private fixedStep(): boolean {
+    if (this.ending) return this.endingStep();
     const events = this.world.step({ move: this.input.move, jump: this.jumpQueued, cameraYaw: this.rig.yaw });
     this.jumpQueued = false;
     const p = this.world.position;
@@ -200,10 +213,14 @@ export class GameScene {
       for (const z of unlocked) this.bus.emit('zone:unlocked', { zone: z });
       if (unlocked.length) this.syncView();
       if (!this.endingSent && this.progress.totalFound >= ENDING_AT) {
-        this.endingSent = true;
-        this.bus.emit('ending', { totalFound: this.progress.totalFound });
+        this.playEnding();
       }
     }
+
+    const trap = this.zone.trapdoor;
+    const onTrap = !!trap && !this.endingSent && inBox({ ...trap.position, y: trap.position.y + 0.5 }, { x: 2.4, y: 1, z: 2.4 }, p);
+    if (onTrap && !this.onTrapdoor) this.bus.emit('trapdoor:near', {});
+    this.onTrapdoor = onTrap;
 
     this.portalCooldown -= FIXED_DT;
     const portal = this.zone.portals.find((q) => inBox(q.center, q.size, p));
@@ -219,6 +236,68 @@ export class GameScene {
         this.bus.emit('portal:locked', { zone: target, missing: target.unlockAt - this.progress.totalFound });
       }
     }
+    return false;
+  }
+
+  /** Rejoue la fin douce comme au 45e secret (paramètre de test ?fin), sans modifier la sauvegarde. */
+  playEnding(): void {
+    if (this.ending || this.endingTravel !== null) return;
+    this.endingSent = true;
+    this.bus.emit('ending', { totalFound: this.progress.totalFound });
+    if (this.zone.trapdoor) this.startEnding();
+    else this.endingTravel = ENDING_TRAVEL_DELAY;
+  }
+
+  /** Fin douce, sur place : Mèche éclaire la trappe et la caméra s'y tourne. */
+  private startEnding(): void {
+    const trap = this.zone.trapdoor!;
+    this.ending = { t: 0 };
+    this.controls.clear();
+    this.jumpQueued = false;
+    // Trop loin pour un court roulé (ou un meuble entre les deux) : on coupe vers le point d'arrivée de la trappe.
+    const p = this.world.position;
+    if (Math.hypot(p.x - trap.edge.x, p.z - trap.edge.z) > ENDING.reach) {
+      const at = this.zone.spawns[trap.spawn]!;
+      this.world.placeAt(at);
+      this.bouli.position.set(at.x, at.y, at.z);
+      this.rig.snapTo(this.bouli.position);
+    }
+    this.meches.spotlight(trap.position);
+    this.rig.panTo(new THREE.Vector3(trap.position.x, trap.position.y, trap.position.z));
+    this.view.setTrapdoorOpen(0);
+  }
+
+  private updateEnding(dt: number): void {
+    if (this.endingTravel !== null) {
+      this.endingTravel -= dt;
+      if (this.endingTravel <= 0) {
+        this.endingTravel = null;
+        const home = this.progress.zones.find((z) => z.trapdoor);
+        if (home) {
+          this.loadZone(home.id, home.trapdoor!.spawn);
+          this.startEnding();
+        }
+      }
+      return;
+    }
+    if (!this.ending) return;
+    this.ending.t += dt;
+    const f = endingFrame(this.ending.t);
+    this.view.setTrapdoorOpen(f.open);
+    if (f.phase === 'done') {
+      this.ending = null;
+      this.meches.spotlight(null);
+      this.view.setTrapdoorOpen(1);
+    }
+  }
+
+  /** Un pas de simulation pendant la séquence de fin : Bouli roule au bord de la lumière, puis tourne. */
+  private endingStep(): boolean {
+    const f = endingFrame(this.ending!.t);
+    const edge = this.zone.trapdoor!.edge;
+    const move = f.phase === 'roll' ? steerToward(this.world.position, edge) : { x: 0, y: 0 };
+    if (f.phase === 'spin') this.world.spin(ENDING.spinRate);
+    this.world.step({ move, jump: false, cameraYaw: 0 });
     return false;
   }
 

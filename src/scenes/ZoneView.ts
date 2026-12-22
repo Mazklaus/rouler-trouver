@@ -43,6 +43,8 @@ export class ZoneView {
   /** Indices posés sur les cachettes : visibles seulement près de Bouli, tant qu'il reste un secret dedans. */
   private readonly hints: { object: THREE.Object3D; center: Vec3; size: Vec3; active: boolean; fade: number }[] = [];
   private readonly portalObjects: { to: string; mesh: THREE.Mesh }[] = [];
+  /** Trappe de la fin douce, si la zone en a une. */
+  readonly trapdoor: THREE.Object3D | null = null;
   private readonly gated: { requires?: string; hiddenWhen?: string; object: THREE.Object3D }[] = [];
   /** Instances de Monsieur Mèche, avec leur recoin (animées par le Gameplay Programmer). */
   readonly meches: { nook: number; object: THREE.Object3D }[] = [];
@@ -95,6 +97,15 @@ export class ZoneView {
       this.occluders.push({ object: o, hideout: p.hideout });
     }
 
+    if (zone.trapdoor) {
+      // Trappe de la fin douce (src/art/fin.ts) : fermée tant que la fin n'est pas atteinte.
+      const t = createModel('trappe-fin');
+      set(t, zone.trapdoor.position);
+      rot(t, zone.trapdoor.rotation);
+      this.root.add(t);
+      this.trapdoor = t;
+    }
+
     for (const p of zone.portals) {
       if (p.model) {
         // Modèle d'art (porte-malle…) : son réveil suit la zone cible (applyWake(…, p.to)).
@@ -140,6 +151,12 @@ export class ZoneView {
   }
 
   /** Visibilité des secrets (trouvés, ou en attente d'un interrupteur) et état des portails/interrupteurs. */
+  /** Ouverture de la trappe de fin, de 0 (fermée) à 1 (entrouverte, lumière pleine). */
+  setTrapdoorOpen(k: number): void {
+    const setOpen = this.trapdoor?.userData.setOpen as ((k: number) => void) | undefined;
+    setOpen?.(k);
+  }
+
   /** Objet lié à un interrupteur : `requires` l'affiche, `hiddenWhen` le cache (voir sync). */
   private gate(g: { requires?: string; hiddenWhen?: string }, object: THREE.Object3D): void {
     if (!g.requires && !g.hiddenWhen) return;

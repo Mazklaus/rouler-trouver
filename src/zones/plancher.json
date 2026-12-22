@@ -33,10 +33,10 @@
       0.5,
       -7.5
     ],
-    "depuis-trappe": [
-      5,
+    "vers-trappe": [
+      1,
       0.5,
-      -5.5
+      -4.5
     ]
   },
   "blocks": [
@@ -635,21 +635,6 @@
         0,
         0
       ]
-    },
-    {
-      "to": "trappe",
-      "spawn": "depuis-plancher",
-      "center": [
-        3,
-        0.5,
-        -8
-      ],
-      "size": [
-        2,
-        1,
-        2
-      ],
-      "model": "trappe"
     }
   ],
   "switches": [],
@@ -700,5 +685,23 @@
         0
       ]
     }
-  ]
+  ],
+  "trapdoor": {
+    "position": [
+      3,
+      0,
+      -8
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "edge": [
+      3,
+      0.5,
+      -6.2
+    ],
+    "spawn": "vers-trappe"
+  }
 }

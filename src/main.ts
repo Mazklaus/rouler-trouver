@@ -74,6 +74,8 @@ async function start(): Promise<void> {
   installAudio(bus, () => scene!.camera, progress);
   scene = new GameScene(renderer, progress, bus);
   notebook.publishSettings();
+  // ?fin : rejoue la séquence de fin (test), sans toucher à la sauvegarde.
+  if (params.has('fin')) setTimeout(() => scene?.playEnding(), 1500);
   const resize = (): void => {
     const { clientWidth: w, clientHeight: h } = container;
     renderer.setSize(w, h);

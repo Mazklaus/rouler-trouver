@@ -15,7 +15,6 @@ export const EXPECTED_SECRETS: Readonly<Record<string, number>> = {
   jouets: 15,
   bureau: 15,
   etabli: 15,
-  trappe: 0,
 };
 
 /** Une région de 15 secrets = 3 recoins de 5. */

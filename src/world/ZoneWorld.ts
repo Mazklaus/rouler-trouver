@@ -163,6 +163,18 @@ export class ZoneWorld {
   }
 
   /** Active les blocs qui attendaient cet interrupteur. */
+  /** Pose Bouli immobile à `at` (séquence de fin). */
+  placeAt(at: Vec3): void {
+    this.ball.setTranslation({ x: at.x, y: at.y, z: at.z }, true);
+    this.ball.setLinvel({ x: 0, y: 0, z: 0 }, true);
+    this.ball.setAngvel({ x: 0, y: 0, z: 0 }, true);
+  }
+
+  /** Fait tourner Bouli sur lui-même autour de la verticale (séquence de fin), à appeler avant step. */
+  spin(rate: number): void {
+    this.ball.setAngvel({ x: 0, y: rate, z: 0 }, true);
+  }
+
   enableSwitch(id: string): void {
     this.switchesOn.add(id);
     for (const g of this.gated) if (g.requires === id || g.hiddenWhen === id) this.applyGate(g);

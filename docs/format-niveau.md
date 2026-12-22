@@ -135,7 +135,7 @@ Un recoin sert au réveil des couleurs et regroupe ses secrets. Si `nooks` est r
 
 `npm run check:levels` (lancé par la CI ; `npm test` en fait tout sauf la mesure du hasard) vérifie chaque zone :
 
-- nombre de secrets de la structure validée : Plancher 6, Malle, Jouets, Bureau et Établi 15, Trappe 0 (66 au total) ;
+- nombre de secrets de la structure validée : Plancher 6, Malle, Jouets, Bureau et Établi 15 (66 au total) ;
 - pour une région de 15 : 3 recoins (`nooks`) de 5 secrets ;
 - identifiants `<zone>-01` … ; seuils `unlockAt` atteignables avec les secrets des zones ouvertes avant ; fin douce (45) atteignable ;
 - physique (vraie physique Rapier) : chaque point d'arrivée pose Bouli sur un sol, hors des portails ; aucun secret enfoui dans un bloc ; il reste de la place pour que Bouli touche chaque secret ; avertissement si un secret n'a aucun sol dessous.
@@ -164,11 +164,26 @@ npm run dev
 http://localhost:5173/?zone=malle            démarre dans la Malle, même endormie
 http://localhost:5173/?zone=malle&spawn=depuis-plancher
 http://localhost:5173/?reset                 nouvelle partie
+http://localhost:5173/?zone=plancher&fin     rejoue la séquence de fin (sans toucher à la sauvegarde)
 ```
+
+## Fin douce : `trapdoor` (Plancher)
+
+Décision du Game Director (2026-12-22) : il n'y a pas de zone « Trappe ». La fin se joue sur place, dans le Plancher.
+
+```json
+"trapdoor": { "position": [3, 0, -8], "edge": [3, 0.5, -6.2], "spawn": "vers-trappe" }
+```
+
+- `position` / `rotation` : le modèle `trappe-fin` (DA, `src/art/fin.ts`), posé par son bas.
+- `edge` : le bord de la lumière, où Bouli roule pendant la séquence.
+- `spawn` : le point d'arrivée utilisé si la fin se déclenche dans une autre région, ou si Bouli est à plus de 3,5 m du bord.
+
+Au 45e secret (`ENDING_AT`), la lampe la plus proche éclaire la trappe, la trappe s'entrouvre, Bouli roule au bord de la lumière puis tourne sur lui-même, et le joueur reprend la main (`src/game/ending.ts`). Il n'y a aucun texte pendant la séquence. Avant la fin, rouler sur la trappe affiche son étiquette (`trapdoor:near`). Après la fin, le carnet gagne une page « La trappe ».
 
 ## Pour le code : les accroches
 
-- **Bus d'évènements** (`src/game/events.ts`, créé dans `src/main.ts`) : `zone:enter`, `zone:unlocked`, `portal:locked`, `secret:found`, `secret:nearest` (chaque image), `switch:pressed`, `ball:jump`, `ball:bounce`, `ball:land` (avec `impact`), `ball:respawn`, `ball:roll` (vitesse et matière, chaque image), `notebook:toggle`, `ending` (seuil de la fin douce). Son et UI s'y abonnent sans toucher à la scène.
+- **Bus d'évènements** (`src/game/events.ts`, créé dans `src/main.ts`) : `zone:enter`, `zone:unlocked`, `portal:locked`, `secret:found`, `secret:nearest` (chaque image), `switch:pressed`, `ball:jump`, `ball:bounce`, `ball:land` (avec `impact`), `ball:respawn`, `ball:roll` (vitesse et matière, chaque image), `notebook:toggle`, `ending` (seuil de la fin douce), `trapdoor:near` (Bouli sur la trappe fermée). Son et UI s'y abonnent sans toucher à la scène.
 - **Progression** (`src/game/progress.ts`) : secrets trouvés, interrupteurs, zone courante, réveil par zone (`wake`), sauvegarde dans `localStorage`.
 - **Art** (`src/art/models.ts`) : registre `MODELS` ; `applyWake(w, zone)` est appelé pour la région chargée (`'current'`) et pour les autres zones (1 si ouverte, 0 sinon).
 - **Rendu d'une zone** : `src/scenes/ZoneView.ts` (expose `meches` et `occluders`) ; **physique** : `src/world/ZoneWorld.ts` ; **scène** : `src/scenes/GameScene.ts`.

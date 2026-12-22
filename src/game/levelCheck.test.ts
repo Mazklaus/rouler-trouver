@@ -26,7 +26,7 @@ function zone(id: string, secrets: number, opts: { draft?: boolean; unlockAt?: n
   });
 }
 
-const UNLOCK: Record<string, number> = { plancher: 0, malle: 3, jouets: 12, bureau: 22, etabli: 32, trappe: 45 };
+const UNLOCK: Record<string, number> = { plancher: 0, malle: 3, jouets: 12, bureau: 22, etabli: 32 };
 const complete = (): Zone[] => Object.entries(EXPECTED_SECRETS).map(([id, n]) => zone(id, n, { unlockAt: UNLOCK[id] }));
 
 describe('checkLevels', () => {
@@ -51,10 +51,10 @@ describe('checkLevels', () => {
   });
 
   it('signale une zone manquante ou hors structure', () => {
-    const zones = complete().filter((z) => z.id !== 'trappe');
+    const zones = complete().filter((z) => z.id !== 'etabli');
     zones.push(zone('grenier', 0, { unlockAt: 50 }));
     const msgs = checkLevels(zones, 45).map((i) => `${i.zone}: ${i.message}`);
-    expect(msgs.some((m) => m.startsWith('trappe:'))).toBe(true);
+    expect(msgs.some((m) => m.startsWith('etabli:'))).toBe(true);
     expect(msgs.some((m) => m.startsWith('grenier:'))).toBe(true);
   });
 

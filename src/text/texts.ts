@@ -21,7 +21,13 @@ interface RawRegion {
   nom?: string;
   theme?: string;
 }
-const raw = data as unknown as { regions?: Record<string, RawRegion>; secrets?: RawSecret[] };
+interface RawEnding {
+  etiquette_trappe?: string;
+  page_fin?: string;
+  apres_fin?: string;
+  page_complete?: string;
+}
+const raw = data as unknown as { regions?: Record<string, RawRegion>; secrets?: RawSecret[]; fin?: RawEnding };
 
 const secrets = new Map<string, SecretText>();
 for (const s of raw.secrets ?? []) {
@@ -35,6 +41,12 @@ export function secretText(id: string): SecretText | undefined {
 /** Nom affiché d'une zone ; repli sur le nom du fichier de niveau. */
 export function zoneName(id: string, fallback: string): string {
   return raw.regions?.[id]?.nom ?? fallback;
+}
+
+/** Textes de la fin douce (affichés : étiquette de la trappe, pages du carnet). */
+export function endingTexts(): { trapdoorLabel: string; page: string; after: string; complete: string } {
+  const f = raw.fin ?? {};
+  return { trapdoorLabel: f.etiquette_trappe ?? '', page: f.page_fin ?? '', after: f.apres_fin ?? '', complete: f.page_complete ?? '' };
 }
 
 export function zoneTheme(id: string): string | undefined {

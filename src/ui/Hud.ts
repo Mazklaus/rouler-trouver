@@ -6,7 +6,7 @@
 import type { Device } from '../game/input';
 import type { EventBus } from '../game/events';
 import type { Progress } from '../game/progress';
-import { secretText, zoneName } from '../text/texts';
+import { endingTexts, secretText, zoneName } from '../text/texts';
 import { button, el } from './style';
 
 const HELP_FIRST_MS = 20000;
@@ -60,7 +60,8 @@ export class Hud {
     });
     bus.on('zone:unlocked', ({ zone }) => this.say(`${zoneName(zone.id, zone.name)} s'éveille !`));
     bus.on('portal:locked', ({ zone }) => this.say(`${zoneName(zone.id, zone.name)} dort encore…`));
-    bus.on('ending', () => this.say('La trappe s’entrouvre…', 5000));
+    // La séquence de fin est sans texte (Narrative Designer) ; seule l'étiquette de la trappe se lit, avant.
+    bus.on('trapdoor:near', () => this.say(`« ${endingTexts().trapdoorLabel} »`, 4000));
     this.refresh();
   }
 
