@@ -10,7 +10,8 @@ import type { EventBus } from '../game/events';
 import type { Progress } from '../game/progress';
 import type { Zone } from '../game/zone';
 import { ENDING_AT } from '../zones';
-import { endingTexts, secretText, zoneName, zoneTheme } from '../text/texts';
+import { nextWake } from './nextWake';
+import { endingTexts, secretText, wakeLine, zoneName, zoneTheme } from '../text/texts';
 import type { HintBook } from './hintBook';
 import { button, el } from './style';
 import type { UiInput } from './UiInput';
@@ -102,8 +103,13 @@ export class Notebook {
       t.append(el('span', '', zoneName(z.id, z.name)), n);
       this.tabs.append(t);
     }
-    if (this.progress.totalFound >= ENDING_AT) {
-      this.tabs.append(button(`tab${this.tab === ENDING_PAGE ? ' on' : ''}`, 'La trappe', () => this.select(ENDING_PAGE), `tab:${ENDING_PAGE}`));
+    // La trappe a un onglet dès qu'elle est le prochain réveil (endormie), puis après la fin douce.
+    const open = this.progress.totalFound >= ENDING_AT;
+    if (open || nextWake(this.progress.zones, this.progress, ENDING_AT)?.zoneId === 'trappe') {
+      const t = button(`tab${this.tab === ENDING_PAGE ? ' on' : ''}${open ? '' : ' asleep'}`, '', () => this.select(ENDING_PAGE), `tab:${ENDING_PAGE}`);
+      t.append(el('span', '', 'La trappe'));
+      if (!open) t.append(el('span', 'n', 'endormie'));
+      this.tabs.append(t);
     }
     this.tabs.append(button(`tab${this.tab === SETTINGS ? ' on' : ''}`, '⚙ Réglages', () => this.select(SETTINGS), `tab:${SETTINGS}`));
   }
@@ -119,6 +125,7 @@ export class Notebook {
     p.replaceChildren(el('h3', '', zoneName(z.id, z.name)));
     if (!this.progress.isUnlocked(z.id)) {
       p.append(el('p', 'theme', 'Cette région dort encore. Chaque secret trouvé réveille un peu plus le grenier…'));
+      this.appendWakeLine(z.id);
       return;
     }
     const theme = zoneTheme(z.id);
@@ -147,11 +154,24 @@ export class Notebook {
     if (this.selected) p.append(this.detail(this.selected));
   }
 
+  /** Sur la prochaine région endormie seulement : les secrets qui manquent avant son réveil (jamais le total). */
+  private appendWakeLine(zoneId: string): void {
+    const next = nextWake(this.progress.zones, this.progress, ENDING_AT);
+    if (next?.zoneId !== zoneId) return;
+    const line = wakeLine(zoneId, next.missing);
+    if (line) this.page.append(el('p', 'label', line));
+  }
+
   /** Page de la fin douce : le mot de la Bricoleuse, puis ce qui reste à trouver (ou que tout est retrouvé). */
   private renderEnding(): void {
     const t = endingTexts();
     const all = this.regions().reduce((n, z) => n + z.secrets.length, 0);
     const p = this.page;
+    if (this.progress.totalFound < ENDING_AT) {
+      p.replaceChildren(el('h3', '', 'La trappe'), el('p', 'theme', 'Cette région dort encore. Chaque secret trouvé réveille un peu plus le grenier…'));
+      this.appendWakeLine('trappe');
+      return;
+    }
     p.replaceChildren(el('h3', '', 'La trappe'), el('p', 'label', t.page));
     p.append(el('p', 'theme', this.progress.totalFound >= all ? t.complete : t.after));
   }

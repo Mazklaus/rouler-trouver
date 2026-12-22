@@ -8,19 +8,23 @@
     },
     "malle": {
       "nom": "Malle de voyage",
-      "theme": "Les étés avec Mamie Rose"
+      "theme": "Les étés avec Mamie Rose",
+      "pronom": "elle"
     },
     "jouets": {
       "nom": "Boîte à jouets",
-      "theme": "Les copains et les jeux"
+      "theme": "Les copains et les jeux",
+      "pronom": "elle"
     },
     "bureau": {
       "nom": "Bureau-tiroirs",
-      "theme": "L'école et le carnet"
+      "theme": "L'école et le carnet",
+      "pronom": "il"
     },
     "etabli": {
       "nom": "Établi",
-      "theme": "Les inventions"
+      "theme": "Les inventions",
+      "pronom": "il"
     },
     "trappe": {
       "nom": "Trappe",
@@ -834,5 +838,12 @@
     "page_fin": "Tu as réveillé mon grenier. Quelqu'un monte, je crois. — L.",
     "apres_fin": "Il reste des secrets. Le grenier t'attend, rien ne presse.",
     "page_complete": "Tout est retrouvé. Maintenant, à toi de construire. — L."
+  },
+  "carnet": {
+    "_doc": "Page de la prochaine région endormie uniquement. {n} = secrets qui manquent (≥ 2), {pronom} = regions.<id>.pronom. Pour la Trappe, utiliser les variantes trappe_*.",
+    "reveil_plusieurs": "Encore {n} secrets, et {pronom} se réveille.",
+    "reveil_un": "Plus qu'un secret, et {pronom} se réveille !",
+    "trappe_plusieurs": "Encore {n} secrets, et la trappe s'entrouvre.",
+    "trappe_un": "Plus qu'un secret, et la trappe s'entrouvre !"
   }
 }
