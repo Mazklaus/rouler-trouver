@@ -17,7 +17,6 @@ import { ENDING_AT } from '../zones';
 import { Controls, movementKeysLabel } from '../input/Controls';
 import { FIXED_DT, ZoneWorld } from '../world/ZoneWorld';
 import { CameraRig } from './CameraRig';
-import { CameraSettingsPanel } from './CameraSettingsPanel';
 import { MecheAnimator } from './MecheAnimator';
 import { NookWake } from './NookWake';
 import { createModel, ZoneView } from './ZoneView';
@@ -40,7 +39,6 @@ export class GameScene {
   private readonly controls: Controls;
   private readonly rig: CameraRig;
   /** Réglages de caméra à insérer dans le carnet. */
-  readonly cameraSettingsPanel: CameraSettingsPanel;
   private input: InputFrame = emptyFrame();
   private world!: ZoneWorld;
   private view!: ZoneView;
@@ -70,7 +68,8 @@ export class GameScene {
     this.rig = new CameraRig(this.scene, BALL.radius);
     const store = settingsStore();
     this.rig.settings = loadSettings(store);
-    this.cameraSettingsPanel = new CameraSettingsPanel(this.rig.settings, store, (s) => (this.rig.settings = s));
+    // Le carnet (src/ui/Notebook.ts) règle et sauvegarde la caméra, puis publie ici.
+    bus.on('settings:camera', (s) => (this.rig.settings = { ...s }));
     this.controls = new Controls(renderer.domElement);
     const announce = async (): Promise<void> =>
       this.bus.emit('input:device', { device: this.controls.device, moveKeys: await movementKeysLabel() });
@@ -130,8 +129,8 @@ export class GameScene {
   update(dt: number): void {
     this.input = this.controls.poll(dt);
     if (this.input.notebook) this.setPaused(!this.paused);
-    else if (this.paused) this.cameraSettingsPanel.handle(this.input);
-    else if (this.input.jump) this.jumpQueued = true;
+    // En pause, les menus sont pilotés par l'UI (src/ui/UiInput.ts).
+    else if (!this.paused && this.input.jump) this.jumpQueued = true;
 
     if (!this.paused) {
       this.accumulator = Math.min(this.accumulator + dt, 0.25);

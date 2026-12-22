@@ -2,6 +2,8 @@
  * Bus d'évènements du jeu : le point d'accroche pour le son, l'UI et l'art.
  * Le jeu émet, les autres modules écoutent (`bus.on('secret:found', …)`) sans toucher à la scène.
  */
+import type { AudioSettings } from './audioSettings';
+import type { CameraSettings } from './cameraSettings';
 import type { SecretDef, Surface, Vec3, Zone } from './zone';
 
 export interface GameEvents {
@@ -28,6 +30,9 @@ export interface GameEvents {
   'input:device': { device: 'keyboard' | 'gamepad'; moveKeys: string };
   /** Seuil de la fin douce atteint (la trappe s'entrouvre). */
   ending: { totalFound: number };
+  /** Réglages changés dans le carnet (et une fois au démarrage). Déjà sauvegardés. */
+  'settings:camera': CameraSettings;
+  'settings:audio': AudioSettings;
 }
 
 type Handler<T> = (payload: T) => void;
