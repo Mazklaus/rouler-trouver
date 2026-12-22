@@ -42,7 +42,35 @@ let hint: THREE.Object3D;
 const target = new THREE.Vector3(0, 0.5, 0);
 let camDist = 9;
 let camHeight = 6.5;
-if (scene_ === 'jouets') {
+if (scene_ === 'bureau') {
+  // Vitrine : enveloppe, deux tiroirs, objets en rangées (version fermée à gauche, ouverte à droite).
+  place('bureau-interieur', 0, 0, -4);
+  place('tiroir', -9, 0, -16);
+  place('tiroir', 9, 0, -16);
+  const row1: Array<[string, number]> = [['cartable', -12], ['trousse', -7], ['trousse-ouverte', -1], ['pot-crayons', 4], ['cahier', 10]];
+  for (const [k, x] of row1) place(k, x, 0, 12);
+  const row2: Array<[string, number]> = [['regle-debout', -13], ['regle', -9], ['boite-bons-points', -5], ['boite-bons-points-ouverte', -1.5], ['carnet', 3], ['encrier', 11]];
+  for (const [k, x] of row2) place(k, x, 0, 4);
+  const row3: Array<[string, number]> = [['page-debout', -12], ['page-tournee', -5], ['compas', 0], ['compas-escalier', 5], ['lampe-bureau', 12]];
+  for (const [k, x] of row3) place(k, x, 0, -4);
+  place('classeur', -12, 0, -16);
+  place('classeur-ouvert', -6, 0, -16);
+  place('boite-aux-lettres', 6, 0, -16);
+  place('boite-aux-lettres-ouverte', 10, 0, -16);
+  place('agenda', -2, 0, -16);
+  place('agenda-ouvert', 1.5, 0, -16);
+  place('gomme', 7, 0, 8);
+  place('bonnet-ane', -3, 0, 8);
+  place('crayon', -11, 0, 8);
+  place('tambour', 1, 0, 8);
+  bouli = place('bouli', -6, 0.5, 8, 0.4);
+  meche = place('meche', -8, 0.22, 8.5, -2.2);
+  hint = place('indice', 3, 1.2, 4);
+  hint.visible = nearInput.checked;
+  target.set(0, 0, -2);
+  camDist = 32;
+  camHeight = 26;
+} else if (scene_ === 'jouets') {
   // Vitrine : enveloppe réduite à l'échelle, objets alignés en rangées.
   place('jouets-interieur', 0, 0, -6);
   const row1: Array<[string, number]> = [['tambour', -11], ['pot-billes', -7], ['cabane-club', -1.5], ['boite-jeu', 5], ['lit-poupee', 11]];

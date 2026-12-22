@@ -4,6 +4,7 @@
  * les colliders restent dans le niveau.
  */
 import type * as THREE from 'three';
+import { BUREAU_MODELS } from './bureau';
 import { createBouli, createMeche } from './characters';
 import { createHint } from './hint';
 import { JOUETS_MODELS } from './jouets';
@@ -20,5 +21,6 @@ export const MODELS: Record<string, () => THREE.Object3D> = {
   ...SWITCH_MODELS,
   ...MALLE_MODELS,
   ...JOUETS_MODELS,
+  ...BUREAU_MODELS,
   ...DOOR_MODELS,
 };
