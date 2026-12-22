@@ -7,6 +7,7 @@ import { GameScene } from './scenes/GameScene';
 import { HintBook } from './ui/hintBook';
 import { Hud } from './ui/Hud';
 import { Notebook } from './ui/Notebook';
+import { installChrono } from './game/chrono';
 import { CSS } from './ui/style';
 import { showTitle } from './ui/TitleScreen';
 import { UiInput } from './ui/UiInput';
@@ -71,6 +72,8 @@ async function start(): Promise<void> {
   const notebook = new Notebook(progress, bus, input, hints, () => setPaused(false));
   ui.append(hud.root, notebook.root);
   // Avant la scène, pour entendre le premier « zone:enter » ; la caméra est lue à chaque image.
+  // ?chrono : temps de chaque secret et de chaque zone dans la console (mesure de la durée, invisible pour le joueur).
+  if (params.has('chrono')) installChrono(bus);
   installAudio(bus, () => scene!.camera, progress);
   scene = new GameScene(renderer, progress, bus);
   notebook.publishSettings();
