@@ -1,6 +1,6 @@
 {
   "_doc": "Textes du jeu Rouler-Trouver (fr). Fil des souvenirs de la Bricoleuse. Les noms et étiquettes sont des propositions par emplacement : le Level Designer choisit l'objet, je réajuste le texte. 'indices' (3 niveaux, du plus vague au plus précis) est rempli quand les secrets de la région sont placés. Chaque étiquette se lit seule : l'ordre de découverte est libre.",
-  "version": 9,
+  "version": 10,
   "regions": {
     "plancher": {
       "nom": "Plancher",
@@ -288,8 +288,8 @@
       "etiquette": "Elle n'a jamais perdu. Enfin, presque jamais.",
       "indices": [
         "Au Club, ma bille a roulé hors de son pot.",
-        "Le pot de billes est renversé. Fais-en le tour !",
-        "Passe derrière le pot, côté fond de la boîte."
+        "Le pot de billes regarde la paroi. Passe entre les deux !",
+        "Entre le pot et la paroi, regarde dans le pot."
       ]
     },
     {
@@ -312,8 +312,8 @@
       "etiquette": "Pente, virage, tremplin : approuvé par le Club.",
       "indices": [
         "Au Club, le circuit mène plus loin qu'on croit.",
-        "Dévale le circuit de voitures et saute le vide !",
-        "Du haut du circuit, regarde au bout de la piste."
+        "Dévale le circuit, puis grimpe la pente raide !",
+        "Du haut du circuit, regarde le rebord au bout."
       ]
     },
     {
@@ -336,8 +336,8 @@
       "etiquette": "Mascotte officielle. Il dort pendant les réunions.",
       "indices": [
         "Au Club, la mascotte fait la sieste.",
-        "Le lit de poupée a un dessous. Roule dessous !",
-        "Baisse-toi au ras du sol, face au lit de poupée."
+        "Entre sous le lit de poupée par son bout, côté entrée !",
+        "Au pied du lit, côté entrée, baisse-toi."
       ]
     },
     {
@@ -372,7 +372,7 @@
       "etiquette": "Le 7, c'est quand on a le droit de tricher un peu.",
       "indices": [
         "Le mercredi, un dé se cache au-dessus d'un cube.",
-        "Rebondis sur le tambour près du cube creux !",
+        "Rebondis sur le tambour à côté de la tour de cubes !",
         "Tourne la caméra : le cube creux a un dessus."
       ]
     },
@@ -384,8 +384,8 @@
       "etiquette": "Du ciel à la terre en trois sauts. Lucien en faisait deux.",
       "indices": [
         "Le mercredi, la marelle mène au ciel.",
-        "Rebondis de case en case jusqu'à la dernière !",
-        "De la première case, regarde l'étagère au bout."
+        "Tambour au sol, tambour sur le plot, puis l'étagère !",
+        "Du premier tambour, regarde l'étagère au bout."
       ]
     },
     {
@@ -396,8 +396,8 @@
       "etiquette": "Il a volé une fois, très haut, puis dans un arbre.",
       "indices": [
         "Le mercredi, mon cerf-volant s'est accroché loin.",
-        "Fonce vers le tambour pour voler très loin !",
-        "Devant le tambour, regarde l'étagère au loin."
+        "Dévale le circuit, puis fonce sur le tambour au sol !",
+        "Du haut du circuit, regarde le cerf-volant au loin."
       ]
     },
     {
@@ -408,8 +408,8 @@
       "etiquette": "Lucien part loin. Trop loin pour les billes.",
       "indices": [
         "Quand Lucien est parti, le camion a gardé un secret.",
-        "La benne du camion a un rebord. Va voir dedans !",
-        "Monte près de la benne et regarde sous le rebord."
+        "Derrière le camion, une fente s'ouvre. Va voir !",
+        "Passe derrière le camion et regarde dans la fente."
       ]
     },
     {
@@ -420,7 +420,7 @@
       "etiquette": "On l'a coupée en deux. Il a l'autre moitié.",
       "indices": [
         "Quand Lucien est parti, une moitié est restée en haut.",
-        "Trois tambours en escalier, jusqu'aux cartons !",
+        "Deux tambours en escalier, jusqu'en haut des cartons !",
         "Au pied des cartons, lève les yeux tout en haut."
       ]
     },
@@ -432,8 +432,8 @@
       "etiquette": "Il m'écrit qu'il a trouvé un nouveau grenier.",
       "indices": [
         "Quand Lucien est parti, sa lettre a volé haut.",
-        "Dévale la pente, puis rebondis vers l'armoire !",
-        "Du haut de la pente, regarde le dessus de l'armoire."
+        "Le tambour au bord des cartons lance vers l'armoire !",
+        "Près de ce tambour, regarde le dessus de l'armoire."
       ]
     },
     {
@@ -444,8 +444,8 @@
       "etiquette": "Ça ne capte pas jusque chez lui. J'essaie quand même.",
       "indices": [
         "Quand Lucien est parti, le talkie est resté au loin.",
-        "Dévale la rampe de déménagement et saute le vide !",
-        "Du haut de la rampe, regarde de l'autre côté du vide."
+        "Dévale la pile de cartons, puis grimpe la pente raide !",
+        "Du haut des cartons, regarde le rebord au loin."
       ]
     },
     {
@@ -456,8 +456,8 @@
       "etiquette": "Club des Billes, pour toujours. Même de loin.",
       "indices": [
         "Quand Lucien est parti, on s'est fait une promesse.",
-        "Une fois en haut des cartons, tourne-toi !",
-        "En haut des cartons, regarde vers le fond de la boîte."
+        "En haut des cartons, passe derrière le dernier !",
+        "En haut des cartons, tourne la caméra vers l'arrière."
       ]
     },
     {
