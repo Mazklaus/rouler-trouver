@@ -72,47 +72,76 @@ export function createRug(radius = 4): THREE.Group {
 
 /** Rouleau de ficelle Ø 1,2 × 0,6, couché sur la tranche (axe vertical). */
 export function createStringSpool(): THREE.Group {
-  const core = withOutline(mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.6, 20), decor('honey')), 0.03);
-  core.position.y = 0.3;
-  const g = group('ficelle', core);
+  // Rouleau creux : trou central de 0,5 m où se loge un secret (collisions en anneau dans le niveau).
+  const R = 0.6;
+  const r = 0.25;
+  const H = 0.6;
+  const shell = withOutline(mesh(new THREE.CylinderGeometry(R, R, H, 24, 1, true), decor('honey')), 0.03);
+  shell.position.y = H / 2;
+  const g = group('ficelle', shell);
+  const inner = new THREE.Mesh(new THREE.CylinderGeometry(r, r, H, 16, 1, true), toon(COCOA));
+  (inner.material as THREE.Material).side = THREE.DoubleSide;
+  inner.position.y = H / 2;
+  const top = mesh(new THREE.RingGeometry(r, R, 24), decor('honey'));
+  top.rotation.x = -Math.PI / 2;
+  top.position.y = H;
+  const bottom = new THREE.Mesh(new THREE.CircleGeometry(r, 16), toon(COCOA));
+  bottom.rotation.x = -Math.PI / 2;
+  bottom.position.y = 0.01;
+  g.add(inner, top, bottom);
   // Spires de ficelle bien visibles.
   for (let i = 0; i < 5; i++) {
-    const coil = mesh(new THREE.TorusGeometry(0.6, 0.045, 5, 28), decor('cream'));
+    const coil = mesh(new THREE.TorusGeometry(R, 0.045, 5, 28), decor('cream'));
     coil.rotation.x = Math.PI / 2;
     coil.position.y = 0.08 + i * 0.11;
     g.add(coil);
   }
-  // Trou central et brin qui pend.
-  const hole = new THREE.Mesh(new THREE.CircleGeometry(0.16, 12), toon(COCOA));
-  hole.rotation.x = -Math.PI / 2;
-  hole.position.y = 0.605;
+  const lip = mesh(new THREE.TorusGeometry(r, 0.04, 5, 20), decor('cream'));
+  lip.rotation.x = Math.PI / 2;
+  lip.position.y = H;
   const tail = mesh(new THREE.TorusGeometry(0.35, 0.035, 5, 16, Math.PI * 0.7), decor('cream'));
   tail.position.set(0.55, 0.1, 0.3);
   tail.rotation.set(Math.PI / 2, 0, 0.6);
-  g.add(hole, tail);
+  g.add(lip, tail);
   return g;
 }
 
-/** Pile de livres 2 × 1,5 × 3 (largeur x, hauteur y, profondeur z), légèrement de travers. */
+/**
+ * Pile de livres 2 × 1,5 × 3 (largeur x, hauteur y, profondeur z). Les livres du bas (0 à 1,15 m)
+ * n'occupent que le sud (z de -0,3 à +1,5) ; les deux du haut (1,15 à 1,5 m) couvrent toute la
+ * profondeur et surplombent de 1,2 m vers le nord un creux tenu par deux serre-livres (x ±0,9).
+ */
 export function createBookStack(): THREE.Group {
   const g = group('livres');
-  const books: Array<[number, number, PaletteKey, number]> = [
+  const lower: Array<[number, number, PaletteKey, number]> = [
     [0.4, 2.0, 'terracotta', 0],
-    [0.3, 1.85, 'lake', 0.05],
-    [0.35, 1.95, 'fir', -0.04],
-    [0.25, 1.8, 'honey', 0.08],
-    [0.2, 1.7, 'terracotta', -0.06],
+    [0.3, 1.85, 'lake', 0.04],
+    [0.25, 1.95, 'fir', -0.03],
+    [0.2, 1.8, 'honey', 0.05],
   ];
   let y = 0;
-  for (const [h, w, key, rot] of books) {
-    const cover = block(w, h, 3 * (w / 2), key, { r: 0.05, outline: 0.025 });
-    const pages = block(w - 0.08, h * 0.7, 3 * (w / 2) + 0.02, 'cream', { r: 0.02 });
+  for (const [h, w, key, rot] of lower) {
+    const cover = block(w, h, 1.8, key, { r: 0.05, outline: 0.025 });
+    const pages = block(w - 0.08, h * 0.7, 1.82, 'cream', { r: 0.02 });
     pages.position.set(0.06, h * 0.15, 0);
     const book = group('livre', cover, pages);
-    book.position.y = y;
+    book.position.set(0, y, 0.6);
     book.rotation.y = rot;
     g.add(book);
     y += h;
+  }
+  // y = 1,15 : les deux grands livres du haut, à plat sur toute la profondeur.
+  for (const [h, w, key] of [[0.2, 2.0, 'terracotta'], [0.15, 1.9, 'moss']] as Array<[number, number, PaletteKey]>) {
+    const cover = block(w, h, 3, key, { r: 0.05, outline: 0.025 });
+    const pages = block(w - 0.08, h * 0.7, 3.02, 'cream', { r: 0.02 });
+    pages.position.set(0.06, h * 0.15, 0);
+    g.add(at(group('livre', cover, pages), 0, y, 0));
+    y += h;
+  }
+  // Serre-livres en L (bois sapin) qui tiennent le surplomb : 1,15 m de haut, 1,2 m de profondeur.
+  for (const x of [-0.9, 0.9]) {
+    g.add(at(block(0.2, 1.15, 1.2, 'fir', { r: 0.06, outline: 0.025 }), x, 0, -0.9));
+    g.add(at(block(0.5, 0.08, 1.2, 'fir', { r: 0.03 }), x - Math.sign(x) * 0.25, 0, -0.9));
   }
   return g;
 }
@@ -124,17 +153,16 @@ export function createStool(size = 1.8, height = 1.4): THREE.Group {
   seat.position.y = height - seatH;
   const g = group('tabouret', seat);
   const legH = height - seatH;
-  const off = size / 2 - 0.18;
+  const off = size / 2 - 0.12; // pieds alignés sur les collisions (±0,78)
   for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
     const leg = withOutline(mesh(new THREE.CylinderGeometry(0.08, 0.1, legH, 10), decor('honey')), 0.025);
     leg.position.set(x * off, legH / 2, z * off);
     g.add(leg);
   }
-  // Barreau arrière seulement : l'avant reste libre pour passer sous l'assise.
-  const bar = mesh(new THREE.CylinderGeometry(0.05, 0.05, off * 2, 8), decor('honey'));
-  bar.rotation.z = Math.PI / 2;
-  bar.position.set(0, 0.35, -off);
-  g.add(bar);
+  // Traverses au nord, à l'est et à l'ouest (de 0,3 à 0,65 m, comme les collisions) : seul le sud reste libre.
+  const rail = off * 2 + 0.1;
+  g.add(at(block(rail, 0.35, 0.1, 'honey', { r: 0.04, outline: 0.02 }), 0, 0.3, -0.78));
+  for (const x of [-0.78, 0.78]) g.add(at(block(0.1, 0.35, rail, 'honey', { r: 0.04, outline: 0.02 }), x, 0.3, 0));
   return g;
 }
 
@@ -171,6 +199,17 @@ export function createCardboardBox(): THREE.Group {
   arrow.position.set(0.9, h * 0.6, d / 2 + 0.01);
   arrow.rotation.z = Math.PI / 2;
   g.add(back, left, right, tape, arrow);
+  return g;
+}
+
+/** Carton fermé 4 × 3 × 4 : rabats scotchés, étiquette crème. Simple meuble, jamais une cachette. */
+export function createClosedBox(): THREE.Group {
+  const g = group('carton-ferme', block(4, 3, 4, 'terracotta', { r: 0.06, outline: 0.04 }));
+  g.add(at(block(4.04, 0.03, 0.5, 'cream', { r: 0.01 }), 0, 3, 0)); // scotch sur le dessus
+  g.add(at(block(0.5, 1.2, 4.04, 'cream', { r: 0.01 }), 0, 1.82, 0)); // scotch qui descend sur les côtés
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.8), decor('cream'));
+  label.position.set(-0.9, 1.6, 2.01);
+  g.add(label);
   return g;
 }
 
@@ -342,6 +381,7 @@ export const PLANCHER_MODELS: Record<string, () => THREE.Object3D> = {
   livres: createBookStack,
   tabouret: createStool,
   carton: createCardboardBox,
+  'carton-ferme': createClosedBox,
   panier: createKnittingBasket,
   caisse: createCrate,
   regle: createRuler,

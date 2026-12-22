@@ -42,7 +42,23 @@ let hint: THREE.Object3D;
 const target = new THREE.Vector3(0, 0.5, 0);
 let camDist = 9;
 let camHeight = 6.5;
-if (scene_ === 'fin') {
+if (scene_ === 'plancher-details') {
+  // Gros plan des cachettes retouchées pour la règle des 15 % (pile de livres vue du nord).
+  const floor = mesh(new THREE.BoxGeometry(16, 0.2, 10), decor('cream'));
+  floor.position.y = -0.1;
+  scene.add(floor);
+  place('livres', -5, 0, 0, Math.PI);
+  place('tabouret', -1.5, 0, 0, Math.PI);
+  place('ficelle', 1.2, 0, 0);
+  place('carton-ferme', 5, 0, -1);
+  bouli = place('bouli', -5, 0.5, -1.2);
+  meche = place('meche', -3, 0.22, 2.5, 2.4);
+  hint = place('indice', 30, 0, 30);
+  hint.visible = false;
+  target.set(0, 0.8, 0);
+  camDist = 9;
+  camHeight = 5;
+} else if (scene_ === 'fin') {
   // Fin douce : la trappe du Plancher entrouverte (?open=0..1), Mèche qui l'éclaire, Bouli au bord de la lumière.
   const floor = mesh(new THREE.BoxGeometry(14, 0.2, 14), decor('cream'));
   floor.position.y = -0.1;
