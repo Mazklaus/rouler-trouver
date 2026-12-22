@@ -149,7 +149,7 @@ export class GameScene {
     const r = this.world.ball.rotation();
     this.bouli.position.set(p.x, p.y, p.z);
     this.bouli.quaternion.set(r.x, r.y, r.z, r.w);
-    this.view.update(this.elapsed, this.camera);
+    this.view.update(this.elapsed, this.camera, p, dt);
     this.rig.update(this.paused ? emptyFrame() : this.input, this.bouli.position, dt);
     this.meches.update({ ball: p, remaining: (n) => this.remainingInNook(n), time: this.elapsed }, dt);
     this.nookWake.update(this.elapsed);

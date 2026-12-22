@@ -11,7 +11,12 @@ import { AWAKE, COCOA } from '../art/palette';
 import { KIND_PALETTE, SURFACE_PALETTE } from '../art/surfaces';
 import { setSwitchOn } from '../art/switches';
 import { SECRET_RADIUS } from '../game/secrets';
-import type { Vec3, Zone } from '../game/zone';
+import { inBox, type Vec3, type Zone } from '../game/zone';
+
+/** Distance (m) sous laquelle l'indice d'une cachette apparaît (décision du Game Director). */
+export const HINT_NEAR = 6;
+/** Durée du fondu d'apparition ou de disparition d'un indice (s). */
+const HINT_FADE = 0.6;
 
 const missingWarned = new Set<string>();
 
@@ -35,7 +40,8 @@ export class ZoneView {
   readonly root = new THREE.Group();
   private readonly secretObjects = new Map<string, THREE.Object3D>();
   private readonly switchObjects = new Map<string, THREE.Object3D>();
-  private readonly hints: THREE.Object3D[] = [];
+  /** Indices posés sur les cachettes : visibles seulement près de Bouli, tant qu'il reste un secret dedans. */
+  private readonly hints: { object: THREE.Object3D; center: Vec3; size: Vec3; active: boolean; fade: number }[] = [];
   private readonly portalObjects: { to: string; mesh: THREE.Mesh }[] = [];
   private readonly gatedBlocks: { requires: string; object: THREE.Object3D }[] = [];
   /** Instances de Monsieur Mèche, avec leur recoin (animées par le Gameplay Programmer). */
@@ -73,7 +79,8 @@ export class ZoneView {
       // Indice lisible posé sur la cachette.
       const hint = createModel('indice');
       hint.position.set(d.center.x + d.size.x * 0.3, d.center.y + d.size.y / 2 + 0.15, d.center.z);
-      this.hints.push(hint);
+      hint.visible = false;
+      this.hints.push({ object: hint, center: d.center, size: d.size, active: true, fade: 0 });
       this.root.add(hint);
     }
 
@@ -134,6 +141,11 @@ export class ZoneView {
   /** Visibilité des secrets (trouvés, ou en attente d'un interrupteur) et état des portails/interrupteurs. */
   sync(state: { isVisible: (secretId: string) => boolean; isPortalOpen: (zoneId: string) => boolean; isSwitchOn: (id: string) => boolean }): void {
     for (const [id, o] of this.secretObjects) o.visible = state.isVisible(id);
+    // Une cachette n'a d'indice que si elle contient encore un secret disponible (boîte élargie d'1 m).
+    for (const h of this.hints) {
+      const box = { x: h.size.x + 2, y: h.size.y + 2, z: h.size.z + 2 };
+      h.active = this.zone.secrets.some((sec) => state.isVisible(sec.id) && inBox(h.center, box, sec.position));
+    }
     for (const p of this.portalObjects) (p.mesh.material as THREE.MeshToonMaterial).color.setHex(state.isPortalOpen(p.to) ? AWAKE.honey : COCOA);
     for (const [id, o] of this.switchObjects) {
       const on = state.isSwitchOn(id);
@@ -149,7 +161,11 @@ export class ZoneView {
     o.userData.popStart = -1;
   }
 
-  update(time: number, camera: THREE.Camera): void {
+  /**
+   * @param ball centre de Bouli : les indices n'apparaissent qu'à moins de HINT_NEAR mètres, avec un fondu.
+   * @param dt temps écoulé depuis l'image précédente (s)
+   */
+  update(time: number, camera: THREE.Camera, ball: Vec3, dt: number): void {
     for (const o of this.secretObjects.values()) {
       if (!o.visible) continue;
       o.rotation.y = time * 1.5;
@@ -166,7 +182,16 @@ export class ZoneView {
         o.scale.setScalar(1 + 0.1 * Math.sin(time * 4));
       }
     }
-    for (const h of this.hints) updateHint(h, time, camera);
+    for (const h of this.hints) {
+      const d = Math.hypot(h.center.x - ball.x, h.center.z - ball.z);
+      const target = h.active && d < HINT_NEAR ? 1 : 0;
+      const step = dt / HINT_FADE;
+      h.fade = target > h.fade ? Math.min(target, h.fade + step) : Math.max(target, h.fade - step);
+      h.object.visible = h.fade > 0.01;
+      if (!h.object.visible) continue;
+      updateHint(h.object, time, camera);
+      h.object.scale.setScalar(h.fade);
+    }
   }
 
   /** Libère géométries et matières propres à la zone (les matières partagées de l'art sont gardées). */
