@@ -2,6 +2,7 @@
   "format": 1,
   "id": "jouets",
   "name": "Boîte à jouets",
+  "draft": true,
   "unlockAt": 12,
   "surface": "felt",
   "killY": -10,

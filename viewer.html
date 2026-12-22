@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visualiseur de zone</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #111; color: #fff4e2; font: 13px/1.4 system-ui, sans-serif; }
+      #view { position: absolute; inset: 0; }
+      #panel { position: absolute; top: 8px; left: 8px; width: 300px; max-height: calc(100% - 16px); overflow: auto;
+        background: rgba(59, 42, 36, 0.92); border-radius: 8px; padding: 10px 12px; box-sizing: border-box; }
+      #panel h1 { font-size: 14px; margin: 0 0 8px; }
+      #panel h2 { font-size: 12px; margin: 12px 0 4px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; }
+      #panel select { width: 100%; font: inherit; padding: 3px; }
+      #panel label { display: block; cursor: pointer; }
+      #panel ul { list-style: none; margin: 0; padding: 0; }
+      #panel li { padding: 2px 4px; border-radius: 4px; }
+      #panel li.click { cursor: pointer; }
+      #panel li.click:hover { background: rgba(255, 244, 226, 0.12); }
+      .err { color: #ff9a7a; } .warn { color: #f6c177; } .ok { color: #8fbf6a; }
+      a { color: #7fb8d6; }
+      .tag { font: 11px/1.2 ui-monospace, monospace; padding: 1px 4px; border-radius: 3px; white-space: nowrap;
+        background: rgba(17, 17, 17, 0.75); color: #fff4e2; pointer-events: none; }
+      .tag.secret { color: #36e0c8; } .tag.spawn { color: #f6c177; } .tag.portal { color: #7fb8d6; } .tag.switch { color: #e9875b; } .tag.nook { color: #8fbf6a; }
+      #help { opacity: 0.7; font-size: 12px; margin-top: 10px; }
+      @media (max-width: 600px) { #panel { width: auto; right: 8px; max-height: 45%; } }
+    </style>
+  </head>
+  <body>
+    <div id="view"></div>
+    <div id="panel"></div>
+    <script type="module" src="/src/tools/viewer.ts"></script>
+  </body>
+</html>

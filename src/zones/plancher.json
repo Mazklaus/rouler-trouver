@@ -2,6 +2,7 @@
   "format": 1,
   "id": "plancher",
   "name": "Plancher",
+  "draft": true,
   "unlockAt": 0,
   "surface": "wood",
   "killY": -10,
