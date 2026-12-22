@@ -28,9 +28,9 @@ describe('contrôle des niveaux', () => {
     expect(issues.filter((i) => i.severity === 'error').map((i) => `${i.zone} : ${i.message}`)).toEqual([]);
   });
 
-  it('chaque zone a sa mesure du hasard (src/zones/hasard/<zone>.test.ts)', () => {
+  it('chaque zone a sa mesure du hasard (src/zones/hasard/<zone>.test.ts ou <zone>-1…N.test.ts)', () => {
     const files = Object.keys(import.meta.glob('./hasard/*.test.ts'));
-    const missing = ZONES.filter((z) => !files.includes(`./hasard/${z.id}.test.ts`)).map((z) => z.id);
+    const missing = ZONES.filter((z) => !files.some((f) => new RegExp(`^\\./hasard/${z.id}(-\\d+)?\\.test\\.ts$`).test(f))).map((z) => z.id);
     expect(missing).toEqual([]);
   });
 

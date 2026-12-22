@@ -33,7 +33,7 @@ export const CI_RUNS: RandomRunOptions = { runsPerSpawn: 50, seconds: 90, seed: 
 
 export interface SecretExposure {
   id: string;
-  /** Part de tous les parcours qui le touchent (0 à 1), toutes arrivées confondues. */
+  /** Part de tous les parcours qui le touchent (0 à 1), toutes arrivées mesurées confondues. */
   rate: number;
   /** Point d'arrivée d'où il est le plus souvent trouvé, et sa part depuis là : c'est le critère bloquant. */
   worstSpawn: string;
@@ -88,15 +88,24 @@ function randomRun(zone: Zone, spawn: string, steps: number, random: () => numbe
   return found;
 }
 
-export function measureExposure(zone: Zone, opts: RandomRunOptions = CI_RUNS): SecretExposure[] {
-  const spawns = Object.keys(zone.spawns);
+/** Points d'arrivée d'une part de la mesure (part `shard` sur `of`, numérotées à partir de 1). */
+export function shardSpawns(zone: Zone, shard = 1, of = 1): string[] {
+  return Object.keys(zone.spawns).filter((_, k) => k % of === shard - 1);
+}
+
+/**
+ * Mesure depuis les points d'arrivée `spawns` (par défaut tous). Chaque arrivée a sa propre graine,
+ * tirée de son rang dans la zone : la mesure d'une arrivée est la même qu'on la calcule seule ou avec les autres.
+ */
+export function measureExposure(zone: Zone, opts: RandomRunOptions = CI_RUNS, spawns = Object.keys(zone.spawns)): SecretExposure[] {
+  const allSpawns = Object.keys(zone.spawns);
   const steps = Math.round(opts.seconds / FIXED_DT);
   /** hits[secret][spawn] */
   const hits = new Map(zone.secrets.map((s) => [s.id, new Map<string, number>()]));
 
   // Une suite aléatoire par point d'arrivée : ajouter une arrivée ne change pas les mesures des autres.
-  for (const [k, spawn] of spawns.entries()) {
-    const random = rng(opts.seed + 1000 * k);
+  for (const spawn of spawns) {
+    const random = rng(opts.seed + 1000 * allSpawns.indexOf(spawn));
     for (let run = 0; run < opts.runsPerSpawn; run++) {
       for (const id of randomRun(zone, spawn, steps, random)) {
         const m = hits.get(id)!;
@@ -129,7 +138,7 @@ export function measureExposure(zone: Zone, opts: RandomRunOptions = CI_RUNS): S
 export function exposureIssues(zone: Zone, exposure: readonly SecretExposure[]): LevelIssue[] {
   const issues: LevelIssue[] = [];
   for (const e of exposure) {
-    const detail = `${pct(e.worstRate)} des parcours depuis « ${e.worstSpawn} » (max ${pct(MAX_RANDOM_RATE)} ; ${pct(e.rate)} toutes arrivées)`;
+    const detail = `${pct(e.worstRate)} des parcours depuis « ${e.worstSpawn} » (max ${pct(MAX_RANDOM_RATE)})`;
     if (e.worstRate > MAX_RANDOM_RATE) {
       issues.push({ zone: zone.id, severity: zone.draft ? 'warning' : 'error', message: `secret « ${e.id} » trouvé par hasard dans ${detail}` });
     } else if (e.worstRate > WATCH_RANDOM_RATE) {
