@@ -169,6 +169,27 @@ describe('Malle de voyage (Rapier)', () => {
       none(play(route([[11.5, -19.6], [13.8, -19.6]], () => false, 5), 8, [3, 0.5, -12]), 'malle-09');
       none(play(route([[10, -44.9], [12.7, -44.9]], () => false, 5), 8, [3, 0.5, -38]), 'malle-15');
     });
+    it('murets des pentes raides : hors de portée d’un saut depuis le sol (retour QA)', () => {
+      // Cas de la QA : départ (11 ; -12), pousser vers -Z et sauter près du muret, puis viser le rebord.
+      for (const [id, zc, ledgeX] of [['malle-05', -6, 14.6], ['malle-09', -19, 13.8], ['malle-15', -44.7, 12.7]] as const) {
+        for (const side of [-1, 1]) {
+          for (let x = 7.5; x <= 12.5; x += 1) {
+            const z0 = zc + side * 5;
+            let t = 0;
+            const ctrl: Control = (w) => {
+              t += FIXED_DT;
+              const p = w.position;
+              // 2 s contre le muret en sautant, puis 3 s vers le rebord en sautant toujours.
+              if (t < 2) return { move: toward(0, -side), jump: Math.abs(p.z - zc) < 2.6 };
+              return { move: toward(ledgeX - p.x, zc - p.z), jump: true };
+            };
+            const r = play(ctrl, 5, [x, 0.5, z0]);
+            expect(r.found, `${id} depuis (${x} ; ${z0})`).not.toContain(id);
+            expect(r.end.y, `${id} : posé sur un muret depuis (${x} ; ${z0})`).toBeLessThan(3);
+          }
+        }
+      }
+    });
     it('aucun raccourci depuis le sol ou le sentier', () => {
       // Du sol, sauter contre les plateaux d'arrivée (2 m et plus).
       none(play(route([[-14.5, -6.2]], () => true, 5), 6, [-10, 0.5, -6]), 'malle-02');
