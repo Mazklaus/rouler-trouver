@@ -23,7 +23,7 @@ export function createLighting(): AtticLighting {
   const ground = new THREE.Color(COCOA).lerp(new THREE.Color(AWAKE.honey), 0.45);
   group.add(new THREE.HemisphereLight(AWAKE.cream, ground, 1.5));
 
-  const sun = new THREE.DirectionalLight(0xffe3b3, 2.2);
+  const sun = new THREE.DirectionalLight(0xfff0d6, 2.0);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.bias = -0.001;

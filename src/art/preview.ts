@@ -28,30 +28,67 @@ const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
 const lighting = createLighting();
 scene.add(lighting.group);
 
-// Socle de diorama : plateau en feutre sur un bloc de bois.
-const base = mesh(new THREE.CylinderGeometry(6, 6.2, 0.6, 40), decor('honey'));
-base.position.y = -0.3;
-const felt = mesh(new THREE.CylinderGeometry(5.6, 5.6, 0.06, 40), decor('moss'));
-felt.position.y = 0.03;
-scene.add(base, felt);
-
-const bouli = MODELS.bouli();
-bouli.position.set(-1.3, 0.56, 0.6);
-bouli.rotation.y = 0.35;
-const meche = MODELS.meche();
-meche.position.set(1.2, 0.22, -0.6);
-meche.rotation.y = -0.9;
-const hint = MODELS.indice();
-hint.position.set(2.6, 1.0, 1.4);
-scene.add(bouli, meche, hint);
-
-// Petits repères de palette (cubes arrondis) pour juger la désaturation.
-(['cream', 'honey', 'terracotta', 'moss', 'fir', 'lake'] as const).forEach((k, i) => {
-  const a = Math.PI * 0.95 + i * 0.22;
-  const b = mesh(new THREE.SphereGeometry(0.35, 12, 8), decor(k));
-  b.position.set(Math.cos(a) * 4.4, 0.35, -Math.sin(a) * 4.4 * -1);
-  scene.add(b);
-});
+const scene_ = params.get('scene') ?? 'persos';
+const place = (key: string, x: number, y: number, z: number, ry = 0, rz = 0) => {
+  const o = MODELS[key]();
+  o.position.set(x, y, z);
+  o.rotation.set(0, ry, rz);
+  scene.add(o);
+  return o;
+};
+let bouli: THREE.Object3D;
+let meche: THREE.Object3D;
+let hint: THREE.Object3D;
+const target = new THREE.Vector3(0, 0.5, 0);
+let camDist = 9;
+let camHeight = 6.5;
+if (scene_ === 'plancher') {
+  // Disposition indicative (le plan du Level Designer fait foi pour les positions).
+  place('plancher', 0, 0, 0);
+  place('tapis', -10, 0, 4);
+  place('ficelle', -6, 0, 7);
+  place('livres', -14, 0, -2, 0.2);
+  place('tabouret', -6, 0, -1);
+  place('carton', 8, 0, -9.6, Math.PI);
+  place('panier', 12, 0, 2);
+  place('caisse', 5, 0, 3, 0.3);
+  place('regle', 2.4, 0.78, 3, 0.3, -0.4);
+  place('trappe', 0, 0, 10);
+  place('porte-malle', -12, 0, -14 - 1.8);
+  place('porte-jouets', -3, 0, -14 - 2);
+  place('porte-bureau', 18 + 2, 0, -6, -Math.PI / 2);
+  place('porte-etabli', 18 + 1.8, 0, 6, -Math.PI / 2);
+  bouli = place('bouli', -10, 0.5, 4, 0.4);
+  meche = place('meche', -8.4, 0.22, 5.2, -2.2);
+  place('meche', 10.5, 0.22, 0, 1.2);
+  hint = place('indice', 12, 1.0, 2);
+  target.set(-1, 0, -1);
+  camDist = 34;
+  camHeight = 26;
+} else {
+  // Socle de diorama : plateau en feutre sur un bloc de bois.
+  const base = mesh(new THREE.CylinderGeometry(6, 6.2, 0.6, 40), decor('honey'));
+  base.position.y = -0.3;
+  const felt = mesh(new THREE.CylinderGeometry(5.6, 5.6, 0.06, 40), decor('moss'));
+  felt.position.y = 0.03;
+  scene.add(base, felt);
+  bouli = place('bouli', -1.3, 0.56, 0.6, 0.35);
+  meche = place('meche', 1.2, 0.22, -0.6, -0.9);
+  hint = place('indice', 2.6, 1.0, 1.4);
+  // Petits repères de palette pour juger la désaturation.
+  (['cream', 'honey', 'terracotta', 'moss', 'fir', 'lake'] as const).forEach((k, i) => {
+    const a = Math.PI * 0.95 + i * 0.22;
+    const b = mesh(new THREE.SphereGeometry(0.35, 12, 8), decor(k));
+    b.position.set(Math.cos(a) * 4.4, 0.35, Math.sin(a) * 4.4);
+    scene.add(b);
+  });
+}
+void bouli;
+if (scene_ === 'plancher') {
+  Object.assign(lighting.sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, far: 80 });
+  lighting.sun.shadow.mapSize.set(2048, 2048);
+  lighting.sun.shadow.camera.updateProjectionMatrix();
+}
 
 function resize(): void {
   renderer.setSize(innerWidth, innerHeight);
@@ -61,18 +98,18 @@ function resize(): void {
 addEventListener('resize', resize);
 resize();
 
-const target = new THREE.Vector3(0, 0.5, 0);
 const timer = new THREE.Timer();
 function frame(): void {
   timer.update();
   const t = frozen ?? timer.getElapsed();
   const yaw = frozen === null ? t * 0.15 : 0.5;
-  camera.position.set(Math.sin(yaw) * 9, 6.5, Math.cos(yaw) * 9);
+  camera.position.set(target.x + Math.sin(yaw) * camDist, camHeight, target.z + Math.cos(yaw) * camDist);
   camera.lookAt(target);
   applyWake(Number(wakeInput.value));
   updateMeche(meche, t, nearInput.checked);
   updateHint(hint, t, camera);
   lighting.update(target, t);
+
   renderer.render(scene, camera);
   if (frozen === null) requestAnimationFrame(frame);
   else (window as unknown as { __ready: boolean }).__ready = true;
