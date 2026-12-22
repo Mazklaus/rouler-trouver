@@ -1,6 +1,6 @@
 {
   "_doc": "Textes du jeu Rouler-Trouver (fr). Fil des souvenirs de la Bricoleuse. Les noms et étiquettes sont des propositions par emplacement : le Level Designer choisit l'objet, je réajuste le texte. 'indices' (3 niveaux, du plus vague au plus précis) est rempli quand les secrets de la région sont placés. Chaque étiquette se lit seule : l'ordre de découverte est libre.",
-  "version": 8,
+  "version": 9,
   "regions": {
     "plancher": {
       "nom": "Plancher",
@@ -108,8 +108,8 @@
       "etiquette": "Premier train toute seule. Enfin, avec Mamie Rose.",
       "indices": [
         "À la gare, mon billet attend son train.",
-        "Le guichet a une fente de l'autre côté. Fais-en le tour !",
-        "Derrière le guichet, regarde vers le couvercle."
+        "Le guichet a une petite alcôve de l'autre côté. Entre !",
+        "Dans l'alcôve du guichet, regarde vers le couvercle."
       ]
     },
     {
@@ -132,8 +132,8 @@
       "etiquette": "Mamie coupait toujours les croûtes. Pas moi.",
       "indices": [
         "À la gare, quelqu'un a laissé des miettes.",
-        "Il y a de la place sous le wagon. Roule dessous !",
-        "Baisse-toi au ras du sol, face aux roues du wagon."
+        "Entre sous le wagon par son bout, côté couvercle !",
+        "Au bout du wagon côté couvercle, baisse-toi."
       ]
     },
     {
@@ -144,8 +144,8 @@
       "etiquette": "Par la fenêtre, les vaches comptaient les wagons.",
       "indices": [
         "À la gare, le paysage se cache.",
-        "Entre le wagon et la paroi, glisse-toi derrière !",
-        "Longe le wagon côté paroi et regarde-le."
+        "Passe sous le wagon pour rejoindre le couloir caché !",
+        "Sous le wagon, tourne-toi vers la paroi."
       ]
     },
     {
@@ -228,7 +228,7 @@
       "etiquette": "On est montées tout en haut. Mamie Rose a chanté.",
       "indices": [
         "À la montagne, tout en haut, un fanion t'attend.",
-        "Prends de l'élan sur le lacet d'avant, puis saute !",
+        "Prends de l'élan sur la rampe d'avant, puis saute !",
         "Sur le sentier, lève les yeux vers le fanion."
       ]
     },
