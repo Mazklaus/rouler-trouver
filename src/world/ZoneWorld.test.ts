@@ -108,7 +108,7 @@ describe('Plancher (Rapier)', () => {
   });
 
   it('S4 : la boîte à boutons, au fond de la fente entre les deux cartons', () => {
-    const r = play(route([[9.6, -6], [9.6, -13.3]]), 10);
+    const r = play(route([[9.55, -6], [9.5, -13.3]]), 10);
     expect(r.found).toContain('plancher-04');
   });
 
