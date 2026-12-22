@@ -31,9 +31,17 @@
       <button id="start">▶ Démarrer le son</button>
 
       <section>
-        <h2>Musique du Plancher</h2>
-        <label><span>Secrets trouvés</span><input id="found" type="range" min="0" max="6" step="1" value="0" /><b class="val" id="foundVal">0 / 6</b></label>
-        <small>Endormi : pad seul. Puis kalimba, basse marimba, boîte à musique, une couche tous les 2 secrets.</small>
+        <h2>Musique et ambiance</h2>
+        <label><span>Région</span>
+          <select id="zone">
+            <option value="plancher">Plancher</option><option value="malle">Malle de voyage</option><option value="jouets">Boîte à jouets</option>
+            <option value="bureau">Bureau-tiroirs</option><option value="etabli">Établi</option><option value="trappe">Trappe</option>
+          </select>
+        </label>
+        <label><span>Réveil de la région</span><input id="found" type="range" min="0" max="3" step="1" value="0" /><b class="val" id="foundVal">1 couche</b></label>
+        <small>Endormie : nappe seule. Puis arpège, basse, mélodie.</small><br />
+        <div id="ambEvents"></div>
+        <button class="secret" data-act="ending">Fin douce</button>
       </section>
 
       <section>

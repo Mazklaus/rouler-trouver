@@ -141,6 +141,7 @@ export function layersFromWake(wake: number): number {
 
 /** Ce que le son doit savoir de la progression (sous-ensemble de Progress). */
 export interface ProgressView {
+  readonly totalFound: number;
   isFound(secretId: string): boolean;
   isUnlocked(zoneId: string): boolean;
   isSwitchOn(id: string): boolean;
