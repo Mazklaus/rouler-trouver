@@ -6,20 +6,10 @@
  */
 import RAPIER from '@dimforge/rapier3d-compat';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { checkLevels, summarize, type LevelIssue } from '../game/levelCheck';
+import { checkLevels, summarize } from '../game/levelCheck';
 import { checkZonePhysics } from '../world/levelPhysics';
 import { ENDING_AT, ZONES } from '.';
-
-const onGitHub = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.GITHUB_ACTIONS === 'true';
-
-/** Affiche les problèmes ; sur GitHub Actions, en annotations sur le fichier de la zone. */
-function report(issues: LevelIssue[]): void {
-  for (const i of issues) {
-    const line = `${i.zone} : ${i.message}`;
-    if (onGitHub) console.log(`::${i.severity} file=src/zones/${i.zone}.json,title=Niveaux::${line}`);
-    else (i.severity === 'error' ? console.error : console.warn)(`[niveaux] ${i.severity === 'error' ? 'ERREUR' : 'avertissement'} ${line}`);
-  }
-}
+import { report } from './report';
 
 beforeAll(async () => {
   await RAPIER.init();
@@ -36,6 +26,12 @@ describe('contrôle des niveaux', () => {
     const issues = checkLevels(ZONES, ENDING_AT);
     report(issues);
     expect(issues.filter((i) => i.severity === 'error').map((i) => `${i.zone} : ${i.message}`)).toEqual([]);
+  });
+
+  it('chaque zone a sa mesure du hasard (src/zones/hasard/<zone>.test.ts)', () => {
+    const files = Object.keys(import.meta.glob('./hasard/*.test.ts'));
+    const missing = ZONES.filter((z) => !files.includes(`./hasard/${z.id}.test.ts`)).map((z) => z.id);
+    expect(missing).toEqual([]);
   });
 
   for (const zone of ZONES) {

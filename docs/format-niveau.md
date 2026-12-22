@@ -117,12 +117,14 @@ Un recoin sert au réveil des couleurs et regroupe ses secrets. Si `nooks` est r
 
 ## Contrôle automatique des niveaux
 
-`npm run check:levels` (lancé aussi par la CI, et inclus dans `npm test`) vérifie chaque zone :
+`npm run check:levels` (lancé par la CI ; `npm test` en fait tout sauf la mesure du hasard) vérifie chaque zone :
 
 - nombre de secrets de la structure validée : Plancher 6, Malle, Jouets, Bureau et Établi 15, Trappe 0 (66 au total) ;
 - pour une région de 15 : 3 recoins (`nooks`) de 5 secrets ;
 - identifiants `<zone>-01` … ; seuils `unlockAt` atteignables avec les secrets des zones ouvertes avant ; fin douce (45) atteignable ;
 - physique (vraie physique Rapier) : chaque point d'arrivée pose Bouli sur un sol, hors des portails ; aucun secret enfoui dans un bloc ; il reste de la place pour que Bouli touche chaque secret ; avertissement si un secret n'a aucun sol dessous.
+
+- hasard (critère du Game Director) : aucun secret ne doit être touché dans plus de **15 %** de parcours aléatoires. 64 parcours de 90 s par zone, seedés (graine 7) donc reproductibles, répartis sur tous les points d'arrivée, avec la vraie physique et les interrupteurs. Le rapport donne le taux de chaque secret et le pire point d'arrivée. Mesure plus fine en local : `HASARD_RUNS=150 npm run check:levels`. Code : `src/world/randomRuns.ts`, un fichier par zone dans `src/zones/hasard/` (calculés en parallèle, environ 15 s par région). Pas lancé par `npm test`.
 
 Zone `"draft": true` : avertissements seulement (annotations jaunes sur la PR). Sans `draft` : erreurs, la CI échoue.
 Ces contrôles n'essaient pas de jouer le chemin jusqu'au secret : pour ça, écrire un test de parcours comme `src/world/ZoneWorld.test.ts`.
