@@ -10,11 +10,9 @@ import { stepGain } from '../game/audioSettings';
 import { mecheMood } from '../game/meche';
 import { furnitureId, hintTargets, lampId, sleepersFor, type ProgressView } from '../game/sound';
 import type { Zone } from '../game/zone';
+import { ENDING_AT } from '../zones';
 import { AudioEngine } from './AudioEngine';
-import { PLANCHER_THEME, type MusicTheme } from './MusicPlayer';
-
-/** Thème musical par clé `zone.music`. Les autres régions arrivent après validation du Plancher. */
-const THEMES: Record<string, MusicTheme> = { plancher: PLANCHER_THEME };
+import { ambienceFor, THEMES, themeFor } from './themes';
 
 export function installAudio(bus: EventBus, camera: () => Camera, progress: ProgressView, target: EventTarget = window): AudioEngine {
   const audio = new AudioEngine();
@@ -22,6 +20,7 @@ export function installAudio(bus: EventBus, camera: () => Camera, progress: Prog
 
   let zone: Zone | null = null;
   let paused = false;
+  let ended = progress.totalFound >= ENDING_AT;
   const ear = { x: 0, y: 0, z: 0 };
   const forward = new Vector3();
 
@@ -33,8 +32,12 @@ export function installAudio(bus: EventBus, camera: () => Camera, progress: Prog
 
   bus.on('zone:enter', ({ zone: z, wake }) => {
     zone = z;
-    audio.setZone(THEMES[z.music] ?? PLANCHER_THEME, 0, z.secrets.length);
-    audio.setWake(wake);
+    // Après la fin douce, la Trappe joue la berceuse de la fin.
+    const theme = ended && z.id === 'trappe' ? THEMES.fin : themeFor(z.music);
+    audio.setZone(theme, 0, z.secrets.length);
+    // Une zone sans secret (la Trappe) est d'emblée entièrement éveillée.
+    audio.setWake(z.secrets.length === 0 ? 1 : wake);
+    audio.setAmbience(ambienceFor(z.id));
     refreshZone();
   });
 
@@ -58,7 +61,10 @@ export function installAudio(bus: EventBus, camera: () => Camera, progress: Prog
   });
   bus.on('zone:unlocked', ({ zone: z }) => audio.wake(furnitureId(z.id)));
   bus.on('portal:locked', () => audio.knock());
-  bus.on('ending', () => audio.ending());
+  bus.on('ending', () => {
+    ended = true;
+    audio.ending();
+  });
   // Volumes du carnet (crans 0 à 10).
   bus.on('settings:audio', (v) => audio.setVolumes({ master: stepGain(v.master), music: stepGain(v.music), sfx: stepGain(v.effects) }));
   bus.on('notebook:toggle', ({ open }) => {

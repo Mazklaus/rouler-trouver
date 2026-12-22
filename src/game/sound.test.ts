@@ -98,6 +98,7 @@ describe('branchement sur les zones', () => {
     portals: [{ to: 'malle', spawn: 'default', center: [4, 0.5, 0], size: [1, 1, 1] }],
   });
   const progress = (found: string[], switches: string[] = [], unlocked: string[] = []): ProgressView => ({
+    totalFound: found.length,
     isFound: (id) => found.includes(id),
     isSwitchOn: (id) => switches.includes(id),
     isUnlocked: (id) => unlocked.includes(id),
