@@ -2,6 +2,7 @@
   "format": 1,
   "id": "bureau",
   "name": "Bureau-tiroirs",
+  "draft": true,
   "unlockAt": 22,
   "surface": "paper",
   "killY": -10,

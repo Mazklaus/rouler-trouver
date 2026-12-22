@@ -34,6 +34,7 @@ Les **textes** (noms des secrets, étiquettes, indices du carnet, nom de la rég
 | `format` | oui | Toujours `1`. |
 | `id` | oui | Minuscules, chiffres, tirets. Sert aussi de clé pour l'art, le son et les textes. |
 | `name` | oui | Nom de secours (le nom affiché vient des textes). |
+| `draft` | non (false) | Zone provisoire : le contrôle des niveaux ne donne que des avertissements. À retirer quand la zone est terminée. |
 | `unlockAt` | non (0) | Nombre total de secrets trouvés (toutes zones) qui réveille la zone. |
 | `surface` | non (`wood`) | Matière par défaut des blocs. |
 | `palette`, `music` | non (= `id`) | Clés pour l'art et le son, si une zone doit en partager une autre. |
@@ -113,6 +114,30 @@ Entrer dans la boîte `center`/`size` fait passer dans la zone `to`, au point `s
 ```
 
 Un recoin sert au réveil des couleurs et regroupe ses secrets. Si `nooks` est rempli, chaque `nook` des secrets et des Monsieur Mèche doit y exister.
+
+## Contrôle automatique des niveaux
+
+`npm run check:levels` (lancé aussi par la CI, et inclus dans `npm test`) vérifie chaque zone :
+
+- nombre de secrets de la structure validée : Plancher 6, Malle, Jouets, Bureau et Établi 15, Trappe 0 (66 au total) ;
+- pour une région de 15 : 3 recoins (`nooks`) de 5 secrets ;
+- identifiants `<zone>-01` … ; seuils `unlockAt` atteignables avec les secrets des zones ouvertes avant ; fin douce (45) atteignable ;
+- physique (vraie physique Rapier) : chaque point d'arrivée pose Bouli sur un sol, hors des portails ; aucun secret enfoui dans un bloc ; il reste de la place pour que Bouli touche chaque secret ; avertissement si un secret n'a aucun sol dessous.
+
+Zone `"draft": true` : avertissements seulement (annotations jaunes sur la PR). Sans `draft` : erreurs, la CI échoue.
+Ces contrôles n'essaient pas de jouer le chemin jusqu'au secret : pour ça, écrire un test de parcours comme `src/world/ZoneWorld.test.ts`.
+Les comptes attendus sont dans `src/game/levelCheck.ts` (`EXPECTED_SECRETS`).
+
+## Visualiseur de zone
+
+```
+npm run dev
+http://localhost:5173/viewer.html?zone=malle
+```
+
+En ligne : https://mazklaus.github.io/rouler-trouver/viewer.html
+
+Caméra libre (clic gauche tourner, clic droit déplacer, molette zoom, F tout cadrer). Affiche les secrets avec leur id, type et recoin et leur rayon de contact, les recoins, les points d'arrivée, les portails, les interrupteurs, les collisions invisibles et les blocs conditionnels, et le résultat du contrôle pour la zone. Options : interrupteurs activés, zone endormie. La page se recharge à chaque sauvegarde du JSON.
 
 ## Tester une zone
 

@@ -105,6 +105,8 @@ export interface Switch {
 export interface Zone {
   id: string;
   name: string;
+  /** Zone provisoire : le contrôle des niveaux (src/game/levelCheck.ts) n'y donne que des avertissements. */
+  draft: boolean;
   /** Nombre total de secrets trouvés (toutes zones) qui réveille cette zone. */
   unlockAt: number;
   /** Clés pour l'art et le son. Par défaut : l'id de la zone. */
@@ -291,6 +293,12 @@ function readBlock(r: Reader, raw: unknown, path: string, zoneSurface: Surface):
   return { ...rampBox(from, to, width, r.num(o.thickness, `${path}.thickness`, DEFAULT_THICKNESS)), ...common };
 }
 
+function readDraft(r: Reader, v: unknown): boolean {
+  if (v === undefined) return false;
+  if (typeof v !== 'boolean') r.fail('draft doit valoir true ou false');
+  return v;
+}
+
 /**
  * Lit et valide un fichier de zone. Lève ZoneFormatError avec un message en français
  * qui indique le fichier et le champ fautif.
@@ -342,6 +350,7 @@ export function parseZone(raw: unknown, file = 'zone'): Zone {
   const zone: Zone = {
     id,
     name: r.str(o.name, 'name'),
+    draft: readDraft(r, o.draft),
     unlockAt: r.num(o.unlockAt, 'unlockAt', 0),
     palette: r.str(o.palette, 'palette', id),
     music: r.str(o.music, 'music', id),

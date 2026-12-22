@@ -2,6 +2,7 @@
   "format": 1,
   "id": "trappe",
   "name": "Trappe",
+  "draft": true,
   "unlockAt": 45,
   "surface": "wood",
   "killY": -10,

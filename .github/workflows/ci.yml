@@ -17,4 +17,6 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: Contrôle des niveaux (bilan et annotations)
+        run: npm run check:levels
       - run: npm run build
