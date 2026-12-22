@@ -6,6 +6,7 @@
 import type * as THREE from 'three';
 import { BUREAU_MODELS } from './bureau';
 import { ETABLI_MODELS } from './etabli';
+import { FIN_MODELS } from './fin';
 import { createBouli, createMeche } from './characters';
 import { createHint } from './hint';
 import { JOUETS_MODELS } from './jouets';
@@ -24,5 +25,6 @@ export const MODELS: Record<string, () => THREE.Object3D> = {
   ...JOUETS_MODELS,
   ...BUREAU_MODELS,
   ...ETABLI_MODELS,
+  ...FIN_MODELS,
   ...DOOR_MODELS,
 };
