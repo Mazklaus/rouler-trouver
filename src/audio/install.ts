@@ -21,6 +21,7 @@ export function installAudio(bus: EventBus, camera: () => Camera, progress: Prog
   let zone: Zone | null = null;
   let paused = false;
   let ended = progress.totalFound >= ENDING_AT;
+  let sequencePending = false;
   const ear = { x: 0, y: 0, z: 0 };
   const forward = new Vector3();
 
@@ -35,10 +36,14 @@ export function installAudio(bus: EventBus, camera: () => Camera, progress: Prog
     // Après la fin douce, le Plancher (où se trouve la trappe) joue la berceuse de la fin.
     const theme = ended && z.trapdoor ? THEMES.fin : themeFor(z.music);
     audio.setZone(theme, 0, z.secrets.length);
-    // Une zone sans secret (la Trappe) est d'emblée entièrement éveillée.
-    audio.setWake(z.secrets.length === 0 ? 1 : wake);
-    audio.setAmbience(ambienceFor(z.id));
+    audio.setWake(ended && z.trapdoor ? 1 : wake);
+    audio.setAmbience(ambienceFor(ended && z.trapdoor ? 'fin' : z.id));
     refreshZone();
+    // Fin atteinte ailleurs : la séquence se joue à l'arrivée au Plancher.
+    if (sequencePending && z.trapdoor) {
+      sequencePending = false;
+      audio.endingSequence();
+    }
   });
 
   bus.on('ball:roll', ({ speed, surface, position }) => {
@@ -61,9 +66,14 @@ export function installAudio(bus: EventBus, camera: () => Camera, progress: Prog
   });
   bus.on('zone:unlocked', ({ zone: z }) => audio.wake(furnitureId(z.id)));
   bus.on('portal:locked', () => audio.knock());
+  bus.on('trapdoor:near', () => audio.trapdoorNear());
   bus.on('ending', () => {
     ended = true;
     audio.ending();
+    if (zone?.trapdoor) {
+      audio.endingSequence();
+      audio.setAmbience(ambienceFor('fin'));
+    } else sequencePending = true;
   });
   // Volumes du carnet (crans 0 à 10).
   bus.on('settings:audio', (v) => audio.setVolumes({ master: stepGain(v.master), music: stepGain(v.music), sfx: stepGain(v.effects) }));

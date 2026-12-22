@@ -22,6 +22,7 @@ import {
   type SurfaceMaterial,
   type Vec3Like,
 } from '../game/sound';
+import { ENDING } from '../game/ending';
 import { MECHE } from '../game/meche';
 import { envelope } from './synth';
 import { AmbiencePlayer } from './Ambience';
@@ -422,19 +423,104 @@ export class AudioEngine {
 
   /** Fin douce : la signature en version longue, puis un accord qui s'ouvre. */
   ending(): void {
-    const ctx = this.ctx;
+    // Le 45e secret a déjà sa signature : ici la musique se retire pour laisser place à la séquence.
     this.pendingTheme = THEMES.fin;
     this.wakeLayers = 4;
-    if (!ctx) return;
-    this.discover(undefined, 1);
-    const t = ctx.currentTime + 1.6;
-    [41, 53, 60, 65, 69, 72, 77].forEach((m, i) => this.musicBoxNote(midiToHz(m + 12), t + i * 0.12, 3.5, 0.07));
-    // Puis la berceuse de la fin prend le relais, toutes couches jouées.
     this.music?.stop();
-    setTimeout(() => {
-      this.music?.play(THEMES.fin);
-      this.music?.setLayers(4);
-    }, 4500);
+  }
+
+  /**
+   * Séquence de fin dans le Plancher, calée sur la chronologie de src/game/ending.ts :
+   * déclic de Mèche, la trappe s'entrouvre en grinçant et l'air du dehors entre,
+   * Bouli roule (son du roulé habituel) puis tourne sur lui-même, et la berceuse commence.
+   */
+  endingSequence(): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    const t0 = ctx.currentTime + 0.05;
+    const openAt = t0 + ENDING.light;
+    const openEnd = openAt + ENDING.open;
+    const spinAt = openEnd + ENDING.roll;
+    const doneAt = spinAt + ENDING.spin;
+
+    // Monsieur Mèche s'allume sur la trappe.
+    this.noiseBurst(t0, 0.012, 'highpass', 2500, 0.35);
+    this.pluck(2100, t0, 0.05, 0.06, this.sfx, 'square');
+    this.pluck(midiToHz(89), t0 + 0.08, 1.2, 0.05, this.reverbSend);
+
+    // La trappe : un long grincement de charnière pendant l'ouverture, puis un petit choc de bois.
+    const hinge = ctx.createOscillator();
+    hinge.type = 'sawtooth';
+    hinge.frequency.setValueAtTime(70, openAt);
+    hinge.frequency.linearRampToValueAtTime(110, openAt + ENDING.open * 0.5);
+    hinge.frequency.linearRampToValueAtTime(85, openEnd);
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.Q.value = 6;
+    bp.frequency.setValueAtTime(600, openAt);
+    bp.frequency.linearRampToValueAtTime(950, openEnd);
+    const hg = ctx.createGain();
+    hg.gain.setValueAtTime(0, openAt);
+    hg.gain.linearRampToValueAtTime(0.1, openAt + 0.3);
+    hg.gain.linearRampToValueAtTime(0.06, openEnd - 0.2);
+    hg.gain.linearRampToValueAtTime(0, openEnd);
+    hinge.connect(bp).connect(hg).connect(this.sfx);
+    hinge.start(openAt);
+    hinge.stop(openEnd + 0.05);
+    this.pluck(140, openEnd, 0.15, 0.2, this.sfx, 'triangle');
+    this.noiseBurst(openEnd, 0.05, 'lowpass', 800, 0.15);
+
+    // L'air du dehors entre par l'entrebâillement : un souffle clair qui monte.
+    const air = this.noiseSource();
+    const af = ctx.createBiquadFilter();
+    af.type = 'bandpass';
+    af.Q.value = 0.7;
+    af.frequency.setValueAtTime(500, openAt);
+    af.frequency.exponentialRampToValueAtTime(1800, openEnd);
+    const ag = ctx.createGain();
+    ag.gain.setValueAtTime(0, openAt);
+    ag.gain.linearRampToValueAtTime(0.12, openEnd);
+    ag.gain.linearRampToValueAtTime(0.04, doneAt);
+    ag.gain.linearRampToValueAtTime(0, doneAt + 2);
+    air.connect(af).connect(ag).connect(this.sfx);
+    air.start(openAt, Math.random());
+    air.stop(doneAt + 2.1);
+
+    // La lumière : un accord ample qui s'ouvre.
+    [41, 53, 60, 65, 69, 72, 77].forEach((m, i) => this.musicBoxNote(midiToHz(m + 12), openAt + 0.4 + i * 0.12, 3.5, 0.07));
+
+    // Bouli tourne sur lui-même : une petite gamme qui monte en tourbillon.
+    for (let i = 0; i < 10; i++) this.pluck(midiToHz(77 + [0, 2, 4, 7, 9][i % 5]! + 12 * Math.floor(i / 5)), spinAt + i * (ENDING.spin / 10), 0.4, 0.06, this.sfx);
+
+    // Fin de la séquence : la signature, puis la berceuse.
+    setTimeout(() => this.discover(undefined, 1), (doneAt - ctx.currentTime) * 1000);
+    setTimeout(
+      () => {
+        this.music?.play(THEMES.fin);
+        this.music?.setLayers(4);
+      },
+      (doneAt + 1.8 - ctx.currentTime) * 1000,
+    );
+  }
+
+  /** Bouli roule sur la trappe encore fermée : un bois creux, et un oiseau à peine audible derrière. */
+  trapdoorNear(): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    for (const dt of [0, 0.14]) {
+      this.pluck(95, t + dt, 0.25, 0.25, this.sfx, 'triangle');
+      this.noiseBurst(t + dt, 0.05, 'bandpass', 400, 0.12);
+    }
+    const f = 3000 + Math.random() * 500;
+    for (let i = 0; i < 3; i++) {
+      const o = ctx.createOscillator();
+      o.frequency.setValueAtTime(f, t + 0.6 + i * 0.13);
+      o.frequency.exponentialRampToValueAtTime(f * 1.25, t + 0.68 + i * 0.13);
+      o.connect(envelope(ctx, t + 0.6 + i * 0.13, 0.004, 0.08, 0.008)).connect(this.reverbSend);
+      o.start(t + 0.6 + i * 0.13);
+      o.stop(t + 0.75 + i * 0.13);
+    }
   }
 
   // ---------- Interface ----------

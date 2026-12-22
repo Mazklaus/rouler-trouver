@@ -166,27 +166,6 @@ export const THEMES = {
     rest: 0.2,
     swing: 0,
   },
-  /** Trappe : l'air du dehors passe par l'entrebâillement, presque rien, très ouvert. */
-  trappe: {
-    name: 'Trappe',
-    bpm: 58,
-    stepsPerBar: 8,
-    chords: [
-      [0, 7, 12], // fa (quinte à vide)
-      [-7, 0, 5], // si bémol / fa
-      [0, 5, 7], // fa sus4
-      [-5, 0, 7], // do / fa
-    ],
-    pad: 'air',
-    arp: 'glockenspiel',
-    arpSteps: [0, 5],
-    bass: 'marimba',
-    bassSteps: [0],
-    lead: 'musicbox',
-    scale: PENTA,
-    rest: 0.5,
-    swing: 0,
-  },
   /**
    * Fin douce : berceuse en boîte à musique, la signature fa-la-do-fa devenue mélodie.
    * Toutes les couches jouent, et la mélodie est écrite.
@@ -266,7 +245,8 @@ export const AMBIENCES: Record<string, Ambience> = {
   jouets: { bed: { cutoff: 420, gain: 0.03, swell: 10 }, events: { ratchet: 1.5, spinner: 1, tinybell: 3 } },
   bureau: { bed: { cutoff: 360, gain: 0.03, swell: 12 }, events: { tick: 60, page: 1.5, scratch: 2 } },
   etabli: { bed: { cutoff: 340, gain: 0.035, swell: 9 }, events: { gear: 4, spring: 1.5, tap: 2 } },
-  trappe: { bed: { cutoff: 900, gain: 0.05, swell: 6 }, events: { bird: 5, dust: 3 } },
+  /** Après la fin douce, dans le Plancher : l'air du dehors passe par la trappe entrouverte. */
+  fin: { bed: { cutoff: 900, gain: 0.05, swell: 6 }, events: { bird: 5, dust: 4, creak: 1 } },
 };
 
 export function ambienceFor(zoneId: string): Ambience {
