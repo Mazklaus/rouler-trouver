@@ -61,16 +61,22 @@ if (scene_ === 'malle') {
   place('phare', 7.5, 0, -12);
   place('tremplin', 5, 0, -9, -Math.PI / 2);
   // Montagne (z -22 à -38)
-  place('pile-livres', 5, 0, -33);
-  const top = place('pile-livres', 5, 4, -33);
-  top.scale.set(0.8, 1, 0.8);
-  place('rampe-livre', 0, 1.2, -32, 0, 0.35);
+  // Montagne : piles empilées en gradins jusqu'à 7,5 m, au-dessus des parois (4 m).
+  place('pile-livres', 5, 0, -31);
+  place('pile-livres', 5, 0, -35);
+  place('pile-livres', 1, 0, -35);
+  place('pile-livres', 5, 3, -35).scale.set(0.9, 1, 0.9);
+  place('pile-livres', 1, 3, -35.5).scale.set(0.9, 0.5, 0.9);
+  place('pile-livres', 5, 6, -35.5).scale.set(0.7, 0.5, 0.7);
+  place('rampe-livre', -1, 1.4, -30, 0, 0.5);
+  place('rampe-livre', 1, 4.2, -32, Math.PI / 2, 0.5);
   place('surplomb', -6, 0, -26);
   place('chalet', -5, 0, -34);
   for (const z of [0, -16, -30]) place('meche', -8.5, 0.22, z + 3, 2.4);
   bouli = place('bouli', 0, 0.5, 8, 0.4);
   meche = place('meche', 1.6, 0.22, 8.5, -2.2);
-  hint = place('indice', -5, 3.0, -1);
+  hint = place('indice', -5, 0.5, -1);
+  hint.visible = nearInput.checked; // l'indice d'exemple n'apparaît qu'avec « secret proche »
   target.set(0, 0, -14);
   camDist = 46;
   camHeight = 38;
