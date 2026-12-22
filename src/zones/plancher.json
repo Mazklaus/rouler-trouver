@@ -78,7 +78,7 @@
         -16,
         -14
       ],
-      "top": 3,
+      "top": 14,
       "bottom": -1,
       "visible": false
     },
@@ -92,7 +92,7 @@
         14,
         16
       ],
-      "top": 3,
+      "top": 14,
       "bottom": -1,
       "visible": false
     },
@@ -106,7 +106,7 @@
         -14,
         14
       ],
-      "top": 3,
+      "top": 14,
       "bottom": -1,
       "visible": false
     },
@@ -120,7 +120,7 @@
         -14,
         14
       ],
-      "top": 3,
+      "top": 14,
       "bottom": -1,
       "visible": false
     },
@@ -214,12 +214,42 @@
       "center": [
         7,
         1.5,
-        -12
+        -11.4
       ],
       "size": [
         4,
         3,
-        4
+        2.8
+      ],
+      "visible": false,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "box",
+      "center": [
+        6.7,
+        1.5,
+        -13.4
+      ],
+      "size": [
+        3.4,
+        3,
+        1.2
+      ],
+      "visible": false,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "box",
+      "center": [
+        8.7,
+        2.1,
+        -13.4
+      ],
+      "size": [
+        0.6,
+        1.8,
+        1.2
       ],
       "visible": false,
       "surface": "cardboard"
@@ -564,8 +594,8 @@
       "type": "hidden",
       "nook": 2,
       "position": [
-        9.6,
-        0.5,
+        8.75,
+        0.6,
         -13.4
       ]
     },
