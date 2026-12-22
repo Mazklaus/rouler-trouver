@@ -1,6 +1,6 @@
 {
   "_doc": "Textes du jeu Rouler-Trouver (fr). Fil des souvenirs de la Bricoleuse. Les noms et étiquettes sont des propositions par emplacement : le Level Designer choisit l'objet, je réajuste le texte. 'indices' (3 niveaux, du plus vague au plus précis) est rempli quand les secrets de la région sont placés. Chaque étiquette se lit seule : l'ordre de découverte est libre.",
-  "version": 11,
+  "version": 12,
   "regions": {
     "plancher": {
       "nom": "Plancher",
@@ -468,8 +468,8 @@
       "etiquette": "Il pesait plus lourd que moi. C'était les cailloux.",
       "indices": [
         "Près de la trousse, mon cartable cache son dos.",
-        "Le cartable est collé à la paroi. Passe derrière !",
-        "Derrière le cartable, regarde vers le fond du bureau."
+        "Le cartable a une poche ouverte. Fais-en le tour !",
+        "Du côté de la poche, regarde dans le cartable."
       ]
     },
     {
@@ -480,7 +480,7 @@
       "etiquette": "Sept fautes. Mais un très beau dessin dans la marge.",
       "indices": [
         "Près de la trousse, ma dictée est bien rangée.",
-        "Roule sur la plaque du cahier : la trousse s'ouvrira !",
+        "Saute sur le bout du cahier : la trousse s'ouvrira !",
         "Sur le cahier, regarde le rabat de la trousse."
       ]
     },
@@ -492,8 +492,8 @@
       "etiquette": "Elle efface tout, sauf ce que je voulais garder.",
       "indices": [
         "Près de la trousse, une gomme fait la sieste.",
-        "La trousse a un dessous. Roule dessous !",
-        "Baisse-toi au ras du sol, face à la trousse."
+        "La trousse a un dessous. Entre côté fond du bureau !",
+        "Côté fond du bureau, baisse-toi sous la trousse."
       ]
     },
     {
@@ -516,8 +516,8 @@
       "etiquette": "30 centimètres. Assez pour traverser un tiroir.",
       "indices": [
         "Près de la trousse, une fente coupe le chemin.",
-        "Touche le bouton : la règle fera un pont !",
-        "Au bord de la fente, regarde de l'autre côté."
+        "Touche le bouton : la règle fera un pont vers l'îlot !",
+        "Au bord de la fente, regarde l'îlot de livres."
       ]
     },
     {
@@ -540,7 +540,7 @@
       "etiquette": "Elle me l'a offert. Pour y mettre les idées trop grandes.",
       "indices": [
         "Dans le tiroir du carnet, mon carnet tout neuf.",
-        "La couverture est soulevée. Glisse-toi dessous !",
+        "La couverture est soulevée. Entre par le côté !",
         "Baisse-toi au ras du sol, face au carnet."
       ]
     },
@@ -552,8 +552,8 @@
       "etiquette": "Idée n°1 : une maquette où l'on se perd exprès.",
       "indices": [
         "Dans le tiroir du carnet, une page cache un passage.",
-        "Pousse le levier : la page géante va tourner !",
-        "Près du levier, regarde la grande page."
+        "Pousse le levier bien lancé : la page va tourner !",
+        "Une fois la page tournée, regarde au fond de l'alcôve."
       ]
     },
     {
@@ -564,8 +564,8 @@
       "etiquette": "Ça ressemblait à un nuage. Alors c'est devenu un nuage.",
       "indices": [
         "Dans le tiroir du carnet, l'encre a coulé.",
-        "Dévale la rampe du tiroir et saute l'encrier !",
-        "Du haut de la rampe, regarde au-delà de l'encrier."
+        "Monte la pile de livres, redescends et saute l'encrier !",
+        "Du haut de la pile, regarde l'îlot de l'encrier."
       ]
     },
     {
@@ -588,8 +588,8 @@
       "etiquette": "« Rêveuse. » Ils l'ont écrit comme si c'était un défaut.",
       "indices": [
         "Dans le tiroir du collège, le classeur est fermé.",
-        "Deux plaques, dans l'ordre : la première allume l'autre.",
-        "Après la première plaque, cherche celle qui brille."
+        "Plaque au sol, puis la rampe, puis la plaque du rebord !",
+        "Après la première plaque, regarde la rampe apparaître."
       ]
     },
     {
@@ -600,8 +600,8 @@
       "etiquette": "Plus de mercredis. Plus beaucoup de grenier.",
       "indices": [
         "Dans le tiroir du collège, le classeur cache son dos.",
-        "Fais le tour du classeur et tourne la caméra !",
-        "Côté fond du tiroir, regarde derrière le classeur."
+        "Le classeur a une poche derrière. Fais-en le tour !",
+        "Derrière le classeur, tourne la caméra vers lui."
       ]
     },
     {
@@ -624,8 +624,8 @@
       "etiquette": "Il a tout dessiné. Il ne reste que le bout qui sourit.",
       "indices": [
         "Dans le tiroir du collège, un crayon tout court.",
-        "Deux tambours à la suite, jusqu'au-dessus de la lampe !",
-        "Au pied de la lampe, lève les yeux tout en haut."
+        "Deux tambours à la suite, jusqu'à l'abat-jour !",
+        "Au pied de la lampe, lève les yeux vers l'abat-jour."
       ]
     },
     {
@@ -636,8 +636,8 @@
       "etiquette": "Plus tard, je construirai des vraies choses. Et je reviendrai.",
       "indices": [
         "Dans le tiroir du collège, la dernière page attend.",
-        "Après les trois plaques, touche le bouton de l'agenda !",
-        "Une fois les plaques faites, lève les yeux vers l'agenda."
+        "Le tambour du rebord mène au bouton de l'agenda !",
+        "Sur le rebord, lève les yeux vers le haut de l'agenda."
       ]
     },
     {
