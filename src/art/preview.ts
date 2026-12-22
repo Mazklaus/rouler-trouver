@@ -42,7 +42,32 @@ let hint: THREE.Object3D;
 const target = new THREE.Vector3(0, 0.5, 0);
 let camDist = 9;
 let camHeight = 6.5;
-if (scene_ === 'malle') {
+if (scene_ === 'jouets') {
+  // Vitrine : enveloppe réduite à l'échelle, objets alignés en rangées.
+  place('jouets-interieur', 0, 0, -6);
+  const row1: Array<[string, number]> = [['tambour', -11], ['pot-billes', -7], ['cabane-club', -1.5], ['boite-jeu', 5], ['lit-poupee', 11]];
+  for (const [k, x] of row1) place(k, x, 0, 10);
+  const row2: Array<[string, number]> = [['cabane-coussins', -10], ['circuit', -3], ['camion-benne', 4], ['porte-retour', 10]];
+  for (const [k, x] of row2) place(k, x, 0, 2);
+  place('cube', -12, 0, -8);
+  place('cube-bleu', -12, 2, -8, 0.3);
+  place('cube-vert', -12, 4, -8, -0.2);
+  place('cube-miel', -12, 6, -8, 0.5);
+  place('marelle', -6, 0, -4);
+  place('etagere', 2, 0, -12);
+  place('carton-demenagement', 9, 0, -10);
+  place('carton-demenagement', 9, 2.5, -10, 0.4);
+  place('carton-demenagement', 9, 5, -10, -0.2);
+  place('armoire', 13, 0, -14);
+  place('rampe-demenagement', 6, 1.2, -4, 0, 0.35);
+  bouli = place('bouli', -9, 0.5, 6, 0.4);
+  meche = place('meche', -7.4, 0.22, 6.5, -2.2);
+  hint = place('indice', -11, 1.2, 10);
+  hint.visible = nearInput.checked;
+  target.set(0, 0, -2);
+  camDist = 34;
+  camHeight = 26;
+} else if (scene_ === 'malle') {
   // Disposition indicative d'après le plan du Level Designer (x -10..10, z -38..10).
   place('malle-interieur', 0, 0, -14);
   // Train (z 10 à -6)
