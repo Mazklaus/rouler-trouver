@@ -64,6 +64,8 @@ export class ZoneView {
       const o = d.model ? createModel(d.model) : mesh(new THREE.BoxGeometry(d.size.x, d.size.y, d.size.z), decor('fir'));
       o.userData.decor = true;
       set(o, d.center);
+      // Les modèles d'art ont leur bas à y = 0 : on les pose au bas de la boîte du décor.
+      if (d.model) o.position.y -= d.size.y / 2;
       rot(o, d.rotation);
       this.root.add(o);
       this.occluders.push({ object: o, hideout: d.hideout });
