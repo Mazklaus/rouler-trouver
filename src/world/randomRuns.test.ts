@@ -1,7 +1,7 @@
 import RAPIER from '@dimforge/rapier3d-compat';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { parseZone } from '../game/zone';
-import { exposureIssues, measureExposure, rng } from './randomRuns';
+import { exposureIssues, measureExposure, rng, shardSpawns } from './randomRuns';
 
 beforeAll(async () => {
   await RAPIER.init();
@@ -51,5 +51,22 @@ describe('parcours aléatoires', () => {
     expect(exposureIssues(zone(false), exp).map((i) => i.severity)).toEqual(['error', 'warning']);
     expect(exposureIssues(zone(true), exp).map((i) => i.severity)).toEqual(['warning', 'warning']);
     expect(exposureIssues(zone(false), exp)[1]!.message).toContain('proche du seuil');
+  });
+});
+
+describe('mesure répartie sur plusieurs fichiers', () => {
+  it('la mesure d’une arrivée ne dépend pas des autres arrivées mesurées', () => {
+    const z = parseZone({
+      format: 1, id: 'essai', name: 'essai',
+      spawns: { default: [0, 0.5, 0], est: [2, 0.5, 0], ouest: [-2, 0.5, 0] },
+      blocks: [{ shape: 'flat', x: [-4, 4], z: [-4, 4], top: 0 }],
+      secrets: [{ id: 'essai-01', type: 'hidden', position: [1, 0.6, 1] }],
+      decors: [], props: [], portals: [], switches: [],
+    });
+    const opts = { runsPerSpawn: 3, seconds: 2, seed: 5 };
+    const all = measureExposure(z, opts)[0]!.bySpawn;
+    const parts = [1, 2].map((k) => measureExposure(z, opts, shardSpawns(z, k, 2))[0]!.bySpawn);
+    expect({ ...parts[0], ...parts[1] }).toEqual(all);
+    expect(shardSpawns(z, 1, 2)).toEqual(['default', 'ouest']);
   });
 });
