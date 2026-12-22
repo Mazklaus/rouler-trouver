@@ -2,55 +2,1467 @@
   "format": 1,
   "id": "jouets",
   "name": "Boîte à jouets",
-  "draft": true,
   "unlockAt": 12,
   "surface": "felt",
   "killY": -10,
-  "_note": "Zone provisoire (sol plat et retour au Plancher) en attendant le Level Designer.",
   "spawns": {
     "default": [
       0,
       0.5,
-      0
+      7.5
     ],
     "depuis-plancher": [
       0,
       0.5,
-      6
+      7.5
     ]
   },
   "blocks": [
     {
       "shape": "flat",
       "x": [
-        -10,
-        10
+        -16,
+        16
       ],
       "z": [
-        -10,
+        -40,
         10
       ],
-      "top": 0
+      "top": 0,
+      "bottom": -1,
+      "surface": "felt",
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -2,
+        2
+      ],
+      "z": [
+        10,
+        12.4
+      ],
+      "top": 0,
+      "bottom": -1,
+      "surface": "felt",
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -18,
+        18
+      ],
+      "z": [
+        -42,
+        -40
+      ],
+      "top": 16,
+      "bottom": -1,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -18,
+        -16
+      ],
+      "z": [
+        -40,
+        12.4
+      ],
+      "top": 16,
+      "bottom": -1,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        16,
+        18
+      ],
+      "z": [
+        -40,
+        12.4
+      ],
+      "top": 16,
+      "bottom": -1,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -16,
+        -2
+      ],
+      "z": [
+        10,
+        12.4
+      ],
+      "top": 16,
+      "bottom": -1,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        2,
+        16
+      ],
+      "z": [
+        10,
+        12.4
+      ],
+      "top": 16,
+      "bottom": -1,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -2,
+        2
+      ],
+      "z": [
+        12.4,
+        14
+      ],
+      "top": 16,
+      "bottom": -1,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -2,
+        2
+      ],
+      "z": [
+        -8,
+        -4
+      ],
+      "top": 4.5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        0,
+        0,
+        7.14
+      ],
+      "to": [
+        0,
+        4.5,
+        -4
+      ],
+      "width": 2.5,
+      "thickness": 4.472,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        2,
+        4.5,
+        -6
+      ],
+      "to": [
+        8.43,
+        0,
+        -6
+      ],
+      "width": 2,
+      "thickness": 3.987,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        9.93,
+        0,
+        -6
+      ],
+      "to": [
+        12.91,
+        2.5,
+        -6
+      ],
+      "width": 3,
+      "thickness": 2.215,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        12.91,
+        16
+      ],
+      "z": [
+        -7.5,
+        -4.5
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        7.0,
+        12.91
+      ],
+      "z": [
+        -7.8,
+        -7.5
+      ],
+      "top": 3.5,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        7.0,
+        12.91
+      ],
+      "z": [
+        -4.5,
+        -4.2
+      ],
+      "top": 3.5,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "box",
+      "center": [
+        -10,
+        2,
+        1
+      ],
+      "size": [
+        4,
+        4,
+        4
+      ],
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -11,
+        -9
+      ],
+      "z": [
+        4.5,
+        6.5
+      ],
+      "top": 0.3,
+      "bottom": 0.0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "box",
+      "center": [
+        7,
+        2.5,
+        3
+      ],
+      "size": [
+        4,
+        5,
+        3
+      ],
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        6,
+        8
+      ],
+      "z": [
+        -1.5,
+        0.5
+      ],
+      "top": 0.3,
+      "bottom": 0.0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "box",
+      "center": [
+        -13.4,
+        1.4,
+        -4
+      ],
+      "size": [
+        2,
+        0.2,
+        2
+      ],
+      "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        -12.5,
+        0.7,
+        -4
+      ],
+      "size": [
+        0.2,
+        1.4,
+        2
+      ],
+      "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        -13.4,
+        0.7,
+        -4.925
+      ],
+      "size": [
+        2,
+        1.4,
+        0.15
+      ],
+      "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        -13.4,
+        0.7,
+        -3.075
+      ],
+      "size": [
+        2,
+        1.4,
+        0.15
+      ],
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -15.6,
+        -13.6
+      ],
+      "z": [
+        3.6,
+        6.6
+      ],
+      "top": 1.8,
+      "bottom": 1.4,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -15.6,
+        -13.6
+      ],
+      "z": [
+        3.6,
+        3.8
+      ],
+      "top": 1.8,
+      "bottom": 0,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -15.6,
+        -13.6
+      ],
+      "z": [
+        6.4,
+        6.6
+      ],
+      "top": 1.8,
+      "bottom": 0,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -13.8,
+        -13.6
+      ],
+      "z": [
+        3.6,
+        5.2
+      ],
+      "top": 1.4,
+      "bottom": 0,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -14,
+        -12
+      ],
+      "z": [
+        -11.5,
+        -9.5
+      ],
+      "top": 0.3,
+      "bottom": 0.0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -14.5,
+        -11.5
+      ],
+      "z": [
+        -16.5,
+        -13.5
+      ],
+      "top": 4.0,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -14,
+        -12
+      ],
+      "z": [
+        -16,
+        -14
+      ],
+      "top": 4.3,
+      "bottom": 4.0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -14.5,
+        -11.5
+      ],
+      "z": [
+        -20,
+        -17.5
+      ],
+      "top": 8.0,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -8,
+        -4
+      ],
+      "z": [
+        -19,
+        -15
+      ],
+      "top": 2.5,
+      "bottom": 2.2,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -8,
+        -7.7
+      ],
+      "z": [
+        -19,
+        -15
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -4.3,
+        -4
+      ],
+      "z": [
+        -19,
+        -15
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -8,
+        -4
+      ],
+      "z": [
+        -15.3,
+        -15
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -8,
+        -6.8
+      ],
+      "z": [
+        -19,
+        -18.7
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -5.2,
+        -4
+      ],
+      "z": [
+        -19,
+        -18.7
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        11,
+        14
+      ],
+      "z": [
+        -13,
+        -10
+      ],
+      "top": 5.0,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        7.5,
+        9.5
+      ],
+      "z": [
+        -12.5,
+        -10.5
+      ],
+      "top": 0.3,
+      "bottom": 0.0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        2,
+        4
+      ],
+      "z": [
+        -21,
+        -19
+      ],
+      "top": 0.3,
+      "bottom": 0.0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        9.5,
+        11.5
+      ],
+      "z": [
+        -21,
+        -19
+      ],
+      "top": 2.0,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        9.5,
+        11.5
+      ],
+      "z": [
+        -21,
+        -19
+      ],
+      "top": 2.3,
+      "bottom": 2.0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        13,
+        16
+      ],
+      "z": [
+        -21.5,
+        -18.5
+      ],
+      "top": 6.5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        0,
+        4.5,
+        -8
+      ],
+      "to": [
+        0,
+        0,
+        -14.43
+      ],
+      "width": 2,
+      "thickness": 3.987,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -1,
+        1
+      ],
+      "z": [
+        -17.43,
+        -15.43
+      ],
+      "top": 0.02,
+      "bottom": -0.5,
+      "kind": "bounce"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -2,
+        2
+      ],
+      "z": [
+        -28,
+        -24
+      ],
+      "top": 3.0,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -1,
+        4.76
+      ],
+      "z": [
+        -40,
+        -35.5
+      ],
+      "top": 4.5,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        15.9,
+        0,
+        -38.5
+      ],
+      "to": [
+        4.76,
+        4.5,
+        -38.5
+      ],
+      "width": 2,
+      "thickness": 4.472,
+      "surface": "wood"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        -1,
+        4.5,
+        -38.4
+      ],
+      "to": [
+        -7.43,
+        0,
+        -38.4
+      ],
+      "width": 2,
+      "thickness": 3.987,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        -8.93,
+        0,
+        -38.4
+      ],
+      "to": [
+        -11.91,
+        2.5,
+        -38.4
+      ],
+      "width": 3,
+      "thickness": 2.215,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -16,
+        -11.91
+      ],
+      "z": [
+        -40,
+        -36.9
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -11.91,
+        -6.0
+      ],
+      "z": [
+        -36.9,
+        -36.6
+      ],
+      "top": 3.5,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        1,
+        3
+      ],
+      "z": [
+        -37.5,
+        -35.5
+      ],
+      "top": 4.52,
+      "bottom": 4.0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        1,
+        3
+      ],
+      "z": [
+        -34.5,
+        -32
+      ],
+      "top": 9.0,
+      "bottom": 0,
+      "surface": "wood",
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        10,
+        12
+      ],
+      "z": [
+        -26.5,
+        -24.5
+      ],
+      "top": 0.3,
+      "bottom": 0.0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        9.5,
+        12.5
+      ],
+      "z": [
+        -31.5,
+        -28.5
+      ],
+      "top": 4.0,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        10,
+        12
+      ],
+      "z": [
+        -31,
+        -29
+      ],
+      "top": 4.3,
+      "bottom": 4.0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        9.5,
+        12.5
+      ],
+      "z": [
+        -36,
+        -32.5
+      ],
+      "top": 9.5,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        9.5,
+        11
+      ],
+      "z": [
+        -34,
+        -33
+      ],
+      "top": 10.7,
+      "bottom": 9.5,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -16,
+        -11
+      ],
+      "z": [
+        -32,
+        -29
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -16,
+        -11
+      ],
+      "z": [
+        -36,
+        -33.2
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -16,
+        -14.6
+      ],
+      "z": [
+        -33.2,
+        -32
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "box",
+      "center": [
+        3.5,
+        0.25,
+        6.5
+      ],
+      "size": [
+        0.8,
+        0.5,
+        1
+      ],
+      "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        -4,
+        0.25,
+        -10
+      ],
+      "size": [
+        0.8,
+        0.5,
+        1
+      ],
+      "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        -4,
+        0.25,
+        -27
+      ],
+      "size": [
+        0.8,
+        0.5,
+        1
+      ],
+      "visible": false
     }
   ],
-  "secrets": [],
-  "decors": [],
-  "props": [],
+  "secrets": [
+    {
+      "id": "jouets-01",
+      "type": "hidden",
+      "nook": 1,
+      "position": [
+        -12.95,
+        0.6,
+        -4
+      ]
+    },
+    {
+      "id": "jouets-02",
+      "type": "bounce",
+      "nook": 1,
+      "position": [
+        -10,
+        4.5,
+        -0.4
+      ]
+    },
+    {
+      "id": "jouets-03",
+      "type": "momentum",
+      "nook": 1,
+      "position": [
+        14.6,
+        3.0,
+        -6.2
+      ]
+    },
+    {
+      "id": "jouets-04",
+      "type": "bounce",
+      "nook": 1,
+      "position": [
+        7,
+        5.5,
+        3.8
+      ]
+    },
+    {
+      "id": "jouets-05",
+      "type": "hidden",
+      "nook": 1,
+      "position": [
+        -15.0,
+        0.6,
+        4.3
+      ]
+    },
+    {
+      "id": "jouets-06",
+      "type": "bounce",
+      "nook": 2,
+      "position": [
+        -13,
+        8.5,
+        -19.2
+      ]
+    },
+    {
+      "id": "jouets-07",
+      "type": "hidden",
+      "nook": 2,
+      "position": [
+        -6,
+        0.6,
+        -15.9
+      ]
+    },
+    {
+      "id": "jouets-08",
+      "type": "bounce",
+      "nook": 2,
+      "position": [
+        13.5,
+        5.5,
+        -11.5
+      ]
+    },
+    {
+      "id": "jouets-09",
+      "type": "bounce",
+      "nook": 2,
+      "position": [
+        14.8,
+        7.0,
+        -20
+      ]
+    },
+    {
+      "id": "jouets-10",
+      "type": "bounce",
+      "nook": 2,
+      "position": [
+        0,
+        3.5,
+        -26
+      ]
+    },
+    {
+      "id": "jouets-11",
+      "type": "hidden",
+      "nook": 3,
+      "position": [
+        -14.0,
+        0.5,
+        -32.6
+      ]
+    },
+    {
+      "id": "jouets-12",
+      "type": "bounce",
+      "nook": 3,
+      "position": [
+        12.0,
+        10.0,
+        -33.2
+      ]
+    },
+    {
+      "id": "jouets-13",
+      "type": "bounce",
+      "nook": 3,
+      "position": [
+        2,
+        9.5,
+        -33.0
+      ]
+    },
+    {
+      "id": "jouets-14",
+      "type": "momentum",
+      "nook": 3,
+      "position": [
+        -14.6,
+        3.0,
+        -38.2
+      ]
+    },
+    {
+      "id": "jouets-15",
+      "type": "bounce",
+      "nook": 3,
+      "position": [
+        10.25,
+        10.0,
+        -34.8
+      ]
+    }
+  ],
+  "decors": [
+    {
+      "center": [
+        14.6,
+        3.1,
+        -6.2
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        -10,
+        4.6,
+        -0.4
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        7,
+        5.6,
+        3.8
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        -13.4,
+        0.75,
+        -4
+      ],
+      "size": [
+        2,
+        1.5,
+        2
+      ],
+      "model": "pot-billes",
+      "rotation": [
+        0,
+        3.1416,
+        0
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        -14.6,
+        0.9,
+        5.1
+      ],
+      "size": [
+        2,
+        1.8,
+        3
+      ],
+      "model": "lit-poupee",
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        -13,
+        8.6,
+        -19.2
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        -6,
+        0.6,
+        -15.9
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.0
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        13.5,
+        5.6,
+        -11.5
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        14.8,
+        7.1,
+        -20
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        0,
+        3.6,
+        -26
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        -14.6,
+        3.1,
+        -38.2
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        2,
+        9.6,
+        -33.0
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        12.0,
+        10.1,
+        -33.2
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        10.25,
+        10.1,
+        -34.8
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.0
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        -14.0,
+        0.6,
+        -32.6
+      ],
+      "size": [
+        1.0,
+        1.2,
+        1.0
+      ],
+      "hideout": true
+    }
+  ],
+  "props": [
+    {
+      "model": "jouets-interieur",
+      "position": [
+        0,
+        0,
+        -15.0
+      ]
+    },
+    {
+      "model": "cabane-club",
+      "position": [
+        -10,
+        0,
+        1
+      ]
+    },
+    {
+      "model": "boite-jeu",
+      "position": [
+        7,
+        0,
+        3
+      ]
+    },
+    {
+      "model": "cabane-coussins",
+      "position": [
+        -6,
+        0,
+        -17
+      ],
+      "rotation": [
+        0,
+        3.1416,
+        0
+      ]
+    },
+    {
+      "model": "armoire",
+      "position": [
+        2,
+        0,
+        -33.25
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ]
+    },
+    {
+      "model": "camion-benne",
+      "position": [
+        -13.5,
+        0,
+        -30.5
+      ],
+      "rotation": [
+        0,
+        3.1416,
+        0
+      ]
+    }
+  ],
   "portals": [
     {
       "to": "plancher",
       "spawn": "depuis-jouets",
       "center": [
         0,
-        1,
-        9
+        1.5,
+        11.2
       ],
       "size": [
-        2,
-        2,
-        1.2
+        4,
+        3,
+        1.6
+      ],
+      "model": "porte-retour",
+      "rotation": [
+        0,
+        3.1416,
+        0
       ]
     }
   ],
-  "switches": []
+  "switches": [],
+  "nooks": [
+    {
+      "id": 1,
+      "center": [
+        0,
+        0,
+        1
+      ],
+      "radius": 9
+    },
+    {
+      "id": 2,
+      "center": [
+        0,
+        0,
+        -16
+      ],
+      "radius": 9
+    },
+    {
+      "id": 3,
+      "center": [
+        0,
+        0,
+        -32
+      ],
+      "radius": 8
+    }
+  ],
+  "meches": [
+    {
+      "nook": 1,
+      "position": [
+        3.5,
+        0,
+        6.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "nook": 2,
+      "position": [
+        -4,
+        0,
+        -10
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "nook": 3,
+      "position": [
+        -4,
+        0,
+        -27
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
 }
