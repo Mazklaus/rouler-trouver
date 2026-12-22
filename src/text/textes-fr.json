@@ -1,6 +1,6 @@
 {
   "_doc": "Textes du jeu Rouler-Trouver (fr). Fil des souvenirs de la Bricoleuse. Les noms et étiquettes sont des propositions par emplacement : le Level Designer choisit l'objet, je réajuste le texte. 'indices' (3 niveaux, du plus vague au plus précis) est rempli quand les secrets de la région sont placés. Chaque étiquette se lit seule : l'ordre de découverte est libre.",
-  "version": 12,
+  "version": 14,
   "regions": {
     "plancher": {
       "nom": "Plancher",
@@ -8,19 +8,23 @@
     },
     "malle": {
       "nom": "Malle de voyage",
-      "theme": "Les étés avec Mamie Rose"
+      "theme": "Les étés avec Mamie Rose",
+      "pronom": "elle"
     },
     "jouets": {
       "nom": "Boîte à jouets",
-      "theme": "Les copains et les jeux"
+      "theme": "Les copains et les jeux",
+      "pronom": "elle"
     },
     "bureau": {
       "nom": "Bureau-tiroirs",
-      "theme": "L'école et le carnet"
+      "theme": "L'école et le carnet",
+      "pronom": "il"
     },
     "etabli": {
       "nom": "Établi",
-      "theme": "Les inventions"
+      "theme": "Les inventions",
+      "pronom": "il"
     },
     "trappe": {
       "nom": "Trappe",
@@ -649,7 +653,7 @@
       "indices": [
         "À l'atelier, mon tablier pend encore.",
         "Le tablier suspendu a un dessous. Roule dessous !",
-        "Côté fond de l'établi, baisse-toi sous le tablier."
+        "Côté paroi, baisse-toi sous le tablier."
       ]
     },
     {
@@ -660,8 +664,8 @@
       "etiquette": "Par taille, par couleur, et par humeur.",
       "indices": [
         "À l'atelier, mes vis sont bien triées.",
-        "Plaque d'abord, puis rebondis sur le couvercle !",
-        "Une fois le couvercle ouvert, regarde le tiroir à vis."
+        "Plaque d'abord, puis le tambour jusque dans la boîte !",
+        "Une fois la boîte ouverte, regarde dedans d'en haut."
       ]
     },
     {
@@ -672,8 +676,8 @@
       "etiquette": "Pour taper fort sans rien casser. Invention n°12.",
       "indices": [
         "À l'atelier, un marteau ne demande qu'à tomber.",
-        "Dévale la pente et saute sur le bouton !",
-        "Du haut de la pente, regarde le bouton au bout."
+        "Dévale le rack et saute sur le bouton !",
+        "Du haut du rack, regarde le bouton au bout."
       ]
     },
     {
@@ -684,8 +688,8 @@
       "etiquette": "Elle a tout collé. Même mes doigts, deux fois.",
       "indices": [
         "À l'atelier, mon pot de colle est coincé.",
-        "Pousse le levier : la planche va pencher !",
-        "Près du levier, regarde la planche basculante."
+        "Pousse le levier bien lancé : la planche va pencher !",
+        "Une fois la planche penchée, regarde dans la fente."
       ]
     },
     {
@@ -696,8 +700,8 @@
       "etiquette": "Ma lampe pour construire la nuit. Il ronfle déjà.",
       "indices": [
         "À l'atelier, une vieille lampe attend qu'on l'allume.",
-        "Rebondis sur la boîte, puis touche le bouton en haut !",
-        "Sur la boîte, lève les yeux vers le bouton."
+        "Rebondis, touche le bouton en haut, puis l'étagère !",
+        "Une fois le bouton touché, regarde l'étagère."
       ]
     },
     {
@@ -708,8 +712,8 @@
       "etiquette": "Ma première fusée. Elle n'a jamais volé. Elle a bien essayé.",
       "indices": [
         "Parmi les inventions, ma fusée attend son envol.",
-        "Pousse le levier lancé, puis dévale la rampe et saute !",
-        "Une fois la rampe dressée, regarde la fusée en face."
+        "Pousse le levier, monte la rampe, dévale et saute !",
+        "En haut de la rampe, regarde la fusée en face."
       ]
     },
     {
@@ -720,8 +724,8 @@
       "etiquette": "Elle fait des nœuds. Surtout là où il ne faut pas.",
       "indices": [
         "Parmi les inventions, une machine fait des nœuds.",
-        "Laisse la pente te porter jusqu'au tambour !",
-        "Du haut de la pente, regarde le tambour en bas."
+        "Roule sur la plaque, puis suis la pente jusqu'au tambour !",
+        "Près du tambour, lève les yeux vers le plateau."
       ]
     },
     {
@@ -744,8 +748,8 @@
       "etiquette": "Il me réveille en riant. Mission accomplie.",
       "indices": [
         "Parmi les inventions, un réveil chante faux.",
-        "Deux boutons, dans le bon ordre. Rien n'est perdu !",
-        "Près du réveil, regarde les deux boutons."
+        "Bouton du bas, puis le tambour, puis le bouton du haut !",
+        "Une fois en haut, regarde devant le cadran du réveil."
       ]
     },
     {
@@ -756,7 +760,7 @@
       "etiquette": "Une roue qui ne roule pas. Bouli, ne regarde pas.",
       "indices": [
         "Parmi les inventions, une roue qui ne roule pas.",
-        "Monte sur la roue carrée, dévale et saute le vide !",
+        "Cale, roue, plateau, puis dévale et saute le vide !",
         "Sur la roue carrée, regarde de l'autre côté du vide."
       ]
     },
@@ -768,7 +772,7 @@
       "etiquette": "Tout est là. Il manquait juste quelqu'un pour rouler dedans.",
       "indices": [
         "Près de la maquette, mon plan est en haut de l'étau.",
-        "Plaque, puis pont, puis rebond : dans cet ordre !",
+        "Plaque, puis le pont, puis le tambour vers l'étau !",
         "Une fois le pont ouvert, lève les yeux vers l'étau."
       ]
     },
@@ -780,8 +784,8 @@
       "etiquette": "Acceptée ! Je pars apprendre à construire en vrai.",
       "indices": [
         "Près de la maquette, une lettre sous les outils.",
-        "La boîte à outils a un dessous. Tourne la caméra !",
-        "Baisse-toi et fais le tour de la boîte à outils."
+        "La boîte à outils a un dessous. Entre côté fond !",
+        "Côté fond de l'établi, baisse-toi sous la boîte."
       ]
     },
     {
@@ -804,8 +808,8 @@
       "etiquette": "Une grande avec un tablier. Et une petite qui lui ressemble.",
       "indices": [
         "Près de la maquette, une photo cache son dos.",
-        "Le cadre est contre la paroi. Passe derrière !",
-        "Derrière le cadre, regarde vers la paroi."
+        "Le cadre est contre la paroi. Entre par le côté !",
+        "Sur le côté du cadre, regarde derrière lui."
       ]
     },
     {
@@ -816,7 +820,7 @@
       "etiquette": "Pour toi, qui as tout retrouvé. Merci d'avoir réveillé le grenier.",
       "indices": [
         "Près de la maquette, mon dernier mot t'attend.",
-        "Rebond, bouton, puis descente et saut vers la maquette !",
+        "Tambour, bouton, puis dévale la pente et saute !",
         "Du haut de la descente, regarde la petite maquette."
       ]
     }
@@ -834,5 +838,12 @@
     "page_fin": "Tu as réveillé mon grenier. Quelqu'un monte, je crois. — L.",
     "apres_fin": "Il reste des secrets. Le grenier t'attend, rien ne presse.",
     "page_complete": "Tout est retrouvé. Maintenant, à toi de construire. — L."
+  },
+  "carnet": {
+    "_doc": "Page de la prochaine région endormie uniquement. {n} = secrets qui manquent (≥ 2), {pronom} = regions.<id>.pronom. Pour la Trappe, utiliser les variantes trappe_*.",
+    "reveil_plusieurs": "Encore {n} secrets, et {pronom} se réveille.",
+    "reveil_un": "Plus qu'un secret, et {pronom} se réveille !",
+    "trappe_plusieurs": "Encore {n} secrets, et la trappe s'entrouvre.",
+    "trappe_un": "Plus qu'un secret, et la trappe s'entrouvre !"
   }
 }
