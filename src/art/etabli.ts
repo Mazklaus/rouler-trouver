@@ -185,7 +185,7 @@ export function createScrewBox(open = false): THREE.Group {
   return g;
 }
 
-/** Marteau en mousse : debout (manche vertical, 5 m) avant ; `marteau-pont` couché le long de X, tête au +X. */
+/** Marteau en mousse : debout (manche vertical, 5 m) avant ; `marteau-pont` couché le long de X, tête au +X, couchée en travers. */
 export function createFoamHammer(fallen = false): THREE.Group {
   const g = group(fallen ? 'marteau-pont' : 'marteau');
   const inner = new THREE.Group();
@@ -198,6 +198,8 @@ export function createFoamHammer(fallen = false): THREE.Group {
   if (fallen) {
     inner.rotation.z = -Math.PI / 2;
     inner.position.set(-2.4, 0.8, 0);
+    // Tête couchée à plat, en travers (le long de Z), posée au sol comme le manche : elle ne se dresse pas.
+    head.rotation.set(Math.PI / 2, 0, 0);
   }
   g.add(inner);
   return g;
