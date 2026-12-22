@@ -77,13 +77,13 @@ describe('Plancher (Rapier)', () => {
     expect(r.world.velocity.x).toBeGreaterThan(3);
   });
 
-  it('S1 : le panneau derrière le rouleau de ficelle (côté nord, caché par la ficelle)', () => {
-    const r = play(route([[1.5, 1.6]]), 6);
+  it('S1 : le panneau derrière le rouleau de ficelle (côté sud : il faut la contourner)', () => {
+    const r = play(route([[4.2, 1.5], [4.2, 4.1], [2.5, 4.1]]), 6);
     expect(r.found).toContain('plancher-01');
   });
 
   it('S2 : le ticket au dos de la pile de livres', () => {
-    const r = play(route([[-3.5, 0.6], [-5, 0.6]]), 8);
+    const r = play(route([[-5, 1.5], [-5, 2.3]]), 8);
     expect(r.found).toContain('plancher-02');
   });
 
@@ -132,5 +132,14 @@ describe('ZoneWorld', () => {
     const w = new ZoneWorld(PLANCHER, PLANCHER.spawns['depuis-malle']);
     expect(w.position.x).toBeCloseTo(11);
     w.free();
+  });
+});
+
+describe('Plancher : rien ne se trouve par hasard', () => {
+  it('rouler tout droit depuis le départ, dans les 4 directions, ne trouve aucun secret en 3 s', () => {
+    for (const move of [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }]) {
+      const r = play(() => ({ move }), 3);
+      expect(r.found, JSON.stringify(move)).toEqual([]);
+    }
   });
 });
