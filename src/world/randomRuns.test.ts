@@ -44,7 +44,8 @@ describe('parcours aléatoires', () => {
 
   it('au-dessus de 15 % : erreur, ou avertissement si la zone est provisoire', () => {
     const exp = [{ id: 'essai-01', rate: 0.4, worstSpawn: 'default', worstRate: 0.4 }, { id: 'essai-02', rate: 0.15, worstSpawn: 'default', worstRate: 0.15 }];
-    expect(exposureIssues(zone(false), exp).map((i) => i.severity)).toEqual(['error']);
-    expect(exposureIssues(zone(true), exp).map((i) => i.severity)).toEqual(['warning']);
+    expect(exposureIssues(zone(false), exp).map((i) => i.severity)).toEqual(['error', 'warning']);
+    expect(exposureIssues(zone(true), exp).map((i) => i.severity)).toEqual(['warning', 'warning']);
+    expect(exposureIssues(zone(false), exp)[1]!.message).toContain('proche du seuil');
   });
 });

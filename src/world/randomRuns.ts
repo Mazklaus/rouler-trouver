@@ -14,6 +14,11 @@ import { FIXED_DT, ZoneWorld } from './ZoneWorld';
 
 /** Seuil du Game Director. */
 export const MAX_RANDOM_RATE = 0.15;
+/**
+ * Marge : sur 64 parcours, l'écart type d'un taux de 15 % est d'environ 4,5 points. Au-dessus de 10 %,
+ * un avertissement (jamais bloquant) invite à vérifier en local avec HASARD_RUNS=150.
+ */
+export const WATCH_RANDOM_RATE = 0.1;
 
 export interface RandomRunOptions {
   runs: number;
@@ -106,15 +111,21 @@ export function measureExposure(zone: Zone, opts: RandomRunOptions = CI_RUNS): S
   });
 }
 
-/** Problèmes à signaler : secret trouvé par hasard dans plus de MAX_RANDOM_RATE des parcours. */
+/**
+ * Problèmes à signaler : au-dessus de MAX_RANDOM_RATE, erreur (avertissement si la zone est provisoire) ;
+ * entre WATCH_RANDOM_RATE et MAX_RANDOM_RATE, avertissement « proche du seuil ».
+ */
 export function exposureIssues(zone: Zone, exposure: readonly SecretExposure[]): LevelIssue[] {
-  return exposure
-    .filter((e) => e.rate > MAX_RANDOM_RATE)
-    .map((e): LevelIssue => ({
-      zone: zone.id,
-      severity: zone.draft ? 'warning' : 'error',
-      message: `secret « ${e.id} » trouvé par hasard dans ${pct(e.rate)} des parcours (max ${pct(MAX_RANDOM_RATE)} ; ${pct(e.worstRate)} depuis « ${e.worstSpawn} »)`,
-    }));
+  const issues: LevelIssue[] = [];
+  for (const e of exposure) {
+    const detail = `${pct(e.rate)} des parcours (max ${pct(MAX_RANDOM_RATE)} ; ${pct(e.worstRate)} depuis « ${e.worstSpawn} »)`;
+    if (e.rate > MAX_RANDOM_RATE) {
+      issues.push({ zone: zone.id, severity: zone.draft ? 'warning' : 'error', message: `secret « ${e.id} » trouvé par hasard dans ${detail}` });
+    } else if (e.rate > WATCH_RANDOM_RATE) {
+      issues.push({ zone: zone.id, severity: 'warning', message: `secret « ${e.id} » proche du seuil : ${detail}, à vérifier avec HASARD_RUNS=150` });
+    }
+  }
+  return issues;
 }
 
 export const pct = (r: number): string => `${Math.round(r * 100)} %`;
