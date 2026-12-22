@@ -87,8 +87,8 @@ describe('Plancher (Rapier)', () => {
     expect(r.found).toContain('plancher-02');
   });
 
-  it('S3 : la clé sous le tabouret, en roulant à plat', () => {
-    const r = play(route([[2, -2], [5, -2]]), 6);
+  it('S3 : la clé sous le tabouret (côté -Z de l’assise), en roulant à plat', () => {
+    const r = play(route([[2, -2.5], [5, -2.5]]), 6);
     expect(r.found).toContain('plancher-06');
   });
 
