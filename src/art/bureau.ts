@@ -420,7 +420,7 @@ export function createInkwell(spill = 5): THREE.Group {
 
 /**
  * Compas. Replié (`compas`) : debout, 5 m, jambes serrées. Déplié (`compas-escalier`) :
- * couché le long de X en escalier de 5 marches qui monte de 0 à 2,5 m sur 6 m.
+ * couché le long de X en rampe de 1,5 m de large qui monte de 0 à 2,9 m sur 7,2 m (22°), bas en -X.
  */
 export function createCompass(unfolded = false): THREE.Group {
   const g = group(unfolded ? 'compas-escalier' : 'compas');
@@ -435,20 +435,33 @@ export function createCompass(unfolded = false): THREE.Group {
     g.add(at(cyl(0.12, 0.6, 'honey', 0.02, 8), 0, 4.9, 0));
     return g;
   }
-  const steps = 5;
-  const run = 6 / steps;
-  for (let i = 0; i < steps; i++) {
-    const h = (2.5 * (i + 1)) / steps;
-    g.add(at(block(run, h, 2, i % 2 ? 'honey' : 'terracotta', { r: 0.06, outline: 0.03 }), -3 + run * (i + 0.5), 0, 0));
+  // Rampe lisse le long de X (bas en -X, haut en +X) qui suit la collision du niveau :
+  // planche à dessus incliné, petites marches peintes, jambes du compas en limons.
+  const L = 7.2;
+  const H = 2.9;
+  const W = 1.5;
+  const slope = Math.atan2(H, L);
+  const len = Math.hypot(L, H);
+  const deck = new THREE.Group();
+  deck.add(at(block(len, 0.3, W, 'honey', { r: 0.06, outline: 0.03 }), 0, -0.3, 0));
+  const n = 7;
+  for (let i = 0; i < n; i++) {
+    const tread = block(0.12, 0.04, W - 0.2, i % 2 ? 'terracotta' : 'cream', { r: 0.015 });
+    tread.position.set(-len / 2 + (len / n) * (i + 0.5), 0, 0);
+    deck.add(tread);
   }
-  // Les deux jambes métalliques en limon de part et d'autre.
-  for (const z of [-1.1, 1.1]) {
-    const leg = withOutline(mesh(new THREE.CylinderGeometry(0.12, 0.12, 6.6, 8), decor('cream')), 0.02);
-    leg.rotation.z = Math.PI / 2 - Math.atan2(2.5, 6);
-    leg.position.set(0, 1.35, z);
+  deck.rotation.z = slope;
+  deck.position.y = H / 2; // dessus : y = 0 en -L/2, y = H en +L/2
+  g.add(deck);
+  // Socle sous le haut de la rampe, pour qu'elle ne flotte pas.
+  g.add(at(block(0.6, H - 0.3, W, 'terracotta', { r: 0.06, outline: 0.03 }), L / 2 - 0.3, 0, 0));
+  for (const z of [-W / 2 - 0.12, W / 2 + 0.12]) {
+    const leg = withOutline(mesh(new THREE.CylinderGeometry(0.1, 0.1, len + 0.4, 8), decor('cream')), 0.02);
+    leg.rotation.z = Math.PI / 2 + slope;
+    leg.position.set(0, H / 2 + 0.1, z);
     g.add(leg);
   }
-  g.add(at(cyl(0.45, 0.5, 'terracotta', 0.03, 14), 3, 2.3, 0));
+  g.add(at(cyl(0.45, 0.5, 'terracotta', 0.03, 14), L / 2 + 0.2, H, 0));
   return g;
 }
 
