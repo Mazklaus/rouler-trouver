@@ -35,13 +35,13 @@
         <label><span>Région</span>
           <select id="zone">
             <option value="plancher">Plancher</option><option value="malle">Malle de voyage</option><option value="jouets">Boîte à jouets</option>
-            <option value="bureau">Bureau-tiroirs</option><option value="etabli">Établi</option><option value="trappe">Trappe</option>
+            <option value="bureau">Bureau-tiroirs</option><option value="etabli">Établi</option>
           </select>
         </label>
         <label><span>Réveil de la région</span><input id="found" type="range" min="0" max="3" step="1" value="0" /><b class="val" id="foundVal">1 couche</b></label>
         <small>Endormie : nappe seule. Puis arpège, basse, mélodie.</small><br />
         <div id="ambEvents"></div>
-        <button class="secret" data-act="ending">Fin douce</button>
+        <button data-act="trapdoor">Rouler sur la trappe fermée</button><button class="secret" data-act="ending">Fin douce (séquence)</button>
       </section>
 
       <section>
