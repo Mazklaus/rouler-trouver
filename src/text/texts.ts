@@ -20,6 +20,13 @@ interface RawSecret {
 interface RawRegion {
   nom?: string;
   theme?: string;
+  pronom?: string;
+}
+interface RawCarnet {
+  reveil_plusieurs?: string;
+  reveil_un?: string;
+  trappe_plusieurs?: string;
+  trappe_un?: string;
 }
 interface RawEnding {
   etiquette_trappe?: string;
@@ -27,7 +34,7 @@ interface RawEnding {
   apres_fin?: string;
   page_complete?: string;
 }
-const raw = data as unknown as { regions?: Record<string, RawRegion>; secrets?: RawSecret[]; fin?: RawEnding };
+const raw = data as unknown as { regions?: Record<string, RawRegion>; secrets?: RawSecret[]; fin?: RawEnding; carnet?: RawCarnet };
 
 const secrets = new Map<string, SecretText>();
 for (const s of raw.secrets ?? []) {
@@ -47,6 +54,17 @@ export function zoneName(id: string, fallback: string): string {
 export function endingTexts(): { trapdoorLabel: string; page: string; after: string; complete: string } {
   const f = raw.fin ?? {};
   return { trapdoorLabel: f.etiquette_trappe ?? '', page: f.page_fin ?? '', after: f.apres_fin ?? '', complete: f.page_complete ?? '' };
+}
+
+/**
+ * Phrase du carnet sur la page de la prochaine région endormie (Narrative Designer, objet « carnet »).
+ * Vide si le texte manque.
+ */
+export function wakeLine(zoneId: string, missing: number): string {
+  const c = raw.carnet ?? {};
+  const trappe = zoneId === 'trappe';
+  const tpl = (trappe ? (missing > 1 ? c.trappe_plusieurs : c.trappe_un) : missing > 1 ? c.reveil_plusieurs : c.reveil_un) ?? '';
+  return tpl.replace('{n}', String(missing)).replace('{pronom}', raw.regions?.[zoneId]?.pronom ?? 'elle');
 }
 
 export function zoneTheme(id: string): string | undefined {
