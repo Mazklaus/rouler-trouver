@@ -79,7 +79,7 @@ Options communes : `kind` (`ground` par défaut, ou `bounce` = rebond), `surface
 { "center": [80, 1, -0.5], "size": [3, 2, 3], "model": "buisson" }
 ```
 
-Bouli passe au travers. Par défaut c'est une cachette (`hideout: true`) : un indice turquoise est posé dessus, et elle **reste opaque** quand elle cache Bouli (la silhouette de Bouli s'affiche à travers), pour ne pas révéler le secret. `hideout: false` pour un décor traversable qui ne cache rien.
+`center`/`size` décrivent la boîte de la cachette ; un `model` y est posé par son bas (bas de la boîte = `center.y - size.y / 2`). Bouli passe au travers. Par défaut c'est une cachette (`hideout: true`) : un indice turquoise est posé dessus, et elle **reste opaque** quand elle cache Bouli (la silhouette de Bouli s'affiche à travers), pour ne pas révéler le secret. `hideout: false` pour un décor traversable qui ne cache rien.
 
 ## `props` : objets purement visuels
 
