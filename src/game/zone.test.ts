@@ -32,14 +32,18 @@ describe('parseZone', () => {
         nooks: [{ id: 1, center: [0, 0, 0], radius: 8 }],
         meches: [{ nook: 1, position: [2, 0, 2] }],
         portals: [{ to: 'test', center: [0, 1, 4], size: [2, 2, 1] }],
-        props: [{ model: 'tabouret', position: [0, 0, 0], scale: 2 }],
+        props: [
+          { model: 'tabouret', position: [0, 0, 0], scale: 2 },
+          { model: 'carton', position: [4, 0, 0], hideout: true },
+        ],
         decors: [{ center: [0, 1, 0], size: [1, 1, 1], hideout: false }],
       }),
     );
     expect(z.secrets[0]).toMatchObject({ requires: 'plaque', nook: 1 });
     expect(z.switches[0]).toMatchObject({ kind: 'plate', size: { x: 1, y: 0.3, z: 1 } });
     expect(z.portals[0]!.spawn).toBe('default');
-    expect(z.props[0]).toMatchObject({ scale: 2, rotation: { x: 0, y: 0, z: 0 } });
+    expect(z.props[0]).toMatchObject({ scale: 2, rotation: { x: 0, y: 0, z: 0 }, hideout: false });
+    expect(z.props[1]!.hideout).toBe(true);
     expect(z.decors[0]!.hideout).toBe(false);
     expect(z.meches).toHaveLength(1);
   });

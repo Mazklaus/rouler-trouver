@@ -28,6 +28,9 @@ export class Hud {
   private readonly toast: HTMLElement;
   private readonly notebook: HTMLElement;
   private readonly fade: HTMLElement;
+  private readonly help: HTMLElement;
+  /** Sections ajoutées en bas du carnet (réglages de caméra…). */
+  private readonly sections: HTMLElement[] = [];
   private popTimer = 0;
   private toastTimer = 0;
 
@@ -44,7 +47,7 @@ export class Hud {
     this.counter = el('div', 'hud-counter');
     this.pop = el('div', 'hud-pop', '+1 secret !');
     this.toast = el('div', 'hud-toast');
-    const help = el('div', 'hud-help', '⬅⬆⬇➡ / ZQSD rouler · Espace sauter · Souris (glisser) caméra · Tab ou Échap carnet');
+    const help = (this.help = el('div', 'hud-help', helpText('keyboard', 'ZQSD / WASD')));
     this.notebook = el('div', 'hud-notebook');
     root.append(this.fade, this.counter, this.pop, this.toast, help, this.notebook);
     document.body.append(root);
@@ -53,6 +56,7 @@ export class Hud {
     bus.on('secret:found', () => this.discovered());
     bus.on('ball:respawn', () => this.flash());
     bus.on('notebook:toggle', ({ open }) => this.showNotebook(open));
+    bus.on('input:device', ({ device, moveKeys }) => (this.help.textContent = helpText(device, moveKeys)));
     bus.on('zone:enter', ({ zone }) => this.say(zoneName(zone.id, zone.name)));
     bus.on('zone:unlocked', ({ zone }) => this.say(`${zoneName(zone.id, zone.name)} s'éveille !`));
     bus.on('portal:locked', ({ zone }) => this.say(`${zoneName(zone.id, zone.name)} dort encore…`));
@@ -87,8 +91,14 @@ export class Hud {
       }
       this.notebook.append(block);
     }
+    this.notebook.append(...this.sections);
     this.notebook.append(el('div', 'zone', 'Tab ou Échap pour reprendre'));
     this.notebook.classList.toggle('show', open);
+  }
+
+  /** Ajoute une section en bas du carnet (ex. réglages de caméra). */
+  addNotebookSection(section: HTMLElement): void {
+    this.sections.push(section);
   }
 
   private flash(): void {
@@ -99,6 +109,13 @@ export class Hud {
     // Le compteur permanent ne révèle pas le total (maquette UI) ; le carnet, si.
     this.counter.textContent = `● ${this.progress.totalFound} / ?`;
   }
+}
+
+/** Rappel des touches, adapté au périphérique et aux lettres du clavier. */
+function helpText(device: 'keyboard' | 'gamepad', moveKeys: string): string {
+  return device === 'gamepad'
+    ? 'Stick gauche rouler · A sauter · Stick droit caméra · LB/RB zoom · Menu carnet'
+    : `⬅⬆⬇➡ / ${moveKeys} rouler · Espace sauter · Souris (glisser) caméra · Molette zoom · Tab ou Échap carnet`;
 }
 
 function el(tag: string, className: string, text = ''): HTMLElement {

@@ -30,13 +30,15 @@ describe('CameraRig', () => {
     const { rig, ball } = setup();
     const w = wall();
     rig.addOccluder(w);
+    const original = w.material as THREE.Material;
     run(rig, ball, 1);
-    const mat = w.material as THREE.Material;
-    expect(mat.opacity).toBeCloseTo(RIG.fadedOpacity, 1);
+    expect((w.material as THREE.Material).opacity).toBeCloseTo(RIG.fadedOpacity, 1);
+    expect(original.opacity).toBe(1);
     w.position.set(50, 0, 0);
     w.updateMatrixWorld();
     run(rig, ball, 1);
-    expect(mat.opacity).toBe(1);
+    // Une fois opaque, le décor retrouve sa matière d'origine (qui suit le réveil des couleurs).
+    expect(w.material).toBe(original);
   });
 
   it('ne rend jamais transparente une cachette : silhouette de Bouli à la place', () => {
@@ -56,6 +58,23 @@ describe('CameraRig', () => {
     rig.addOccluder(w);
     run(rig, ball, 1);
     expect(shared.opacity).toBe(1);
+  });
+
+  it('gère un groupe (modèle d’art) et suit la couleur de la matière d’origine', () => {
+    const { rig, ball } = setup();
+    const group = new THREE.Group();
+    const shared = new THREE.MeshToonMaterial({ color: 0x000000 });
+    const part = new THREE.Mesh(new THREE.BoxGeometry(4, 20, 0.5), shared);
+    group.add(part);
+    group.position.set(0, 0, 4);
+    group.updateMatrixWorld();
+    rig.addOccluder(group);
+    run(rig, ball, 1);
+    shared.color.setHex(0xffffff);
+    run(rig, ball, 0.1);
+    expect((part.material as THREE.MeshToonMaterial).color.getHex()).toBe(0xffffff);
+    rig.clearOccluders();
+    expect(part.material).toBe(shared);
   });
 
   it('tourne avec la souris ou le stick, selon les réglages', () => {

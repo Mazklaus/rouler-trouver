@@ -35,8 +35,9 @@ async function start(): Promise<void> {
 
   // Avant la scène, pour entendre le premier « zone:enter » ; la caméra est lue à chaque image.
   installAudio(bus, () => scene.camera, progress);
-  new Hud(progress, bus);
+  const hud = new Hud(progress, bus);
   const scene = new GameScene(renderer, progress, bus);
+  hud.addNotebookSection(scene.cameraSettingsPanel.element);
   const resize = (): void => {
     const { clientWidth: w, clientHeight: h } = container;
     renderer.setSize(w, h);
