@@ -77,23 +77,38 @@ describe('Plancher (Rapier)', () => {
     expect(r.world.velocity.x).toBeGreaterThan(3);
   });
 
-  it('S1 : le panneau derrière le rouleau de ficelle (côté sud : il faut la contourner)', () => {
-    const r = play(route([[4.2, 1.5], [4.2, 4.1], [2.5, 4.1]]), 6);
+  it('S1 : le panneau dans le trou du rouleau de ficelle, en sautant dessus', () => {
+    const r = play(route([[6.5, 4], [6.5, 1.5]], [6.5, 2.7]), 8);
     expect(r.found).toContain('plancher-01');
   });
 
-  it('S2 : le ticket au dos de la pile de livres', () => {
-    const r = play(route([[-5, 1.5], [-5, 2.3]]), 8);
+  it('S1 : en roulant autour du rouleau sans sauter, on ne le touche pas', () => {
+    const r = play(route([[6.5, 4], [6.5, 1.5]]), 8);
+    expect(r.found).not.toContain('plancher-01');
+  });
+
+  it('S2 : le ticket sous les livres qui dépassent, au dos de la pile (on entre par le nord)', () => {
+    const r = play(route([[-5, 1.5], [-5, 3.7]]), 8);
     expect(r.found).toContain('plancher-02');
   });
 
-  it('S3 : la clé sous le tabouret (côté -Z de l’assise), en roulant à plat', () => {
-    const r = play(route([[2, -2.5], [5, -2.5]]), 6);
+  it('S2 : les serre-livres ferment les côtés', () => {
+    const r = play(route([[-7.5, 2], [-7.5, 3.7], [-5, 3.7]]), 8);
+    expect(r.found).not.toContain('plancher-02');
+  });
+
+  it('S3 : la clé sous le tabouret, en entrant par le sud (barreaux sur les trois autres côtés)', () => {
+    const r = play(route([[5, 0.5], [5, -2.3]]), 6);
     expect(r.found).toContain('plancher-06');
   });
 
-  it('S4 : la boîte à boutons, dans le couloir derrière le carton', () => {
-    const r = play(route([[10, -6], [10, -13], [7, -13]]), 10);
+  it('S3 : par l’ouest, le barreau arrête Bouli', () => {
+    const r = play(route([[2, -2.3], [5, -2.3]]), 6);
+    expect(r.found).not.toContain('plancher-06');
+  });
+
+  it('S4 : la boîte à boutons, au fond de la fente entre les deux cartons', () => {
+    const r = play(route([[9.6, -6], [9.6, -13.3]]), 10);
     expect(r.found).toContain('plancher-04');
   });
 
