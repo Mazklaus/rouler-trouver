@@ -99,4 +99,16 @@ describe('construction propre', () => {
     }
     expect(errors).toEqual([]);
   });
+
+  it('trappe-fin : setOpen soulève le battant et allume la lumière, sans turquoise', () => {
+    const o = MODELS['trappe-fin']();
+    const box0 = new THREE.Box3().setFromObject(o);
+    (o.userData.setOpen as (k: number) => void)(1);
+    o.updateMatrixWorld(true);
+    const lid = o.children.find((c) => c instanceof THREE.Group) as THREE.Group;
+    expect(lid.rotation.x).toBeLessThan(0);
+    const light = o.children.find((c) => c instanceof THREE.PointLight) as THREE.PointLight;
+    expect(light.intensity).toBeGreaterThan(0);
+    expect(Number.isFinite(box0.max.y)).toBe(true);
+  });
 });

@@ -42,7 +42,21 @@ let hint: THREE.Object3D;
 const target = new THREE.Vector3(0, 0.5, 0);
 let camDist = 9;
 let camHeight = 6.5;
-if (scene_ === 'etabli') {
+if (scene_ === 'fin') {
+  // Fin douce : la trappe du Plancher entrouverte (?open=0..1), Mèche qui l'éclaire, Bouli au bord de la lumière.
+  const floor = mesh(new THREE.BoxGeometry(14, 0.2, 14), decor('cream'));
+  floor.position.y = -0.1;
+  scene.add(floor);
+  const trap = place('trappe-fin', 0, 0, 0);
+  (trap.userData.setOpen as (k: number) => void)(params.has('open') ? Number(params.get('open')) : 1);
+  bouli = place('bouli', 0.4, 0.5, 2.6, 0.4);
+  meche = place('meche', -2.4, 0.22, 2.2, Number(params.get('mr') ?? 2.4));
+  hint = place('indice', 30, 0, 30);
+  hint.visible = false;
+  target.set(0, 0.5, 0.8);
+  camDist = 7;
+  camHeight = 4.5;
+} else if (scene_ === 'etabli') {
   place('etabli-interieur', 0, 0, -4);
   const row1: Array<[string, number]> = [['etau', -11], ['tablier', -6], ['boite-vis', -1.5], ['boite-vis-ouverte', 3.5], ['pot-colle', 8], ['reveil', 12]];
   for (const [k, x] of row1) place(k, x, 0, 12);
