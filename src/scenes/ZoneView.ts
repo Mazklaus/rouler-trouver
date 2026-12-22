@@ -157,6 +157,12 @@ export class ZoneView {
     setOpen?.(k);
   }
 
+  /** Force de la lumière de la trappe : 1 pendant la séquence de fin, 0 = lueur douce qui reste ensuite. */
+  setTrapdoorGlow(g: number): void {
+    const setGlow = this.trapdoor?.userData.setGlow as ((g: number) => void) | undefined;
+    setGlow?.(g);
+  }
+
   /** Objet lié à un interrupteur : `requires` l'affiche, `hiddenWhen` le cache (voir sync). */
   private gate(g: { requires?: string; hiddenWhen?: string }, object: THREE.Object3D): void {
     if (!g.requires && !g.hiddenWhen) return;

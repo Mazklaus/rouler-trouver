@@ -19,6 +19,8 @@ export const ENDING = {
   spin: 1.2,
   /** Distance au bord à laquelle Bouli s'arrête (m). */
   arrive: 0.35,
+  /** Fondu de la pleine lumière vers la lueur douce, une fois la main rendue (s). */
+  glowFade: 2.5,
   /** Au-delà de cette distance au bord (m), la séquence commence par poser Bouli au point d'arrivée de la trappe. */
   reach: 3.5,
   /** Force de l'entrée de déplacement simulée (0 à 1) : un roulé doux. */
