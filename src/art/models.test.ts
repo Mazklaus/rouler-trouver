@@ -4,6 +4,7 @@ import { BOULI_RADIUS, updateMeche } from './characters';
 import { BALL } from '../game/control';
 import { applyWake, decor } from './materials';
 import { MODELS } from './models';
+import { hintScaleForDistance } from './hint';
 import { ASLEEP, AWAKE, HERO, HINT, RESERVED, wakeColor } from './palette';
 
 /** Couleurs de toutes les matières d'un objet. */
@@ -61,5 +62,13 @@ describe('réveil de la palette', () => {
     expect(m.color.getHex()).toBe(AWAKE.lake);
     applyWake(0);
     expect(m.color.getHex()).toBe(ASLEEP.lake);
+  });
+});
+
+describe('indice', () => {
+  it('grossit jusqu’à 1,5 fois quand la caméra est loin', () => {
+    expect(hintScaleForDistance(5)).toBe(1);
+    expect(hintScaleForDistance(40)).toBeCloseTo(1.5);
+    expect(hintScaleForDistance(17)).toBeGreaterThan(1);
   });
 });
