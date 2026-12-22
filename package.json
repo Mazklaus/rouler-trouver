@@ -8,8 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "check:levels": "vitest run --silent=false src/zones/levels.test.ts"
+    "test": "vitest run --exclude 'src/zones/hasard/**'",
+    "check:levels": "vitest run --silent=false src/zones/levels.test.ts src/zones/hasard/"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",
