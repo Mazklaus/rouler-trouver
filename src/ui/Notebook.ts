@@ -10,7 +10,7 @@ import type { EventBus } from '../game/events';
 import type { Progress } from '../game/progress';
 import type { Zone } from '../game/zone';
 import { ENDING_AT } from '../zones';
-import { endingTexts, secretText, wakeLine, zoneName, zoneTheme } from '../text/texts';
+import { endingTexts, secretText, zoneName, zoneTheme } from '../text/texts';
 import type { HintBook } from './hintBook';
 import { button, el } from './style';
 import type { UiInput } from './UiInput';
@@ -117,13 +117,10 @@ export class Notebook {
   private renderRegion(z: Zone): void {
     const p = this.page;
     p.replaceChildren(el('h3', '', zoneName(z.id, z.name)));
-    const wake = wakeLine(this.progress.zones, z.id, this.progress.totalFound, ENDING_AT);
     if (!this.progress.isUnlocked(z.id)) {
       p.append(el('p', 'theme', 'Cette région dort encore. Chaque secret trouvé réveille un peu plus le grenier…'));
-      if (wake) p.append(el('p', 'label', wake));
       return;
     }
-    if (wake) p.append(el('p', 'label', wake));
     const theme = zoneTheme(z.id);
     if (theme) p.append(el('p', 'theme', theme));
 
