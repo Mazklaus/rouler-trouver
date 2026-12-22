@@ -97,14 +97,24 @@ describe('Malle de voyage (Rapier)', () => {
     }
   });
 
-  describe('belvédères : les escaliers se montent en sautant', () => {
-    const up = (p: Vec3) => p.y < 4.3;
-    it('quai du Train (4,5 m)', () => {
-      const r = play(route([[0, 6], [0, -2]], up), 8, [0, 0.5, 7.5]);
+  describe('belvédères', () => {
+    it('quai du Train : en tenant « avant » depuis l’arrivée, Bouli monte la rampe sans sauter (retour du GD)', () => {
+      let maxY = 0;
+      const r = play((w) => {
+        maxY = Math.max(maxY, w.position.y);
+        return { move: { x: 0, y: 1 } };
+      }, 4, MALLE.spawns['depuis-plancher']!);
+      expect(maxY).toBeGreaterThan(4.6);
+      expect(r.found).toEqual([]);
+    });
+    it('aucune marche ni rien d’infranchissable dans l’axe de l’arrivée', () => {
+      // En 4 s, Bouli a dépassé le haut de la rampe et roule sur le quai.
+      const r = play(() => ({ move: { x: 0, y: 1 } }), 4, MALLE.spawns['depuis-plancher']!);
+      expect(r.end.z).toBeLessThan(-4);
       expect(r.end.y).toBeGreaterThan(4.6);
     });
-    it('dune de la Mer (4,5 m)', () => {
-      const r = play(route([[0, -10], [0, -19]], up), 8, [0, 0.5, -9]);
+    it('dune de la Mer (4,5 m) par sa rampe, sans sauter', () => {
+      const r = play(route([[14.5, -15.5], [0, -15.5], [0, -19]]), 12, [15, 0.5, -12]);
       expect(r.end.y).toBeGreaterThan(4.6);
     });
     it('sentier puis sommet de la Montagne (8 m)', () => {
@@ -115,8 +125,8 @@ describe('Malle de voyage (Rapier)', () => {
 
   // [id, départ, axe, sens, fenêtre de saut]
   const runs: [string, [number, number, number], 'x' | 'z', 1 | -1, [number, number] | undefined][] = [
-    ['malle-02', [1.5, 5, -2], 'x', -1, [-7.33, -6.95]],
-    ['malle-05', [-1.5, 5, -2], 'x', 1, undefined],
+    ['malle-02', [1.5, 5, -6], 'x', -1, [-7.33, -6.95]],
+    ['malle-05', [-1.5, 5, -6], 'x', 1, undefined],
     ['malle-07', [1.5, 5, -19], 'x', -1, [-8.33, -7.95]],
     ['malle-09', [-1.5, 5, -19], 'x', 1, undefined],
     ['malle-10', [0, 5, -17.5], 'z', -1, [-26.33, -25.95]],
@@ -139,29 +149,29 @@ describe('Malle de voyage (Rapier)', () => {
   describe('sans élan, les secrets d’élan restent hors de portée', () => {
     const none = (r: { found: string[] }, id: string) => expect(r.found).not.toContain(id);
     it('vides : départ arrêté sur la lèvre, saut au bord', () => {
-      none(play(dash('x', -1, -2.2, [-7.33, -7.1]), 5, [-6.5, 2.5, -2]), 'malle-02');
+      none(play(dash('x', -1, -6.2, [-7.33, -7.1]), 5, [-6.5, 2.5, -6]), 'malle-02');
       none(play(dash('x', -1, -19.2, [-8.33, -8.1]), 5, [-6.6, 2.5, -19]), 'malle-07');
       none(play(dash('z', -1, 0, [-26.33, -26.1]), 5, [0, 2.5, -25.5]), 'malle-10');
       none(play(dash('x', 1, -52.6, [7.55, 7.77]), 5, [7.0, 4.5, -52.5]), 'malle-14');
     });
     it('vides : en fonçant sans sauter, Bouli tombe', () => {
-      none(play(dash('x', -1, -2.2), 8, [1.5, 5, -2]), 'malle-02');
+      none(play(dash('x', -1, -6.2), 8, [1.5, 5, -6]), 'malle-02');
       none(play(dash('x', 1, -52.6), 8, [-1.5, 8.5, -52.5]), 'malle-14');
     });
     it('pentes raides : départ arrêté au pied, stick à fond', () => {
-      none(play(dash('x', 1, -2.2), 6, [8.9, 0.5, -2]), 'malle-05');
+      none(play(dash('x', 1, -6.2), 6, [8.9, 0.5, -6]), 'malle-05');
       none(play(dash('x', 1, -19.6), 6, [8.9, 0.5, -19]), 'malle-09');
       none(play(dash('x', -1, -52.6), 6, [-7.2, 4.5, -52.5]), 'malle-11');
       none(play(dash('x', 1, -44.9), 6, [7.4, 0.5, -44.7]), 'malle-15');
     });
     it('pentes raides : impossible d’y entrer en biais depuis le sol (murets)', () => {
-      none(play(route([[11.5, -2.2], [14.6, -2.2]], () => false, 5), 8, [3, 0.5, 6]), 'malle-05');
+      none(play(route([[11.5, -6.2], [14.6, -6.2]], () => false, 5), 8, [5, 0.5, 6]), 'malle-05');
       none(play(route([[11.5, -19.6], [13.8, -19.6]], () => false, 5), 8, [3, 0.5, -12]), 'malle-09');
       none(play(route([[10, -44.9], [12.7, -44.9]], () => false, 5), 8, [3, 0.5, -38]), 'malle-15');
     });
     it('aucun raccourci depuis le sol ou le sentier', () => {
       // Du sol, sauter contre les plateaux d'arrivée (2 m et plus).
-      none(play(route([[-14.5, -2.2]], () => true, 5), 6, [-10, 0.5, -2]), 'malle-02');
+      none(play(route([[-14.5, -6.2]], () => true, 5), 6, [-10, 0.5, -6]), 'malle-02');
       none(play(route([[-14.8, -19.2]], () => true, 5), 6, [-11, 0.5, -24]), 'malle-07');
       none(play(route([[0, -32.9]], () => true, 5), 6, [0, 0.5, -29]), 'malle-10');
       // Depuis la plus basse marche du sentier de la Montagne, vers le plateau de malle-10.
@@ -199,14 +209,14 @@ describe('Malle de voyage (Rapier)', () => {
       expect(stick.y).toBeCloseTo(key.y);
     });
     it('stick réel un peu en dessous de 1 (0,97 et légère dérive) : le saut de malle-02 passe quand même', () => {
-      const base = dash('x', -1, -2.2, [-7.33, -6.95]);
+      const base = dash('x', -1, -6.2, [-7.33, -6.95]);
       const viaPad: Control = (w) => {
         const c = base(w);
         // Le stick physique : axe y inversé, amplitude 0,97 au lieu de 1.
         const m = padFrame(pad(c.move.x * 0.97, -c.move.y * 0.97), new Set(), 1 / 60).move;
         return { move: m, jump: c.jump };
       };
-      expect(play(viaPad, 8, [1.5, 5, -2]).found).toContain('malle-02');
+      expect(play(viaPad, 8, [1.5, 5, -6]).found).toContain('malle-02');
     });
   });
 });
