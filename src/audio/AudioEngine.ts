@@ -10,6 +10,7 @@
  */
 import {
   activeLayers,
+  layersFromWake,
   discoveryMotif,
   hintInterval,
   hintLevel,
@@ -21,6 +22,7 @@ import {
   type SurfaceMaterial,
   type Vec3Like,
 } from '../game/sound';
+import { MECHE } from '../game/meche';
 import { envelope } from './synth';
 import { MusicPlayer, PLANCHER_THEME, type MusicTheme } from './MusicPlayer';
 
@@ -79,6 +81,7 @@ export class AudioEngine {
 
   private music: MusicPlayer | null = null;
   private pendingTheme: MusicTheme = PLANCHER_THEME;
+  private wakeLayers: number | null = null;
   private found = 0;
   private total = 6;
   private volumes = { master: 0.8, music: 0.6, sfx: 0.9 };
@@ -129,7 +132,7 @@ export class AudioEngine {
 
     this.music = new MusicPlayer(ctx, this.duck, this.reverbSend);
     this.music.play(this.pendingTheme);
-    this.music.setLayers(activeLayers(this.found, this.total));
+    this.music.setLayers(this.wakeLayers ?? activeLayers(this.found, this.total));
   }
 
   setVolumes(v: Partial<{ master: number; music: number; sfx: number }>): void {
@@ -148,9 +151,16 @@ export class AudioEngine {
     this.pendingTheme = theme;
     this.found = found;
     this.total = total;
+    this.wakeLayers = null;
     if (!this.music) return;
     this.music.play(theme);
     this.music.setLayers(activeLayers(found, total));
+  }
+
+  /** Réveil de la zone (0 à 1) tel qu'envoyé par le jeu : règle directement les couches. */
+  setWake(wake: number): void {
+    this.wakeLayers = layersFromWake(wake);
+    this.music?.setLayers(this.wakeLayers);
   }
 
   /** Nombre de secrets trouvés dans la zone : la musique se réveille couche par couche. */
@@ -250,6 +260,11 @@ export class AudioEngine {
 
   // ---------- Secrets ----------
 
+  /** Oreille à `pos`, orientée comme la caméra (vecteur avant quelconque, seule sa partie horizontale compte). */
+  setListenerForward(pos: Vec3Like, forward: Vec3Like): void {
+    this.setListener(pos, Math.atan2(-forward.x, -forward.z));
+  }
+
   /** Position de l'oreille (Bouli) et direction de la caméra (yaw en radians). */
   setListener(pos: Vec3Like, yaw: number): void {
     this.listener = { x: pos.x, y: pos.y, z: pos.z };
@@ -320,7 +335,8 @@ export class AudioEngine {
     const v = this.sleepers.get(id);
     if (!v || v.blinking === blinking) return;
     v.blinking = blinking;
-    v.timer = blinking ? 0 : 1.5;
+    // Premier déclic après les deux clignements, comme blinkClick() côté art.
+    v.timer = blinking ? 2 * (MECHE.blinkOn + MECHE.blinkOff) : 1.5;
   }
 
   /** Un meuble (ou une région) se réveille : bâillement grinçant puis petit accord lumineux. Il ne ronfle plus. */
@@ -364,6 +380,37 @@ export class AudioEngine {
     this.noiseBurst(t, 0.012, 'highpass', 2500, 0.3, out);
     this.pluck(2100, t, 0.04, 0.05, out, 'square');
     this.noiseBurst(t + 0.05, 0.01, 'highpass', 3200, 0.18, out);
+  }
+
+  /** Interrupteur pressé (plaque, bouton, levier) : un « clonk » de bois, puis un petit carillon. */
+  switchPress(): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    this.pluck(180, t, 0.12, 0.3, this.sfx, 'triangle');
+    this.noiseBurst(t, 0.04, 'bandpass', 900, 0.25);
+    [72, 76].forEach((m, i) => this.pluck(midiToHz(m), t + 0.15 + i * 0.1, 0.6, 0.07, this.sfx));
+  }
+
+  /** Passage encore endormi : deux petits coups de bois feutrés, jamais un refus sec. */
+  knock(): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    for (const dt of [0, 0.16]) {
+      this.pluck(150, t + dt, 0.1, 0.22, this.sfx, 'triangle');
+      this.noiseBurst(t + dt, 0.03, 'lowpass', 700, 0.15);
+    }
+  }
+
+  /** Fin douce : la signature en version longue, puis un accord qui s'ouvre. */
+  ending(): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    this.discover(undefined, 1);
+    const t = ctx.currentTime + 1.6;
+    [41, 53, 60, 65, 69, 72, 77].forEach((m, i) => this.musicBoxNote(midiToHz(m + 12), t + i * 0.12, 3.5, 0.07));
+    this.music?.setLayers(4);
   }
 
   // ---------- Interface ----------
@@ -433,7 +480,7 @@ export class AudioEngine {
       if (v.timer > 0 || d > SLEEPER_RANGE) continue;
       if (v.blinking) {
         this.lampClick(this.sleeperOut(v));
-        v.timer = 1.2;
+        v.timer = MECHE.blinkPeriod;
       } else {
         this.snoreBreath(v);
         v.timer = (v.kind === 'lamp' ? 4.2 : 5.5) + Math.random() * 0.8;

@@ -1,5 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { activeLayers, discoveryMotif, hintInterval, hintLevel, landingGain, MATERIALS, midiToHz, musicDuck, rollParams, ROLL_MAX_SPEED } from './sound';
+import {
+  activeLayers,
+  discoveryMotif,
+  furnitureId,
+  hintInterval,
+  hintLevel,
+  hintTargets,
+  lampId,
+  landingGain,
+  layersFromWake,
+  MATERIALS,
+  midiToHz,
+  musicDuck,
+  rollParams,
+  ROLL_MAX_SPEED,
+  sleepersFor,
+  type ProgressView,
+} from './sound';
+import { parseZone, SURFACES } from './zone';
 
 describe('roulé', () => {
   it('est muet à l’arrêt et en l’air', () => {
@@ -57,5 +75,51 @@ describe('musique', () => {
     expect(activeLayers(2, 6)).toBe(2);
     expect(activeLayers(6, 6)).toBe(4);
     expect(activeLayers(15, 15)).toBe(4);
+  });
+});
+
+describe('branchement sur les zones', () => {
+  const zone = parseZone({
+    format: 1,
+    id: 'test',
+    name: 'Test',
+    spawns: { default: [0, 0.5, 0] },
+    blocks: [{ shape: 'flat', x: [-5, 5], z: [-5, 5], top: 0 }],
+    secrets: [
+      { id: 'a', type: 'hidden', position: [1, 0.5, 0], nook: 1 },
+      { id: 'b', type: 'trigger', position: [2, 0.5, 0], nook: 1, requires: 'plaque' },
+      { id: 'c', type: 'hidden', position: [3, 0.5, 0], nook: 2 },
+    ],
+    meches: [
+      { nook: 1, position: [0, 0, 1] },
+      { nook: 2, position: [0, 0, 2] },
+    ],
+    switches: [{ id: 'plaque', kind: 'plate', position: [-2, 0, 0] }],
+    portals: [{ to: 'malle', spawn: 'default', center: [4, 0.5, 0], size: [1, 1, 1] }],
+  });
+  const progress = (found: string[], switches: string[] = [], unlocked: string[] = []): ProgressView => ({
+    isFound: (id) => found.includes(id),
+    isSwitchOn: (id) => switches.includes(id),
+    isUnlocked: (id) => unlocked.includes(id),
+  });
+
+  it('ne fait tinter que les secrets apparus et pas encore trouvés', () => {
+    expect(hintTargets(zone, progress([])).map((h) => h.id)).toEqual(['a', 'c']);
+    expect(hintTargets(zone, progress(['a'], ['plaque'])).map((h) => h.id)).toEqual(['b', 'c']);
+  });
+
+  it('fait ronfler les lampes des recoins incomplets et les meubles endormis', () => {
+    expect(sleepersFor(zone, progress([])).map((s) => s.id)).toEqual([lampId(1), lampId(2), furnitureId('malle')]);
+    expect(sleepersFor(zone, progress(['c'], [], ['malle'])).map((s) => s.id)).toEqual([lampId(1)]);
+  });
+
+  it('ajoute une couche à mesure que la zone se réveille', () => {
+    expect(layersFromWake(0)).toBe(1);
+    expect(layersFromWake(1 / 3)).toBe(2);
+    expect(layersFromWake(1)).toBe(4);
+  });
+
+  it('a une voix pour chaque matière du jeu', () => {
+    for (const s of SURFACES) expect(MATERIALS[s]).toBeDefined();
   });
 });
