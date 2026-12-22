@@ -1,7 +1,7 @@
 import RAPIER from '@dimforge/rapier3d-compat';
 import * as THREE from 'three';
 import { EventBus } from './game/events';
-import { browserStorage, Progress, SAVE_KEY } from './game/progress';
+import { browserStorage, Progress } from './game/progress';
 import { installAudio } from './audio/install';
 import { GameScene } from './scenes/GameScene';
 import { HintBook } from './ui/hintBook';
@@ -41,7 +41,7 @@ async function start(): Promise<void> {
 
   // Écran de départ (sauté avec ?zone=… pour tester une zone directement).
   if (!params.has('zone')) {
-    const choice = await showTitle(ui, input, storage.get(SAVE_KEY) !== null);
+    const choice = await showTitle(ui, input, progress.restored);
     if (choice === 'new') {
       progress.reset();
       hints.reset();

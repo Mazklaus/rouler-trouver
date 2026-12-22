@@ -24,7 +24,9 @@ import {
 } from '../game/sound';
 import { MECHE } from '../game/meche';
 import { envelope } from './synth';
+import { AmbiencePlayer } from './Ambience';
 import { MusicPlayer, PLANCHER_THEME, type MusicTheme } from './MusicPlayer';
+import { ambienceFor, THEMES, type Ambience, type AmbientEvent } from './themes';
 
 /** Un dormeur du grenier : une lampe Monsieur Mèche ou un meuble endormi. Il ronfle, spatialisé. */
 export interface Sleeper {
@@ -81,6 +83,8 @@ export class AudioEngine {
 
   private music: MusicPlayer | null = null;
   private pendingTheme: MusicTheme = PLANCHER_THEME;
+  private ambience: AmbiencePlayer | null = null;
+  private pendingAmbience: Ambience = ambienceFor('plancher');
   private wakeLayers: number | null = null;
   private found = 0;
   private total = 6;
@@ -130,6 +134,8 @@ export class AudioEngine {
 
     this.buildRoll(ctx);
 
+    this.ambience = new AmbiencePlayer(ctx, this.sfx, this.reverbSend, this.noise);
+    this.ambience.set(this.pendingAmbience);
     this.music = new MusicPlayer(ctx, this.duck, this.reverbSend);
     this.music.play(this.pendingTheme);
     this.music.setLayers(this.wakeLayers ?? activeLayers(this.found, this.total));
@@ -147,6 +153,17 @@ export class AudioEngine {
   // ---------- Musique et progression ----------
 
   /** Change de zone (thème musical) et donne la progression de la zone. */
+  /** Ambiance de fond de la région (souffle et petits évènements). */
+  setAmbience(ambience: Ambience): void {
+    this.pendingAmbience = ambience;
+    this.ambience?.set(ambience);
+  }
+
+  /** Joue un évènement d'ambiance tout de suite (banc sonore). */
+  ambientEvent(e: AmbientEvent): void {
+    this.ambience?.trigger(e);
+  }
+
   setZone(theme: MusicTheme, found: number, total: number): void {
     this.pendingTheme = theme;
     this.found = found;
@@ -406,11 +423,18 @@ export class AudioEngine {
   /** Fin douce : la signature en version longue, puis un accord qui s'ouvre. */
   ending(): void {
     const ctx = this.ctx;
+    this.pendingTheme = THEMES.fin;
+    this.wakeLayers = 4;
     if (!ctx) return;
     this.discover(undefined, 1);
     const t = ctx.currentTime + 1.6;
     [41, 53, 60, 65, 69, 72, 77].forEach((m, i) => this.musicBoxNote(midiToHz(m + 12), t + i * 0.12, 3.5, 0.07));
-    this.music?.setLayers(4);
+    // Puis la berceuse de la fin prend le relais, toutes couches jouées.
+    this.music?.stop();
+    setTimeout(() => {
+      this.music?.play(THEMES.fin);
+      this.music?.setLayers(4);
+    }, 4500);
   }
 
   // ---------- Interface ----------
@@ -447,6 +471,7 @@ export class AudioEngine {
   update(dt: number): void {
     const ctx = this.ctx;
     if (!ctx) return;
+    this.ambience?.update(dt);
 
     // Craquements du papier ou du carton sous la laine.
     if (this.crackleRate > 0) {

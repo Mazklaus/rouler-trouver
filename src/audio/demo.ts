@@ -1,7 +1,7 @@
 /** Banc sonore (son.html) : écouter et régler chaque son hors du jeu. */
 import type { SurfaceMaterial } from '../game/sound';
 import { AudioEngine, type UiSound } from './AudioEngine';
-import { PLANCHER_THEME } from './MusicPlayer';
+import { AMBIENCES, ambienceFor, themeFor, type AmbientEvent } from './themes';
 
 const audio = new AudioEngine();
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
@@ -11,7 +11,7 @@ let secretAlive = true;
 
 $('start').addEventListener('click', () => {
   audio.unlock();
-  audio.setZone(PLANCHER_THEME, num('found'), 6);
+  applyZone();
   $('start').textContent = 'Son actif';
 });
 
@@ -24,9 +24,35 @@ function placeSecret(): void {
   $('angleVal').textContent = `${num('angle')}°`;
 }
 
+const EVENT_NAMES: Record<AmbientEvent, string> = {
+  dust: 'Poussière', creak: 'Grincement', rope: 'Cordage', gull: 'Mouette', ratchet: 'Ressort remonté', spinner: 'Toupie',
+  tinybell: 'Grelot', tick: 'Tic-tac', page: 'Page', scratch: 'Crayon', gear: 'Engrenage', spring: 'Ressort', tap: 'Marteau', bird: 'Oiseau',
+};
+
+function showLayers(): void {
+  const n = num('found') + 1;
+  $('foundVal').textContent = `${n} couche${n > 1 ? 's' : ''}`;
+}
+
+function applyZone(): void {
+  const id = $<HTMLSelectElement>('zone').value;
+  audio.setZone(themeFor(id), 0, 0);
+  audio.setWake(num('found') / 3);
+  audio.setAmbience(ambienceFor(id));
+  const box = $('ambEvents');
+  box.replaceChildren();
+  for (const e of Object.keys(AMBIENCES[id]!.events) as AmbientEvent[]) {
+    const b = document.createElement('button');
+    b.textContent = EVENT_NAMES[e];
+    b.addEventListener('click', () => audio.ambientEvent(e));
+    box.append(b);
+  }
+}
+
+$('zone').addEventListener('change', applyZone);
 $('found').addEventListener('input', () => {
-  audio.setProgress(num('found'), 6);
-  $('foundVal').textContent = `${num('found')} / 6`;
+  audio.setWake(num('found') / 3);
+  showLayers();
 });
 $('speed').addEventListener('input', () => ($('speedVal').textContent = `${num('speed').toFixed(1)} m/s`));
 $('dist').addEventListener('input', placeSecret);
@@ -39,6 +65,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-act]').forEach((b) =>
     else if (act === 'land') audio.land(6);
     else if (act === 'bounce') audio.bounce();
     else if (act === 'respawn') audio.respawn();
+    else if (act === 'ending') audio.ending();
     else if (act === 'wake') {
       audio.wake('malle');
       setTimeout(placeSleepers, 8000); // elle se rendort, pour la démo
@@ -46,10 +73,10 @@ document.querySelectorAll<HTMLButtonElement>('[data-act]').forEach((b) =>
     else if (act === 'discover' || act === 'discoverRare') {
       audio.discover('demo', act === 'discoverRare' ? 1 : 0);
       secretAlive = false;
-      const f = Math.min(num('found') + 1, 6);
+      const f = Math.min(num('found') + 1, 3);
       $<HTMLInputElement>('found').value = String(f);
-      $('foundVal').textContent = `${f} / 6`;
-      audio.setProgress(f, 6);
+      showLayers();
+      audio.setWake(f / 3);
       // Un nouveau secret réapparaît quelques secondes plus tard, pour réécouter l'indice.
       setTimeout(() => ((secretAlive = true), placeSecret()), 4000);
     }
@@ -81,6 +108,7 @@ function placeSleepers(): void {
     { id: 'malle', kind: 'furniture', position: { x: -7, y: 0.5, z: 0 } },
   ]);
 }
+applyZone();
 placeSecret();
 placeSleepers();
 requestAnimationFrame(frame);

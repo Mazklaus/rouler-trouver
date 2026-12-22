@@ -1,6 +1,6 @@
 {
   "_doc": "Textes du jeu Rouler-Trouver (fr). Fil des souvenirs de la Bricoleuse. Les noms et étiquettes sont des propositions par emplacement : le Level Designer choisit l'objet, je réajuste le texte. 'indices' (3 niveaux, du plus vague au plus précis) est rempli quand les secrets de la région sont placés. Chaque étiquette se lit seule : l'ordre de découverte est libre.",
-  "version": 2,
+  "version": 3,
   "regions": {
     "plancher": {
       "nom": "Plancher",
@@ -106,7 +106,11 @@
       "recoin": 1,
       "nom": "Le billet poinçonné",
       "etiquette": "Premier train toute seule. Enfin, avec Mamie Rose.",
-      "indices": null
+      "indices": [
+        "À la gare, mon billet attend son train.",
+        "Le guichet a une fente de l'autre côté. Fais-en le tour !",
+        "Derrière le guichet, regarde vers le couvercle."
+      ]
     },
     {
       "id": "malle-02",
@@ -114,7 +118,11 @@
       "recoin": 1,
       "nom": "La locomotive en bobine",
       "etiquette": "Tchou-tchou en fil à coudre. Elle roule mieux que la vraie.",
-      "indices": null
+      "indices": [
+        "À la gare, la locomotive a pris de l'avance.",
+        "Descends la voie depuis le quai et saute le pont cassé !",
+        "Du haut du quai, suis la voie jusqu'au bout."
+      ]
     },
     {
       "id": "malle-03",
@@ -122,7 +130,11 @@
       "recoin": 1,
       "nom": "Le sandwich en feutre",
       "etiquette": "Mamie coupait toujours les croûtes. Pas moi.",
-      "indices": null
+      "indices": [
+        "À la gare, quelqu'un a laissé des miettes.",
+        "Il y a de la place sous le wagon. Roule dessous !",
+        "Baisse-toi au ras du sol, face aux roues du wagon."
+      ]
     },
     {
       "id": "malle-04",
@@ -130,7 +142,11 @@
       "recoin": 1,
       "nom": "Le paysage qui défile",
       "etiquette": "Par la fenêtre, les vaches comptaient les wagons.",
-      "indices": null
+      "indices": [
+        "À la gare, le paysage se cache.",
+        "Entre le wagon et la paroi, glisse-toi derrière !",
+        "Longe le wagon côté paroi et regarde-le."
+      ]
     },
     {
       "id": "malle-05",
@@ -138,7 +154,11 @@
       "recoin": 1,
       "nom": "La valise minuscule",
       "etiquette": "J'ai tout pris. Même mes bottes de pluie, sous le soleil.",
-      "indices": null
+      "indices": [
+        "À la gare, ma valise est montée bien haut.",
+        "Dévale le quai et prends le tremplin vers le filet !",
+        "Sur le quai, lève les yeux vers la poignée qui pend."
+      ]
     },
     {
       "id": "malle-06",
@@ -146,7 +166,11 @@
       "recoin": 2,
       "nom": "Le coquillage peint",
       "etiquette": "Il fait encore le bruit de la mer. Écoute.",
-      "indices": null
+      "indices": [
+        "À la plage, un coquillage s'est caché.",
+        "Le ponton a un dessous. Roule entre les pilotis !",
+        "Au bord de l'eau, baisse-toi face au ponton."
+      ]
     },
     {
       "id": "malle-07",
@@ -154,7 +178,11 @@
       "recoin": 2,
       "nom": "La mer en papier calque",
       "etiquette": "La vraie mer est plus grande. Mais la mienne ne mouille pas.",
-      "indices": null
+      "indices": [
+        "À la plage, la mer garde un trésor au large.",
+        "Dévale la dune, file sur le ponton et saute !",
+        "Au bout du ponton, regarde le rocher au large."
+      ]
     },
     {
       "id": "malle-08",
@@ -162,7 +190,11 @@
       "recoin": 2,
       "nom": "Le château de sable",
       "etiquette": "Il a tenu jusqu'à la marée. Record battu.",
-      "indices": null
+      "indices": [
+        "À la plage, le château a une cour secrète.",
+        "La cour est de l'autre côté. Fais le tour du château !",
+        "Côté paroi du fond, regarde vers le château."
+      ]
     },
     {
       "id": "malle-09",
@@ -170,7 +202,11 @@
       "recoin": 2,
       "nom": "Le phare en rouleau",
       "etiquette": "J'ai compté ses clignotements jusqu'à dormir.",
-      "indices": null
+      "indices": [
+        "À la plage, le phare clignote pour toi.",
+        "Dévale la dune et prends le tremplin vers le phare !",
+        "Du haut de la dune, regarde la lumière du phare."
+      ]
     },
     {
       "id": "malle-10",
@@ -178,7 +214,11 @@
       "recoin": 2,
       "nom": "Le bocal de sable",
       "etiquette": "Un peu de plage pour l'hiver.",
-      "indices": null
+      "indices": [
+        "À la plage, du sable coule entre deux dunes.",
+        "Dévale la première dune et saute le creux !",
+        "Du haut de la première dune, regarde la seconde."
+      ]
     },
     {
       "id": "malle-11",
@@ -186,7 +226,11 @@
       "recoin": 3,
       "nom": "Le sommet en livres",
       "etiquette": "On est montées tout en haut. Mamie Rose a chanté.",
-      "indices": null
+      "indices": [
+        "À la montagne, tout en haut, un fanion t'attend.",
+        "Prends de l'élan sur le lacet d'avant, puis saute !",
+        "Sur le sentier, lève les yeux vers le fanion."
+      ]
     },
     {
       "id": "malle-12",
@@ -194,7 +238,11 @@
       "recoin": 3,
       "nom": "Le sac à dos à pois",
       "etiquette": "Dedans : deux pommes, un caillou, une idée.",
-      "indices": null
+      "indices": [
+        "À la montagne, une bretelle dépasse d'un rocher.",
+        "Le rocher fait un toit. Roule dessous !",
+        "Baisse-toi au ras du sol, face au rocher penché."
+      ]
     },
     {
       "id": "malle-13",
@@ -202,7 +250,11 @@
       "recoin": 3,
       "nom": "Le chalet en allumettes",
       "etiquette": "Il ne faut pas y allumer de feu. C'est le principe.",
-      "indices": null
+      "indices": [
+        "À la montagne, le chalet cache son dos.",
+        "Contourne le chalet jusqu'à la paroi !",
+        "Côté paroi du fond, regarde derrière le chalet."
+      ]
     },
     {
       "id": "malle-14",
@@ -210,7 +262,11 @@
       "recoin": 3,
       "nom": "La boussole en bouchon",
       "etiquette": "Elle indique toujours le grenier. Je l'ai réglée comme ça.",
-      "indices": null
+      "indices": [
+        "À la montagne, une aiguille tourne de l'autre côté.",
+        "Descends du sommet et saute la crevasse !",
+        "Au bord de la crevasse, regarde de l'autre côté."
+      ]
     },
     {
       "id": "malle-15",
@@ -218,7 +274,11 @@
       "recoin": 3,
       "nom": "La carte postale",
       "etiquette": "« Continue de construire, ma puce. » — Mamie Rose",
-      "indices": null
+      "indices": [
+        "À la montagne, une carte attend sur un toit.",
+        "Prends le tremplin en bas du sentier vers le toit !",
+        "Au pied du sentier, lève les yeux vers le chalet."
+      ]
     },
     {
       "id": "jouets-01",
