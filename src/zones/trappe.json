@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "trappe",
+  "name": "Trappe",
+  "unlockAt": 45,
+  "surface": "wood",
+  "killY": -10,
+  "_note": "Zone provisoire (sol plat et retour au Plancher) en attendant le Level Designer.",
+  "spawns": {
+    "default": [
+      0,
+      0.5,
+      0
+    ],
+    "depuis-plancher": [
+      0,
+      0.5,
+      6
+    ]
+  },
+  "blocks": [
+    {
+      "shape": "flat",
+      "x": [
+        -10,
+        10
+      ],
+      "z": [
+        -10,
+        10
+      ],
+      "top": 0
+    }
+  ],
+  "secrets": [],
+  "decors": [],
+  "props": [],
+  "portals": [
+    {
+      "to": "plancher",
+      "spawn": "depuis-trappe",
+      "center": [
+        0,
+        1,
+        9
+      ],
+      "size": [
+        2,
+        2,
+        1.2
+      ]
+    }
+  ],
+  "switches": []
+}

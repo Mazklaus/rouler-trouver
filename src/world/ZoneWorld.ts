@@ -1,10 +1,11 @@
 /**
- * Monde physique Rapier d'un niveau (sans Three.js) : blocs statiques et boule dynamique.
- * Rapier doit être initialisé (`await RAPIER.init()`) avant de créer un GardenWorld.
+ * Monde physique Rapier d'une zone (sans Three.js) : blocs statiques et boule dynamique.
+ * Rapier doit être initialisé (`await RAPIER.init()`) avant de créer un ZoneWorld.
+ * Appeler `free()` en quittant la zone.
  */
 import RAPIER from '@dimforge/rapier3d-compat';
 import { BALL, inputToWorld, pushDelta, SafePoint, type MoveInput } from '../game/control';
-import type { LevelDef, Vec3 } from '../game/level';
+import { quatFromEuler, type Surface, type Vec3, type Zone } from '../game/zone';
 
 export const FIXED_DT = 1 / 60;
 
@@ -16,22 +17,35 @@ export interface StepInput {
   cameraYaw: number;
 }
 
-export type StepEvent = 'jump' | 'bounce' | 'respawn';
+export type StepEvent = 'jump' | 'bounce' | 'land' | 'respawn';
 
 interface GroundHit {
   normalY: number;
   bounce: boolean;
+  surface: Surface;
 }
 
-export class GardenWorld {
+export class ZoneWorld {
   readonly world: RAPIER.World;
   readonly ball: RAPIER.RigidBody;
   private readonly bounceColliders = new Set<number>();
+  private readonly surfaces = new Map<number, Surface>();
+  /** Colliders des blocs qui attendent un interrupteur. */
+  private readonly gated = new Map<string, RAPIER.Collider[]>();
+  private wasGrounded = true;
+  /** Matière sous la boule au dernier pas (null en l'air). */
+  surface: Surface | null = null;
+  /** Vitesse verticale juste avant le dernier atterrissage (m/s, positive). */
+  lastImpact = 0;
   private readonly safe: SafePoint;
   /** Pas restants pendant lesquels on ignore le sol, juste après un saut ou un rebond. */
   private liftoff = 0;
 
-  constructor(readonly level: LevelDef) {
+  constructor(
+    readonly level: Zone,
+    spawn: Vec3 = level.spawns.default!,
+    isSwitchOn: (id: string) => boolean = () => false,
+  ) {
     this.world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
     this.world.timestep = FIXED_DT;
 
@@ -39,15 +53,22 @@ export class GardenWorld {
       const body = this.world.createRigidBody(
         RAPIER.RigidBodyDesc.fixed()
           .setTranslation(b.center.x, b.center.y, b.center.z)
-          .setRotation({ x: 0, y: 0, z: Math.sin(b.rotZ / 2), w: Math.cos(b.rotZ / 2) }),
+          .setRotation(quatFromEuler(b.rotation)),
       );
       const desc = RAPIER.ColliderDesc.cuboid(b.size.x / 2, b.size.y / 2, b.size.z / 2).setFriction(1);
       if (b.kind === 'bounce') desc.setRestitution(0.8);
       const collider = this.world.createCollider(desc, body);
       if (b.kind === 'bounce') this.bounceColliders.add(collider.handle);
+      this.surfaces.set(collider.handle, b.surface);
+      if (b.requires) {
+        collider.setEnabled(isSwitchOn(b.requires));
+        const list = this.gated.get(b.requires) ?? [];
+        list.push(collider);
+        this.gated.set(b.requires, list);
+      }
     }
 
-    const s = level.start;
+    const s = spawn;
     this.ball = this.world.createRigidBody(
       RAPIER.RigidBodyDesc.dynamic().setTranslation(s.x, s.y, s.z).setCcdEnabled(true).setCanSleep(false),
     );
@@ -72,6 +93,12 @@ export class GardenWorld {
     if (this.liftoff > 0) this.liftoff--;
     const grounded = ground !== null;
     const v = this.velocity;
+    if (grounded && !this.wasGrounded) {
+      this.lastImpact = Math.max(0, -v.y);
+      events.push('land');
+    }
+    this.wasGrounded = grounded;
+    this.surface = ground?.surface ?? null;
 
     const dir = inputToWorld(input.move, input.cameraYaw);
     const pushing = dir.x !== 0 || dir.z !== 0;
@@ -115,7 +142,8 @@ export class GardenWorld {
   private groundBelow(): GroundHit | null {
     const hit = this.castDown(this.position, BALL.radius + 0.15);
     if (!hit) return null;
-    return { normalY: hit.normal.y, bounce: this.bounceColliders.has(hit.collider.handle) };
+    const h = hit.collider.handle;
+    return { normalY: hit.normal.y, bounce: this.bounceColliders.has(h), surface: this.surfaces.get(h) ?? this.level.surface };
   }
 
   private surroundedByGround(p: Vec3): boolean {
@@ -130,5 +158,20 @@ export class GardenWorld {
       const hit = this.castDown(q, BALL.radius + 0.3);
       return hit !== null && !this.bounceColliders.has(hit.collider.handle);
     });
+  }
+
+  /** Active les blocs qui attendaient cet interrupteur. */
+  enableSwitch(id: string): void {
+    for (const c of this.gated.get(id) ?? []) c.setEnabled(true);
+  }
+
+  /** Bouli est-il posé au sol (au dernier pas) ? */
+  get grounded(): boolean {
+    return this.wasGrounded;
+  }
+
+  /** Libère la mémoire WASM du monde. Le ZoneWorld est inutilisable ensuite. */
+  free(): void {
+    this.world.free();
   }
 }

@@ -28,7 +28,10 @@ npm run build   # build web -> dist/
 ```
 src/
   main.ts        # point d'entrée (renderer, boucle)
-  game/          # logique pure, sans Three.js ni Rapier, testée avec Vitest
+  game/          # logique pure (format de zone, progression, secrets, évènements), testée avec Vitest
+  zones/         # une zone par fichier JSON + registre index.ts (format : docs/format-niveau.md)
+  text/          # textes du jeu (Narrative Designer)
+  art/           # modèles procéduraux, matières, lumière (Directeur artistique)
   world/         # monde physique Rapier (sans Three.js), testé avec Vitest
   scenes/        # une scène 3D par fichier (PascalCase)
   **/*.test.ts   # tests à côté du code testé
@@ -50,6 +53,8 @@ Tab              carnet (pause)
 ```
 
 Logique pure dans `src/game/` (niveau, physique de la boule, secrets), testée avec Vitest ; monde physique Rapier dans `src/world/`, rendu Three.js dans `src/scenes/`.
+
+Paramètres d'URL de test : `?zone=malle` (démarre dans une zone), `?spawn=…`, `?reset` (nouvelle partie).
 
 ## Version web (GitHub Pages)
 
