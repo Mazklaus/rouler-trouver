@@ -42,7 +42,94 @@ let hint: THREE.Object3D;
 const target = new THREE.Vector3(0, 0.5, 0);
 let camDist = 9;
 let camHeight = 6.5;
-if (scene_ === 'malle') {
+if (scene_ === 'fin') {
+  // Fin douce : la trappe du Plancher entrouverte (?open=0..1), Mèche qui l'éclaire, Bouli au bord de la lumière.
+  const floor = mesh(new THREE.BoxGeometry(14, 0.2, 14), decor('cream'));
+  floor.position.y = -0.1;
+  scene.add(floor);
+  const trap = place('trappe-fin', 0, 0, 0);
+  (trap.userData.setOpen as (k: number) => void)(params.has('open') ? Number(params.get('open')) : 1);
+  bouli = place('bouli', 0.4, 0.5, 2.6, 0.4);
+  meche = place('meche', -2.4, 0.22, 2.2, Number(params.get('mr') ?? 2.4));
+  hint = place('indice', 30, 0, 30);
+  hint.visible = false;
+  target.set(0, 0.5, 0.8);
+  camDist = 7;
+  camHeight = 4.5;
+} else if (scene_ === 'etabli') {
+  place('etabli-interieur', 0, 0, -4);
+  const row1: Array<[string, number]> = [['etau', -11], ['tablier', -6], ['boite-vis', -1.5], ['boite-vis-ouverte', 3.5], ['pot-colle', 8], ['reveil', 12]];
+  for (const [k, x] of row1) place(k, x, 0, 12);
+  const row2: Array<[string, number]> = [['marteau', -13], ['marteau-pont', -7], ['planche', 0], ['planche-inclinee', 8]];
+  for (const [k, x] of row2) place(k, x, 0, 4);
+  const row3: Array<[string, number]> = [['fusee', -12], ['rampe', -6], ['rampe-dressee', 2], ['parapluie', 9]];
+  for (const [k, x] of row3) place(k, x, 0, -5);
+  place('roue-carree', -11, 0, -15);
+  place('boite-outils', -5, 0, -15);
+  place('cadre-photo', 1, 0, -15);
+  place('maquette-grenier', 6, 0, -15);
+  place('porte-retour', 11, 0, -15);
+  bouli = place('bouli', -3, 0.5, 8, 0.4);
+  meche = place('meche', -1, 0.22, 8.5, -2.2);
+  hint = place('indice', 3, 1.2, 8);
+  hint.visible = nearInput.checked;
+  target.set(0, 0, -2);
+  camDist = 32;
+  camHeight = 26;
+} else if (scene_ === 'bureau') {
+  // Vitrine : enveloppe, deux tiroirs, objets en rangées (version fermée à gauche, ouverte à droite).
+  place('bureau-interieur', 0, 0, -4);
+  place('tiroir', -9, 0, -16);
+  place('tiroir', 9, 0, -16);
+  const row1: Array<[string, number]> = [['cartable', -12], ['trousse', -7], ['trousse-ouverte', -1], ['pot-crayons', 4], ['cahier', 10]];
+  for (const [k, x] of row1) place(k, x, 0, 12);
+  const row2: Array<[string, number]> = [['regle-debout', -13], ['regle', -9], ['boite-bons-points', -5], ['boite-bons-points-ouverte', -1.5], ['carnet', 3], ['encrier', 11]];
+  for (const [k, x] of row2) place(k, x, 0, 4);
+  const row3: Array<[string, number]> = [['page-debout', -12], ['page-tournee', -5], ['compas', 0], ['compas-escalier', 5], ['lampe-bureau', 12]];
+  for (const [k, x] of row3) place(k, x, 0, -4);
+  place('classeur', -12, 0, -16);
+  place('classeur-ouvert', -6, 0, -16);
+  place('boite-aux-lettres', 6, 0, -16);
+  place('boite-aux-lettres-ouverte', 10, 0, -16);
+  place('agenda', -2, 0, -16);
+  place('agenda-ouvert', 1.5, 0, -16);
+  place('gomme', 7, 0, 8);
+  place('bonnet-ane', -3, 0, 8);
+  place('crayon', -11, 0, 8);
+  place('tambour', 1, 0, 8);
+  bouli = place('bouli', -6, 0.5, 8, 0.4);
+  meche = place('meche', -8, 0.22, 8.5, -2.2);
+  hint = place('indice', 3, 1.2, 4);
+  hint.visible = nearInput.checked;
+  target.set(0, 0, -2);
+  camDist = 32;
+  camHeight = 26;
+} else if (scene_ === 'jouets') {
+  // Vitrine : enveloppe réduite à l'échelle, objets alignés en rangées.
+  place('jouets-interieur', 0, 0, -6);
+  const row1: Array<[string, number]> = [['tambour', -11], ['pot-billes', -7], ['cabane-club', -1.5], ['boite-jeu', 5], ['lit-poupee', 11]];
+  for (const [k, x] of row1) place(k, x, 0, 10);
+  const row2: Array<[string, number]> = [['cabane-coussins', -10], ['circuit', -3], ['camion-benne', 4], ['porte-retour', 10]];
+  for (const [k, x] of row2) place(k, x, 0, 2);
+  place('cube', -12, 0, -8);
+  place('cube-bleu', -12, 2, -8, 0.3);
+  place('cube-vert', -12, 4, -8, -0.2);
+  place('cube-miel', -12, 6, -8, 0.5);
+  place('marelle', -6, 0, -4);
+  place('etagere', 2, 0, -12);
+  place('carton-demenagement', 9, 0, -10);
+  place('carton-demenagement', 9, 2.5, -10, 0.4);
+  place('carton-demenagement', 9, 5, -10, -0.2);
+  place('armoire', 13, 0, -14);
+  place('rampe-demenagement', 6, 1.2, -4, 0, 0.35);
+  bouli = place('bouli', -9, 0.5, 6, 0.4);
+  meche = place('meche', -7.4, 0.22, 6.5, -2.2);
+  hint = place('indice', -11, 1.2, 10);
+  hint.visible = nearInput.checked;
+  target.set(0, 0, -2);
+  camDist = 34;
+  camHeight = 26;
+} else if (scene_ === 'malle') {
   // Disposition indicative d'après le plan du Level Designer (x -10..10, z -38..10).
   place('malle-interieur', 0, 0, -14);
   // Train (z 10 à -6)

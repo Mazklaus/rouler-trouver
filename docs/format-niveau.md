@@ -58,7 +58,7 @@ Trois formes, au choix (`shape`, par défaut `box`) :
 - `ramp` : pente dont la ligne du milieu du dessus va de `from` à `to`, dans n'importe quelle direction horizontale ; `thickness` vaut 1 par défaut.
 - `box` : pavé libre (`center`, `size` complète, `rotation`).
 
-Options communes : `kind` (`ground` par défaut, ou `bounce` = rebond), `surface`, `model` (clé d'art qui dessine le bloc à la place du pavé), `visible: false` (collision invisible, par exemple sous un prop), `requires` (id d'interrupteur : le bloc n'existe qu'une fois l'interrupteur activé, pour un pont ou un passage).
+Options communes : `kind` (`ground` par défaut, ou `bounce` = rebond), `surface`, `model` (clé d'art qui dessine le bloc à la place du pavé), `visible: false` (collision invisible, par exemple sous un prop), `requires` (id d'interrupteur : le bloc n'existe qu'une fois l'interrupteur activé, pour un pont ou un passage), `hiddenWhen` (id d'interrupteur : le bloc disparaît, collision et rendu, une fois l'interrupteur activé ; voir « Objet fermé / ouvert » plus bas).
 
 ## `secrets`
 
@@ -105,6 +105,22 @@ Entrer dans la boîte `center`/`size` fait passer dans la zone `to`, au point `s
 ```
 
 `kind` : `plate` (Bouli posé dessus), `button` (simple contact), `lever` (poussé assez vite dans `pushDir`). Un interrupteur activé le reste et est sauvegardé. Règles : `src/game/switches.ts`.
+
+### Objet fermé / ouvert (`requires` et `hiddenWhen`)
+
+`blocks`, `decors` et `props` acceptent tous deux options liées à un interrupteur :
+
+- `requires: "<id>"` : affiché seulement une fois l'interrupteur activé ;
+- `hiddenWhen: "<id>"` : affiché jusqu'à ce que l'interrupteur soit activé, puis caché.
+
+Sur un bloc, la collision suit l'affichage. Un objet caché ne passe plus devant Bouli pour la caméra. Pour un tiroir qui s'ouvre, on pose les deux versions au même endroit :
+
+```json
+{ "model": "tiroir-ferme",  "position": [4, 0, 2], "hiddenWhen": "levier-tiroir" }
+{ "model": "tiroir-ouvert", "position": [4, 0, 2], "requires": "levier-tiroir" }
+```
+
+Les ids sont vérifiés par `npm test` ; mettre le même interrupteur dans `requires` et `hiddenWhen` est refusé (l'objet ne serait jamais visible).
 
 ## `nooks` et `meches`
 

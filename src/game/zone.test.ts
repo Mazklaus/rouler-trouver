@@ -48,6 +48,25 @@ describe('parseZone', () => {
     expect(z.meches).toHaveLength(1);
   });
 
+  it('lit requires et hiddenWhen sur blocs, décors et props', () => {
+    const z = parseZone(
+      minimal({
+        switches: [{ id: 'levier', kind: 'lever', position: [3, 0, 0], pushDir: { x: 1, z: 0 } }],
+        blocks: [{ shape: 'box', center: [0, 0, 0], size: [1, 1, 1], hiddenWhen: 'levier' }],
+        decors: [{ center: [0, 1, 0], size: [1, 1, 1], requires: 'levier' }],
+        props: [
+          { model: 'tiroir-ferme', position: [4, 0, 0], hiddenWhen: 'levier' },
+          { model: 'tiroir-ouvert', position: [4, 0, 0], requires: 'levier' },
+        ],
+      }),
+    );
+    expect(z.blocks[0]!.hiddenWhen).toBe('levier');
+    expect(z.decors[0]!.requires).toBe('levier');
+    expect(z.props[0]!.hiddenWhen).toBe('levier');
+    expect(z.props[1]!.requires).toBe('levier');
+    expect(z.props[1]!.hiddenWhen).toBeUndefined();
+  });
+
   it.each([
     [{ format: 2 }, /format 2/],
     [{ id: 'Avec Espace' }, /minuscules/],
@@ -59,6 +78,13 @@ describe('parseZone', () => {
     [{ secrets: [{ id: 'a', type: 'trigger', position: [0, 0, 0], requires: 'x' }] }, /interrupteur « x »/],
     [{ secrets: [{ id: 'a', type: 'magie', position: [0, 0, 0] }] }, /type vaut « magie »/],
     [{ blocks: [{ shape: 'flat', x: [0, 1], z: [0, 1], top: 0, requires: 'x' }] }, /bloc : interrupteur/],
+    [{ blocks: [{ shape: 'flat', x: [0, 1], z: [0, 1], top: 0, hiddenWhen: 'x' }] }, /bloc : interrupteur « x »/],
+    [{ props: [{ model: 'm', position: [0, 0, 0], hiddenWhen: 'x' }] }, /prop : interrupteur « x »/],
+    [{ decors: [{ center: [0, 1, 0], size: [1, 1, 1], requires: 'x' }] }, /décor : interrupteur « x »/],
+    [
+      { switches: [{ id: 'p', kind: 'plate', position: [3, 0, 0] }], props: [{ model: 'm', position: [0, 0, 0], requires: 'p', hiddenWhen: 'p' }] },
+      /jamais visible/,
+    ],
     [{ nooks: [{ id: 1, center: [0, 0, 0], radius: 5 }], secrets: [{ id: 'a', type: 'hidden', position: [0, 0, 0], nook: 2 }] }, /recoin 2/],
   ])('refuse un fichier invalide (%#)', (patch, msg) => {
     expect(() => parseZone(minimal(patch), 'f.json')).toThrow(ZoneFormatError);
