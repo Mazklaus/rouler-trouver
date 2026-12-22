@@ -66,14 +66,18 @@ function bookStack(s: Size): THREE.Group {
   return g;
 }
 
-/** Planches de bois : pavé miel, rainures sur le dessus dans le sens de la longueur. */
+/**
+ * Planches de bois : pavé miel, joints fins et clairs (crème) sur le dessus dans le sens de la longueur.
+ * Sol calme (retour du GD) : une grande surface a des lattes larges de 2 m, une petite planche de 0,6 m.
+ */
 function planks(s: Size): THREE.Group {
   const g = new THREE.Group();
   g.add(rounded(s.x, s.y, s.z, 'honey', 0.06));
   const alongX = s.x >= s.z;
   const across = alongX ? s.z : s.x;
-  const n = Math.max(1, Math.round(across / 0.6));
-  const groove = toon(COCOA);
+  const plank = across > 4 ? 2 : 0.6;
+  const n = Math.max(1, Math.round(across / plank));
+  const groove = decor('cream');
   for (let i = 1; i < n; i++) {
     const off = -across / 2 + (i * across) / n;
     const line = new THREE.Mesh(new THREE.BoxGeometry(alongX ? s.x - 0.1 : 0.03, 0.01, alongX ? 0.03 : s.z - 0.1), groove);
