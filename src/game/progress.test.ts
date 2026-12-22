@@ -73,3 +73,23 @@ describe('Progress', () => {
     expect(storage.get(SAVE_KEY)).toBeNull();
   });
 });
+
+describe('Progress.restored (bouton « Continuer » de l’écran titre)', () => {
+  it('vrai seulement quand une partie a vraiment été relue', () => {
+    const s = memoryStorage();
+    expect(Progress.load(ZONES, s).restored).toBe(false); // pas de sauvegarde
+    const p = new Progress(ZONES, s);
+    p.markFound('hub-1');
+    const loaded = Progress.load(ZONES, s);
+    expect(loaded.restored).toBe(true);
+    loaded.reset();
+    expect(loaded.restored).toBe(false);
+  });
+  it('faux pour une sauvegarde corrompue ou d’une autre version', () => {
+    const s = memoryStorage();
+    for (const raw of ['{oups', 'null', '42', JSON.stringify({ version: 999, found: ['hub-1'] })]) {
+      s.set(SAVE_KEY, raw);
+      expect(Progress.load(ZONES, s).restored, raw).toBe(false);
+    }
+  });
+});

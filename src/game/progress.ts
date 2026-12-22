@@ -60,6 +60,8 @@ export class Progress {
   private readonly zoneOfSecret = new Map<string, string>();
   zone: string;
   spawn = 'default';
+  /** Vrai si `load` a vraiment relu une partie (pas de sauvegarde, mauvaise version ou JSON illisible = faux). */
+  restored = false;
 
   constructor(
     readonly zones: readonly Zone[],
@@ -145,6 +147,7 @@ export class Progress {
   }
 
   reset(): void {
+    this.restored = false;
     this.found.clear();
     this.switches.clear();
     this.zone = this.firstZone().id;
@@ -170,6 +173,7 @@ export class Progress {
         p.zone = zone.id;
         p.spawn = typeof data.spawn === 'string' && zone.spawns[data.spawn] ? data.spawn : 'default';
       }
+      p.restored = true;
     } catch {
       /* sauvegarde corrompue : nouvelle partie */
     }
