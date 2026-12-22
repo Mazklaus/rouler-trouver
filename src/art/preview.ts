@@ -42,7 +42,27 @@ let hint: THREE.Object3D;
 const target = new THREE.Vector3(0, 0.5, 0);
 let camDist = 9;
 let camHeight = 6.5;
-if (scene_ === 'bureau') {
+if (scene_ === 'etabli') {
+  place('etabli-interieur', 0, 0, -4);
+  const row1: Array<[string, number]> = [['etau', -11], ['tablier', -6], ['boite-vis', -1.5], ['boite-vis-ouverte', 3.5], ['pot-colle', 8], ['reveil', 12]];
+  for (const [k, x] of row1) place(k, x, 0, 12);
+  const row2: Array<[string, number]> = [['marteau', -13], ['marteau-pont', -7], ['planche', 0], ['planche-inclinee', 8]];
+  for (const [k, x] of row2) place(k, x, 0, 4);
+  const row3: Array<[string, number]> = [['fusee', -12], ['rampe', -6], ['rampe-dressee', 2], ['parapluie', 9]];
+  for (const [k, x] of row3) place(k, x, 0, -5);
+  place('roue-carree', -11, 0, -15);
+  place('boite-outils', -5, 0, -15);
+  place('cadre-photo', 1, 0, -15);
+  place('maquette-grenier', 6, 0, -15);
+  place('porte-retour', 11, 0, -15);
+  bouli = place('bouli', -3, 0.5, 8, 0.4);
+  meche = place('meche', -1, 0.22, 8.5, -2.2);
+  hint = place('indice', 3, 1.2, 8);
+  hint.visible = nearInput.checked;
+  target.set(0, 0, -2);
+  camDist = 32;
+  camHeight = 26;
+} else if (scene_ === 'bureau') {
   // Vitrine : enveloppe, deux tiroirs, objets en rangées (version fermée à gauche, ouverte à droite).
   place('bureau-interieur', 0, 0, -4);
   place('tiroir', -9, 0, -16);

@@ -380,7 +380,7 @@ export function createGiantPage(turned = false, w = 6, h = 5): THREE.Group {
   return g;
 }
 
-/** Encrier renversé 2 × 2,5 couché vers +X, et sa flaque d'encre cacao (≈ 5 × 3) qui marque le vide à sauter. */
+/** Encrier renversé 2 × 2,5 couché vers +X, et sa tache d'encre sèche (≈ 5 × 3), terre cuite mate : le vide à sauter est fait par les blocs. */
 export function createInkwell(spill = 5): THREE.Group {
   const g = group('encrier');
   const bottle = new THREE.Group();
@@ -397,17 +397,24 @@ export function createInkwell(spill = 5): THREE.Group {
   bottle.rotation.z = -Math.PI / 2;
   bottle.position.set(-spill / 2 - 1.6, 1.05, 0);
   g.add(bottle);
-  // Flaque : disque cacao étiré, bord légèrement relevé, reflet miel.
-  const puddle = new THREE.Mesh(new THREE.CircleGeometry(1, 28), toon(COCOA));
-  puddle.rotation.x = -Math.PI / 2;
-  puddle.scale.set(spill / 2, (spill * 0.6) / 2, 1);
-  puddle.position.y = 0.02;
-  g.add(puddle);
-  const glint = mesh(new THREE.CircleGeometry(0.35, 12), decor('honey'));
-  glint.rotation.x = -Math.PI / 2;
-  glint.scale.set(1.8, 0.6, 1);
-  glint.position.set(-spill * 0.15, 0.03, -spill * 0.1);
-  g.add(glint);
+  // Tache d'encre SÈCHE (retour du GD) : terre cuite mate, bord en croûte, pas un trou noir.
+  const stain = mesh(new THREE.CircleGeometry(1, 28), decor('terracotta'));
+  stain.rotation.x = -Math.PI / 2;
+  stain.scale.set(spill / 2, (spill * 0.6) / 2, 1);
+  stain.position.y = 0.02;
+  stain.castShadow = false;
+  g.add(stain);
+  const crust = mesh(new THREE.TorusGeometry(1, 0.05, 4, 32), toon(COCOA));
+  crust.rotation.x = -Math.PI / 2;
+  crust.scale.set(spill / 2, (spill * 0.6) / 2, 1);
+  crust.position.y = 0.03;
+  g.add(crust);
+  for (const [x, z, r] of [[spill * 0.55, 0.4, 0.3], [spill * 0.6, -0.6, 0.18], [-spill * 0.1, spill * 0.36, 0.22]] as const) {
+    const drop = mesh(new THREE.CircleGeometry(r, 12), decor('terracotta'));
+    drop.rotation.x = -Math.PI / 2;
+    drop.position.set(x, 0.02, z);
+    g.add(drop);
+  }
   return g;
 }
 
