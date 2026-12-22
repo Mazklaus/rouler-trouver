@@ -1,0 +1,65 @@
+import * as THREE from 'three';
+import { describe, expect, it } from 'vitest';
+import { BOULI_RADIUS, updateMeche } from './characters';
+import { BALL } from '../game/control';
+import { applyWake, decor } from './materials';
+import { MODELS } from './models';
+import { ASLEEP, AWAKE, HERO, HINT, RESERVED, wakeColor } from './palette';
+
+/** Couleurs de toutes les matières d'un objet. */
+function colorsOf(root: THREE.Object3D): number[] {
+  const out: number[] = [];
+  root.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    for (const m of mats) if ('color' in m && m.color instanceof THREE.Color) out.push(m.color.getHex());
+  });
+  return out;
+}
+
+describe('registre des modèles', () => {
+  for (const [key, make] of Object.entries(MODELS)) {
+    it(`${key} se construit sans géométrie invalide`, () => {
+      const obj = make();
+      const box = new THREE.Box3().setFromObject(obj);
+      expect(box.isEmpty()).toBe(false);
+      for (const v of [box.min, box.max]) expect(Number.isFinite(v.x + v.y + v.z)).toBe(true);
+    });
+  }
+
+  it('les couleurs réservées restent réservées', () => {
+    for (const [key, make] of Object.entries(MODELS)) {
+      const colors = colorsOf(make());
+      if (key !== 'bouli') expect(colors.filter((c) => c === HERO)).toEqual([]);
+      if (key !== 'indice' && key !== 'meche') expect(colors).not.toContain(HINT);
+      if (key !== 'bouli' && key !== 'indice' && key !== 'meche') {
+        for (const c of RESERVED) expect(colors).not.toContain(c);
+      }
+    }
+  });
+
+  it('Bouli a le rayon physique de la boule', () => {
+    expect(BOULI_RADIUS).toBe(BALL.radius);
+    expect(colorsOf(MODELS.bouli())).toContain(HERO);
+  });
+
+  it('Monsieur Mèche est miel au repos et turquoise quand il clignote près d’un secret', () => {
+    const m = MODELS.meche();
+    updateMeche(m, 0, false);
+    expect((m.userData.lens as THREE.MeshBasicMaterial).color.getHex()).toBe(AWAKE.honey);
+    updateMeche(m, Math.PI / 18, true); // sin(9t) = 1 : allumé
+    expect((m.userData.lens as THREE.MeshBasicMaterial).color.getHex()).toBe(HINT);
+  });
+});
+
+describe('réveil de la palette', () => {
+  it('passe de la couleur endormie à la couleur éveillée', () => {
+    expect(wakeColor('moss', 0).getHex()).toBe(ASLEEP.moss);
+    expect(wakeColor('moss', 1).getHex()).toBe(AWAKE.moss);
+    const m = decor('lake');
+    applyWake(1);
+    expect(m.color.getHex()).toBe(AWAKE.lake);
+    applyWake(0);
+    expect(m.color.getHex()).toBe(ASLEEP.lake);
+  });
+});
