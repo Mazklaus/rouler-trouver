@@ -42,7 +42,15 @@ let hint: THREE.Object3D;
 const target = new THREE.Vector3(0, 0.5, 0);
 let camDist = 9;
 let camHeight = 6.5;
-if (scene_ === 'plancher') {
+if (scene_ === 'malle') {
+  place('malle-interieur', 0, 0, 0);
+  bouli = place('bouli', -4, 0.5, 4, 0.4);
+  meche = place('meche', -2.4, 0.22, 5, -2.2);
+  hint = place('indice', 6, 1.0, 2);
+  target.set(0, 0, 0);
+  camDist = 32;
+  camHeight = 24;
+} else if (scene_ === 'plancher') {
   // Disposition indicative (le plan du Level Designer fait foi pour les positions).
   place('plancher', 0, 0, 0);
   place('tapis', -10, 0, 4);
@@ -90,7 +98,7 @@ if (scene_ === 'plancher') {
   });
 }
 void bouli;
-if (scene_ === 'plancher') {
+if (scene_ !== 'persos') {
   Object.assign(lighting.sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, far: 80 });
   lighting.sun.shadow.mapSize.set(2048, 2048);
   lighting.sun.shadow.camera.updateProjectionMatrix();
