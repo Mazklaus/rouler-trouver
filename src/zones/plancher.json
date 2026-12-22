@@ -78,7 +78,7 @@
         -16,
         -14
       ],
-      "top": 3,
+      "top": 14,
       "bottom": -1,
       "visible": false
     },
@@ -92,7 +92,7 @@
         14,
         16
       ],
-      "top": 3,
+      "top": 14,
       "bottom": -1,
       "visible": false
     },
@@ -106,7 +106,7 @@
         -14,
         14
       ],
-      "top": 3,
+      "top": 14,
       "bottom": -1,
       "visible": false
     },
@@ -120,7 +120,7 @@
         -14,
         14
       ],
-      "top": 3,
+      "top": 14,
       "bottom": -1,
       "visible": false
     },
@@ -214,12 +214,42 @@
       "center": [
         7,
         1.5,
-        -12
+        -11.4
       ],
       "size": [
         4,
         3,
-        4
+        2.8
+      ],
+      "visible": false,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "box",
+      "center": [
+        6.7,
+        1.5,
+        -13.4
+      ],
+      "size": [
+        3.4,
+        3,
+        1.2
+      ],
+      "visible": false,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "box",
+      "center": [
+        8.7,
+        2.1,
+        -13.4
+      ],
+      "size": [
+        0.6,
+        1.8,
+        1.2
       ],
       "visible": false,
       "surface": "cardboard"
@@ -470,12 +500,12 @@
     {
       "shape": "box",
       "center": [
-        6.075,
+        6.05,
         0.3,
         1.5
       ],
       "size": [
-        0.35,
+        0.3,
         0.6,
         1.2
       ],
@@ -485,12 +515,12 @@
     {
       "shape": "box",
       "center": [
-        6.925,
+        6.95,
         0.3,
         1.5
       ],
       "size": [
-        0.35,
+        0.3,
         0.6,
         1.2
       ],
@@ -502,12 +532,12 @@
       "center": [
         6.5,
         0.3,
-        1.075
+        1.05
       ],
       "size": [
-        0.5,
         0.6,
-        0.35
+        0.6,
+        0.3
       ],
       "visible": false,
       "surface": "wool"
@@ -517,12 +547,12 @@
       "center": [
         6.5,
         0.3,
-        1.925
+        1.95
       ],
       "size": [
-        0.5,
         0.6,
-        0.35
+        0.6,
+        0.3
       ],
       "visible": false,
       "surface": "wool"
@@ -535,7 +565,7 @@
       "nook": 1,
       "position": [
         6.5,
-        0.45,
+        0.25,
         1.5
       ]
     },
@@ -564,8 +594,8 @@
       "type": "hidden",
       "nook": 2,
       "position": [
-        9.6,
-        0.5,
+        8.75,
+        0.6,
         -13.4
       ]
     },
@@ -699,16 +729,11 @@
       ]
     },
     {
-      "model": "carton",
+      "model": "carton-ferme",
       "position": [
         12.2,
         0,
         -12
-      ],
-      "rotation": [
-        0,
-        1.5708,
-        0
       ]
     }
   ],

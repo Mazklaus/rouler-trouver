@@ -72,9 +72,9 @@ export function createRug(radius = 4): THREE.Group {
 
 /** Rouleau de ficelle Ø 1,2 × 0,6, couché sur la tranche (axe vertical). */
 export function createStringSpool(): THREE.Group {
-  // Rouleau creux : trou central de 0,5 m où se loge un secret (collisions en anneau dans le niveau).
+  // Rouleau creux : trou central de 0,6 m où se loge un secret (collisions en anneau dans le niveau).
   const R = 0.6;
-  const r = 0.25;
+  const r = 0.3;
   const H = 0.6;
   const shell = withOutline(mesh(new THREE.CylinderGeometry(R, R, H, 24, 1, true), decor('honey')), 0.03);
   shell.position.y = H / 2;
@@ -103,6 +103,13 @@ export function createStringSpool(): THREE.Group {
   tail.position.set(0.55, 0.1, 0.3);
   tail.rotation.set(Math.PI / 2, 0, 0.6);
   g.add(lip, tail);
+  // Brins de ficelle détendus en travers du trou (0,6 à 0,66 m) : ils cachent la gemme vue de dessus.
+  for (const [dz, rot, sag] of [[-0.12, 0.25, 0.03], [0.02, -0.15, 0.04], [0.15, 0.4, 0.02]] as const) {
+    const pts = [new THREE.Vector3(-r - 0.12, H + 0.04, dz), new THREE.Vector3(0, H + 0.06 - sag, dz + 0.03), new THREE.Vector3(r + 0.12, H + 0.04, dz - 0.02)];
+    const strand = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, 0.05, 6, false), decor('cream'));
+    strand.rotation.y = rot;
+    g.add(strand);
+  }
   return g;
 }
 
