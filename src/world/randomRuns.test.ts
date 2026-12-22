@@ -36,14 +36,18 @@ describe('parcours aléatoires', () => {
   });
 
   it('mesure déterministe ; secret au départ toujours trouvé, secret perché jamais', () => {
-    const opts = { runs: 4, seconds: 3, seed: 3 };
+    const opts = { runsPerSpawn: 4, seconds: 3, seed: 3 };
     const first = measureExposure(zone(false), opts);
     expect(measureExposure(zone(false), opts)).toEqual(first);
     expect(first.map((e) => [e.id, e.rate])).toEqual([['essai-01', 1], ['essai-02', 0]]);
   });
 
   it('au-dessus de 15 % : erreur, ou avertissement si la zone est provisoire', () => {
-    const exp = [{ id: 'essai-01', rate: 0.4, worstSpawn: 'default', worstRate: 0.4 }, { id: 'essai-02', rate: 0.15, worstSpawn: 'default', worstRate: 0.15 }];
+    // essai-01 : 8 % en moyenne mais 40 % depuis une arrivée → bloquant. essai-02 : 12 % au pire → proche du seuil.
+    const exp = [
+      { id: 'essai-01', rate: 0.08, worstSpawn: 'nord', worstRate: 0.4, bySpawn: { default: 0, nord: 0.4 } },
+      { id: 'essai-02', rate: 0.06, worstSpawn: 'default', worstRate: 0.12, bySpawn: { default: 0.12, nord: 0 } },
+    ];
     expect(exposureIssues(zone(false), exp).map((i) => i.severity)).toEqual(['error', 'warning']);
     expect(exposureIssues(zone(true), exp).map((i) => i.severity)).toEqual(['warning', 'warning']);
     expect(exposureIssues(zone(false), exp)[1]!.message).toContain('proche du seuil');

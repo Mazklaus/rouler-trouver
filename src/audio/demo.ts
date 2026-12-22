@@ -65,7 +65,12 @@ document.querySelectorAll<HTMLButtonElement>('[data-act]').forEach((b) =>
     else if (act === 'land') audio.land(6);
     else if (act === 'bounce') audio.bounce();
     else if (act === 'respawn') audio.respawn();
-    else if (act === 'ending') audio.ending();
+    else if (act === 'trapdoor') audio.trapdoorNear();
+    else if (act === 'ending') {
+      audio.ending();
+      audio.endingSequence();
+      audio.setAmbience(ambienceFor('fin'));
+    }
     else if (act === 'wake') {
       audio.wake('malle');
       setTimeout(placeSleepers, 8000); // elle se rendort, pour la démo

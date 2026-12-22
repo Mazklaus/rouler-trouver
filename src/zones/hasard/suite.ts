@@ -9,9 +9,9 @@ import { CI_RUNS, exposureIssues, measureExposure, pct, type RandomRunOptions } 
 import { ZONES } from '..';
 import { report } from '../report';
 
-/** Plus de parcours en local pour une mesure plus fine : HASARD_RUNS=150 npm run check:levels */
+/** Plus de parcours par point d'arrivée en local, pour une mesure plus fine : HASARD_RUNS=150 npm run check:levels */
 const env = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
-const OPTS: RandomRunOptions = { ...CI_RUNS, runs: Number(env.HASARD_RUNS) || CI_RUNS.runs };
+const OPTS: RandomRunOptions = { ...CI_RUNS, runsPerSpawn: Number(env.HASARD_RUNS) || CI_RUNS.runsPerSpawn };
 
 export function randomRunSuite(zoneId: string): void {
   beforeAll(async () => {
@@ -23,8 +23,11 @@ export function randomRunSuite(zoneId: string): void {
     expect(zone, `zone « ${zoneId} » absente de src/zones/index.ts`).toBeDefined();
     if (!zone || zone.secrets.length === 0) return;
     const exposure = measureExposure(zone, OPTS);
-    const rows = [...exposure].sort((a, b) => b.rate - a.rate).map((e) => `  ${e.id.padEnd(12)} ${pct(e.rate).padStart(5)}  (pire : ${pct(e.worstRate)} depuis ${e.worstSpawn})`);
-    console.log([`[niveaux] hasard ${zoneId} : ${OPTS.runs} parcours de ${OPTS.seconds} s, graine ${OPTS.seed}`, ...rows].join('\n'));
+    const spawns = Object.keys(zone.spawns);
+    const rows = [...exposure]
+      .sort((a, b) => b.worstRate - a.worstRate)
+      .map((e) => `  ${e.id.padEnd(12)} pire ${pct(e.worstRate).padStart(5)} (${e.worstSpawn})  ·  ${spawns.map((s) => `${s} ${pct(e.bySpawn[s] ?? 0)}`).join(', ')}`);
+    console.log([`[niveaux] hasard ${zoneId} : ${OPTS.runsPerSpawn} parcours de ${OPTS.seconds} s depuis chacune des ${spawns.length} arrivées, graine ${OPTS.seed}`, ...rows].join('\n'));
     const issues = exposureIssues(zone, exposure);
     report(issues);
     expect(issues.filter((i) => i.severity === 'error').map((i) => i.message)).toEqual([]);
