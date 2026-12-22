@@ -1,6 +1,6 @@
 {
   "_doc": "Textes du jeu Rouler-Trouver (fr). Fil des souvenirs de la Bricoleuse. Les noms et étiquettes sont des propositions par emplacement : le Level Designer choisit l'objet, je réajuste le texte. 'indices' (3 niveaux, du plus vague au plus précis) est rempli quand les secrets de la région sont placés. Chaque étiquette se lit seule : l'ordre de découverte est libre.",
-  "version": 3,
+  "version": 5,
   "regions": {
     "plancher": {
       "nom": "Plancher",
@@ -156,7 +156,7 @@
       "etiquette": "J'ai tout pris. Même mes bottes de pluie, sous le soleil.",
       "indices": [
         "À la gare, ma valise est montée bien haut.",
-        "Dévale le quai et prends le tremplin vers le filet !",
+        "Dévale le quai, puis grimpe la pente raide vers le filet !",
         "Sur le quai, lève les yeux vers la poignée qui pend."
       ]
     },
@@ -180,8 +180,8 @@
       "etiquette": "La vraie mer est plus grande. Mais la mienne ne mouille pas.",
       "indices": [
         "À la plage, la mer garde un trésor au large.",
-        "Dévale la dune, file sur le ponton et saute !",
-        "Au bout du ponton, regarde le rocher au large."
+        "Dévale la dune jusqu'au ponton, puis saute vers le rocher !",
+        "Du bout du ponton, regarde le rocher au large."
       ]
     },
     {
@@ -204,7 +204,7 @@
       "etiquette": "J'ai compté ses clignotements jusqu'à dormir.",
       "indices": [
         "À la plage, le phare clignote pour toi.",
-        "Dévale la dune et prends le tremplin vers le phare !",
+        "Dévale la dune, puis grimpe la pente raide vers le phare !",
         "Du haut de la dune, regarde la lumière du phare."
       ]
     },
@@ -252,8 +252,8 @@
       "etiquette": "Il ne faut pas y allumer de feu. C'est le principe.",
       "indices": [
         "À la montagne, le chalet cache son dos.",
-        "Contourne le chalet jusqu'à la paroi !",
-        "Côté paroi du fond, regarde derrière le chalet."
+        "Passe entre le chalet et la paroi de côté !",
+        "Entre le chalet et la paroi, regarde derrière lui."
       ]
     },
     {
@@ -276,8 +276,8 @@
       "etiquette": "« Continue de construire, ma puce. » — Mamie Rose",
       "indices": [
         "À la montagne, une carte attend sur un toit.",
-        "Prends le tremplin en bas du sentier vers le toit !",
-        "Au pied du sentier, lève les yeux vers le chalet."
+        "Du palier, dévale et grimpe la pente raide vers le toit !",
+        "Du palier à mi-sentier, lève les yeux vers le chalet."
       ]
     },
     {
@@ -286,7 +286,11 @@
       "recoin": 1,
       "nom": "La bille porte-bonheur",
       "etiquette": "Elle n'a jamais perdu. Enfin, presque jamais.",
-      "indices": null
+      "indices": [
+        "Au Club, ma bille a roulé hors de son pot.",
+        "Le pot de billes est renversé. Fais-en le tour !",
+        "Passe derrière le pot, côté fond de la boîte."
+      ]
     },
     {
       "id": "jouets-02",
@@ -294,7 +298,11 @@
       "recoin": 1,
       "nom": "La carte de membre",
       "etiquette": "Club des Billes. Membres : moi, Lucien. Mascotte : le chat.",
-      "indices": null
+      "indices": [
+        "Au Club, ma carte de membre est montée sur un toit.",
+        "Un tambour attend au pied de la cabane. Rebondis !",
+        "Devant la cabane, lève les yeux vers son toit."
+      ]
     },
     {
       "id": "jouets-03",
@@ -302,7 +310,11 @@
       "recoin": 1,
       "nom": "Le circuit en carton",
       "etiquette": "Pente, virage, tremplin : approuvé par le Club.",
-      "indices": null
+      "indices": [
+        "Au Club, le circuit mène plus loin qu'on croit.",
+        "Dévale le circuit de voitures et saute le vide !",
+        "Du haut du circuit, regarde au bout de la piste."
+      ]
     },
     {
       "id": "jouets-04",
@@ -310,7 +322,11 @@
       "recoin": 1,
       "nom": "Le trophée en capsule",
       "etiquette": "Champions du couloir, catégorie glissade en chaussettes.",
-      "indices": null
+      "indices": [
+        "Au Club, le trophée trône tout en haut.",
+        "Le tambour se cache derrière la boîte de jeu. Rebondis !",
+        "Fais le tour de la boîte de jeu, puis lève les yeux."
+      ]
     },
     {
       "id": "jouets-05",
@@ -318,7 +334,11 @@
       "recoin": 1,
       "nom": "Le chat en pâte à modeler",
       "etiquette": "Mascotte officielle. Il dort pendant les réunions.",
-      "indices": null
+      "indices": [
+        "Au Club, la mascotte fait la sieste.",
+        "Le lit de poupée a un dessous. Roule dessous !",
+        "Baisse-toi au ras du sol, face au lit de poupée."
+      ]
     },
     {
       "id": "jouets-06",
@@ -326,7 +346,11 @@
       "recoin": 2,
       "nom": "La toupie qui penche",
       "etiquette": "Elle tourne de travers, mais elle tourne longtemps.",
-      "indices": null
+      "indices": [
+        "Le mercredi, ma toupie tourne tout là-haut.",
+        "Deux tambours en escalier : rebondis de l'un à l'autre !",
+        "Au pied de la tour de cubes, lève les yeux."
+      ]
     },
     {
       "id": "jouets-07",
@@ -334,7 +358,11 @@
       "recoin": 2,
       "nom": "La cabane en coussins",
       "etiquette": "Interdit aux adultes. Mot de passe : « chaussette ».",
-      "indices": null
+      "indices": [
+        "Le mercredi, on se cache dans la cabane.",
+        "La cabane en coussins a une entrée de l'autre côté.",
+        "Fais le tour de la cabane, côté fond de la boîte."
+      ]
     },
     {
       "id": "jouets-08",
@@ -342,7 +370,11 @@
       "recoin": 2,
       "nom": "Le dé à sept faces",
       "etiquette": "Le 7, c'est quand on a le droit de tricher un peu.",
-      "indices": null
+      "indices": [
+        "Le mercredi, un dé se cache au-dessus d'un cube.",
+        "Rebondis sur le tambour près du cube creux !",
+        "Tourne la caméra : le cube creux a un dessus."
+      ]
     },
     {
       "id": "jouets-09",
@@ -350,7 +382,11 @@
       "recoin": 2,
       "nom": "La marelle à la craie",
       "etiquette": "Du ciel à la terre en trois sauts. Lucien en faisait deux.",
-      "indices": null
+      "indices": [
+        "Le mercredi, la marelle mène au ciel.",
+        "Rebondis de case en case jusqu'à la dernière !",
+        "De la première case, regarde l'étagère au bout."
+      ]
     },
     {
       "id": "jouets-10",
@@ -358,7 +394,11 @@
       "recoin": 2,
       "nom": "Le cerf-volant replié",
       "etiquette": "Il a volé une fois, très haut, puis dans un arbre.",
-      "indices": null
+      "indices": [
+        "Le mercredi, mon cerf-volant s'est accroché loin.",
+        "Fonce vers le tambour pour voler très loin !",
+        "Devant le tambour, regarde l'étagère au loin."
+      ]
     },
     {
       "id": "jouets-11",
@@ -366,7 +406,11 @@
       "recoin": 3,
       "nom": "Le camion de déménagement",
       "etiquette": "Lucien part loin. Trop loin pour les billes.",
-      "indices": null
+      "indices": [
+        "Quand Lucien est parti, le camion a gardé un secret.",
+        "La benne du camion a un rebord. Va voir dedans !",
+        "Monte près de la benne et regarde sous le rebord."
+      ]
     },
     {
       "id": "jouets-12",
@@ -374,7 +418,11 @@
       "recoin": 3,
       "nom": "La moitié de bille",
       "etiquette": "On l'a coupée en deux. Il a l'autre moitié.",
-      "indices": null
+      "indices": [
+        "Quand Lucien est parti, une moitié est restée en haut.",
+        "Trois tambours en escalier, jusqu'aux cartons !",
+        "Au pied des cartons, lève les yeux tout en haut."
+      ]
     },
     {
       "id": "jouets-13",
@@ -382,7 +430,11 @@
       "recoin": 3,
       "nom": "La lettre pliée en avion",
       "etiquette": "Il m'écrit qu'il a trouvé un nouveau grenier.",
-      "indices": null
+      "indices": [
+        "Quand Lucien est parti, sa lettre a volé haut.",
+        "Dévale la pente, puis rebondis vers l'armoire !",
+        "Du haut de la pente, regarde le dessus de l'armoire."
+      ]
     },
     {
       "id": "jouets-14",
@@ -390,7 +442,11 @@
       "recoin": 3,
       "nom": "Le talkie-walkie en boîte",
       "etiquette": "Ça ne capte pas jusque chez lui. J'essaie quand même.",
-      "indices": null
+      "indices": [
+        "Quand Lucien est parti, le talkie est resté au loin.",
+        "Dévale la rampe de déménagement et saute le vide !",
+        "Du haut de la rampe, regarde de l'autre côté du vide."
+      ]
     },
     {
       "id": "jouets-15",
@@ -398,7 +454,11 @@
       "recoin": 3,
       "nom": "La promesse gravée",
       "etiquette": "Club des Billes, pour toujours. Même de loin.",
-      "indices": null
+      "indices": [
+        "Quand Lucien est parti, on s'est fait une promesse.",
+        "Une fois en haut des cartons, tourne-toi !",
+        "En haut des cartons, regarde vers le fond de la boîte."
+      ]
     },
     {
       "id": "bureau-01",

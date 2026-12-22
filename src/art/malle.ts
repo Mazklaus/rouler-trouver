@@ -580,16 +580,16 @@ export function createBackpack(): THREE.Group {
 }
 
 export const MALLE_MODELS: Record<string, () => THREE.Object3D> = {
-  'malle-interieur': () => createTrunkInterior(),
-  'malle-doublure': () => createLiningFloor(),
+  'malle-interieur': () => createTrunkInterior({ width: 32, depth: 64, height: 4 }), // recalé par le Level Designer (niveau de la Malle)
+  'malle-doublure': () => createLiningFloor(32, 64),
   guichet: createTicketBooth,
-  quai: () => createPlatform(),
+  quai: () => createPlatform(4, 4.5, 4),
   voie: () => createRailTrack(),
   viaduc: () => createViaductSpan(),
   wagon: createWagon,
   filet: () => createLuggageRack(),
   dune: () => createDune(),
-  ponton: () => createPier(),
+  ponton: () => createPier(2, 3, 1.8),
   rocher: () => createRock(),
   mer: () => createSea(),
   chateau: () => createSandCastle(),
