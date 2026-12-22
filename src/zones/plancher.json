@@ -339,6 +339,34 @@
         3.5
       ],
       "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        -1.5,
+        0.25,
+        -1.5
+      ],
+      "size": [
+        0.8,
+        0.5,
+        1
+      ],
+      "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        -1.5,
+        0.25,
+        -6
+      ],
+      "size": [
+        0.8,
+        0.5,
+        1
+      ],
+      "visible": false
     }
   ],
   "secrets": [
@@ -415,7 +443,8 @@
         1.2,
         1.2
       ],
-      "model": "ficelle"
+      "model": "ficelle",
+      "hideout": true
     },
     {
       "center": [
@@ -428,7 +457,8 @@
         3.0,
         3
       ],
-      "model": "livres"
+      "model": "livres",
+      "hideout": true
     },
     {
       "center": [
@@ -441,7 +471,8 @@
         2.8,
         1.8
       ],
-      "model": "tabouret"
+      "model": "tabouret",
+      "hideout": true
     },
     {
       "center": [
@@ -454,7 +485,8 @@
         6,
         4
       ],
-      "model": "carton"
+      "model": "carton",
+      "hideout": true
     },
     {
       "center": [
@@ -467,7 +499,8 @@
         1.2,
         1.6
       ],
-      "model": "panier"
+      "model": "panier",
+      "hideout": true
     },
     {
       "center": [
@@ -480,7 +513,8 @@
         3.0,
         2
       ],
-      "model": "caisse"
+      "model": "caisse",
+      "hideout": true
     }
   ],
   "props": [
@@ -617,11 +651,11 @@
     {
       "id": 2,
       "center": [
-        1,
+        2,
         0,
         -10.5
       ],
-      "radius": 7
+      "radius": 8
     }
   ],
   "meches": [
