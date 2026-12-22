@@ -471,6 +471,114 @@ export function createJump(w = 2, d = 2): THREE.Group {
   return g;
 }
 
+/* ------------------------------------------------------------------ */
+/* Souvenirs-cachettes (environ 1,2 m, bas à y = 0)                    */
+/* ------------------------------------------------------------------ */
+
+/** Valise de voyage à poignée et coins renforcés. */
+export function createSuitcase(): THREE.Group {
+  const g = new THREE.Group();
+  g.name = 'valise';
+  g.add(block(1.2, 0.9, 0.5, 'lake', { r: 0.12, outline: 0.03 }));
+  for (const x of [-0.45, 0.45]) g.add(at(block(0.12, 0.92, 0.54, 'terracotta', { r: 0.04 }), x, -0.01, 0));
+  const handle = mesh(new THREE.TorusGeometry(0.16, 0.04, 6, 12, Math.PI), decor('fir'));
+  handle.position.y = 0.92;
+  g.add(handle);
+  g.add(at(block(0.4, 0.25, 0.04, 'cream', { r: 0.03 }), 0.2, 0.45, 0.26)); // étiquette
+  return g;
+}
+
+/** Seau de plage avec sa pelle. */
+export function createBucket(): THREE.Group {
+  const g = new THREE.Group();
+  g.name = 'seau';
+  const pail = withOutline(mesh(new THREE.CylinderGeometry(0.55, 0.42, 1.0, 16, 1, true), decor('terracotta')), 0.03);
+  pail.position.y = 0.5;
+  (pail.material as THREE.Material).side = THREE.DoubleSide;
+  const bottom = mesh(new THREE.CircleGeometry(0.42, 16), decor('terracotta'));
+  bottom.rotation.x = -Math.PI / 2;
+  bottom.position.y = 0.02;
+  const sand = mesh(new THREE.CircleGeometry(0.5, 16), decor('honey'));
+  sand.rotation.x = -Math.PI / 2;
+  sand.position.y = 0.85;
+  const handle = mesh(new THREE.TorusGeometry(0.55, 0.025, 5, 20, Math.PI), decor('fir'));
+  handle.position.y = 1.0;
+  handle.rotation.y = 0.4;
+  const shovel = block(0.1, 1.2, 0.1, 'lake', { r: 0.04 });
+  shovel.position.set(0.25, 0.3, 0.1);
+  shovel.rotation.z = -0.3;
+  g.add(pail, bottom, sand, handle, shovel);
+  return g;
+}
+
+/** Fagot de brindilles (allumettes) ficelé, couché le long de X. */
+export function createBundle(): THREE.Group {
+  const g = new THREE.Group();
+  g.name = 'fagot';
+  for (let i = 0; i < 9; i++) {
+    const a = i * 2.4;
+    const r = 0.12 + 0.18 * ((i % 3) / 2);
+    const stick = mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.2, 6), decor('honey'));
+    stick.rotation.z = Math.PI / 2;
+    stick.position.set(((i * 7) % 5) * 0.03, 0.35 + Math.sin(a) * r, Math.cos(a) * r);
+    g.add(stick);
+    const head = mesh(new THREE.SphereGeometry(0.09, 8, 6), decor('terracotta'));
+    head.position.set(0.6 + ((i * 7) % 5) * 0.03, stick.position.y, stick.position.z);
+    g.add(head);
+  }
+  for (const x of [-0.3, 0.3]) {
+    const tie = mesh(new THREE.TorusGeometry(0.36, 0.04, 6, 16), decor('cream'));
+    tie.rotation.y = Math.PI / 2;
+    tie.position.set(x, 0.35, 0);
+    g.add(tie);
+  }
+  return g;
+}
+
+/** Locomotive en bobine : bobine couchée, cheminée, cabine. Avance vers +X. */
+export function createLocomotive(): THREE.Group {
+  const g = new THREE.Group();
+  g.name = 'locomotive';
+  const boiler = withOutline(mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.9, 14), decor('fir')), 0.03);
+  boiler.rotation.z = Math.PI / 2;
+  boiler.position.set(0.1, 0.6, 0);
+  for (const x of [-0.35, 0.55]) {
+    const flange = mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.1, 16), decor('honey'));
+    flange.rotation.z = Math.PI / 2;
+    flange.position.set(x, 0.6, 0);
+    g.add(flange);
+  }
+  const cab = block(0.5, 0.9, 0.8, 'terracotta', { r: 0.08, outline: 0.03 });
+  cab.position.set(-0.55, 0.2, 0);
+  const chimney = withOutline(mesh(new THREE.CylinderGeometry(0.12, 0.08, 0.4, 10), decor('fir')), 0.02);
+  chimney.position.set(0.35, 1.15, 0);
+  g.add(boiler, cab, chimney);
+  for (const x of [-0.45, 0.35]) for (const z of [-0.42, 0.42]) {
+    const w = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.08, 12), decor('honey'));
+    w.rotation.x = Math.PI / 2;
+    w.position.set(x, 0.2, z);
+    g.add(w);
+  }
+  return g;
+}
+
+/** Sac à dos à pois (le secret de la Montagne en a un ; celui-ci sert de cachette). */
+export function createBackpack(): THREE.Group {
+  const g = new THREE.Group();
+  g.name = 'sac-a-dos';
+  g.add(block(0.9, 1.1, 0.6, 'terracotta', { r: 0.25, outline: 0.03 }));
+  g.add(at(block(0.7, 0.4, 0.25, 'honey', { r: 0.1, outline: 0.02 }), 0, 0.2, 0.35));
+  const flap = block(0.92, 0.35, 0.65, 'fir', { r: 0.15, outline: 0.02 });
+  flap.position.y = 0.85;
+  g.add(flap);
+  for (let i = 0; i < 6; i++) {
+    const dot = mesh(new THREE.CircleGeometry(0.05, 8), decor('cream'));
+    dot.position.set(-0.3 + (i % 3) * 0.3, 0.45 + Math.floor(i / 3) * 0.3, 0.305);
+    g.add(dot);
+  }
+  return g;
+}
+
 export const MALLE_MODELS: Record<string, () => THREE.Object3D> = {
   'malle-interieur': () => createTrunkInterior(),
   'malle-doublure': () => createLiningFloor(),
@@ -491,4 +599,9 @@ export const MALLE_MODELS: Record<string, () => THREE.Object3D> = {
   surplomb: () => createOverhang(),
   chalet: () => createMatchChalet(),
   tremplin: () => createJump(),
+  valise: createSuitcase,
+  seau: createBucket,
+  fagot: createBundle,
+  locomotive: createLocomotive,
+  'sac-a-dos': createBackpack,
 };

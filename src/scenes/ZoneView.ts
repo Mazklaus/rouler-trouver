@@ -5,10 +5,10 @@
  */
 import * as THREE from 'three';
 import { updateHint } from '../art/hint';
-import { decor, hintMaterial, mesh, toon, withOutline } from '../art/materials';
+import { hintMaterial, mesh, toon } from '../art/materials';
 import { MODELS } from '../art/models';
 import { AWAKE, COCOA } from '../art/palette';
-import { KIND_PALETTE, SURFACE_PALETTE } from '../art/surfaces';
+import { createParcel, createSurfaceBlock } from '../art/surfaces';
 import { setSwitchOn } from '../art/switches';
 import { SECRET_RADIUS } from '../game/secrets';
 import { inBox, type Vec3, type Zone } from '../game/zone';
@@ -57,8 +57,7 @@ export class ZoneView {
       if (b.model) {
         o = createModel(b.model);
       } else {
-        const key = KIND_PALETTE[b.kind] ?? SURFACE_PALETTE[b.surface];
-        o = withOutline(mesh(new THREE.BoxGeometry(b.size.x, b.size.y, b.size.z), decor(key)), 0.02);
+        o = createSurfaceBlock(b.surface, b.kind, b.size);
       }
       set(o, b.center);
       rot(o, b.rotation);
@@ -67,7 +66,7 @@ export class ZoneView {
     }
 
     for (const d of zone.decors) {
-      const o = d.model ? createModel(d.model) : mesh(new THREE.BoxGeometry(d.size.x, d.size.y, d.size.z), decor('fir'));
+      const o = d.model ? createModel(d.model) : createParcel(d.size);
       o.userData.decor = true;
       set(o, d.center);
       // Les modèles d'art ont leur bas à y = 0 : on les pose au bas de la boîte du décor.
