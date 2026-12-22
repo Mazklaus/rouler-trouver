@@ -2,7 +2,6 @@
   "format": 1,
   "id": "plancher",
   "name": "Plancher",
-  "draft": true,
   "unlockAt": 0,
   "surface": "wood",
   "killY": -10,
@@ -128,29 +127,14 @@
     {
       "shape": "box",
       "center": [
-        2.5,
-        0.3,
-        3.0
-      ],
-      "size": [
-        1.2,
-        0.6,
-        1.2
-      ],
-      "visible": false,
-      "surface": "wool"
-    },
-    {
-      "shape": "box",
-      "center": [
         -5,
-        0.75,
-        4.5
+        0.575,
+        5.1
       ],
       "size": [
         2,
-        1.5,
-        3
+        1.15,
+        1.8
       ],
       "visible": false,
       "surface": "paper"
@@ -230,7 +214,7 @@
       "center": [
         7,
         1.5,
-        -10
+        -12
       ],
       "size": [
         4,
@@ -382,6 +366,166 @@
         2
       ],
       "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        12.2,
+        1.5,
+        -12
+      ],
+      "size": [
+        4,
+        3,
+        4
+      ],
+      "visible": false,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "box",
+      "center": [
+        5,
+        0.475,
+        -2.78
+      ],
+      "size": [
+        1.56,
+        0.35,
+        0.2
+      ],
+      "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        4.22,
+        0.475,
+        -2.0
+      ],
+      "size": [
+        0.2,
+        0.35,
+        1.56
+      ],
+      "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        5.78,
+        0.475,
+        -2.0
+      ],
+      "size": [
+        0.2,
+        0.35,
+        1.56
+      ],
+      "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        -5,
+        1.325,
+        4.5
+      ],
+      "size": [
+        2,
+        0.35,
+        3
+      ],
+      "visible": false,
+      "surface": "paper"
+    },
+    {
+      "shape": "box",
+      "center": [
+        -5.9,
+        0.575,
+        3.6
+      ],
+      "size": [
+        0.2,
+        1.15,
+        1.2
+      ],
+      "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        -4.1,
+        0.575,
+        3.6
+      ],
+      "size": [
+        0.2,
+        1.15,
+        1.2
+      ],
+      "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        6.075,
+        0.3,
+        1.5
+      ],
+      "size": [
+        0.35,
+        0.6,
+        1.2
+      ],
+      "visible": false,
+      "surface": "wool"
+    },
+    {
+      "shape": "box",
+      "center": [
+        6.925,
+        0.3,
+        1.5
+      ],
+      "size": [
+        0.35,
+        0.6,
+        1.2
+      ],
+      "visible": false,
+      "surface": "wool"
+    },
+    {
+      "shape": "box",
+      "center": [
+        6.5,
+        0.3,
+        1.075
+      ],
+      "size": [
+        0.5,
+        0.6,
+        0.35
+      ],
+      "visible": false,
+      "surface": "wool"
+    },
+    {
+      "shape": "box",
+      "center": [
+        6.5,
+        0.3,
+        1.925
+      ],
+      "size": [
+        0.5,
+        0.6,
+        0.35
+      ],
+      "visible": false,
+      "surface": "wool"
     }
   ],
   "secrets": [
@@ -390,9 +534,9 @@
       "type": "hidden",
       "nook": 1,
       "position": [
-        2.5,
-        0.32,
-        3.75
+        6.5,
+        0.45,
+        1.5
       ]
     },
     {
@@ -401,8 +545,8 @@
       "nook": 1,
       "position": [
         -5,
-        0.5,
-        2.65
+        0.6,
+        3.75
       ]
     },
     {
@@ -412,7 +556,7 @@
       "position": [
         5,
         0.6,
-        -2.5
+        -2.3
       ]
     },
     {
@@ -420,9 +564,9 @@
       "type": "hidden",
       "nook": 2,
       "position": [
-        7,
+        9.6,
         0.5,
-        -13
+        -13.4
       ]
     },
     {
@@ -449,9 +593,9 @@
   "decors": [
     {
       "center": [
-        2.5,
+        6.5,
         0.3,
-        3.0
+        1.5
       ],
       "size": [
         1.2,
@@ -493,7 +637,7 @@
       "center": [
         7,
         1.5,
-        -10
+        -12
       ],
       "size": [
         4,
@@ -552,6 +696,19 @@
         0,
         0,
         -0.384
+      ]
+    },
+    {
+      "model": "carton",
+      "position": [
+        12.2,
+        0,
+        -12
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
       ]
     }
   ],
