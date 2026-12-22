@@ -72,6 +72,11 @@ export interface Prop {
   position: Vec3;
   rotation: Vec3;
   scale: number;
+  /**
+   * Cachette : faux par défaut. Un prop qui passe devant Bouli devient transparent ;
+   * mettre `hideout: true` sur un prop qui cache un secret (il reste opaque, silhouette de Bouli à la place).
+   */
+  hideout: boolean;
 }
 
 /** Passage vers une autre zone ; il ne s'ouvre que si la zone cible est réveillée. */
@@ -378,6 +383,7 @@ export function parseZone(raw: unknown, file = 'zone'): Zone {
         position: r.vec(d.position, `${p}.position`),
         rotation: r.vec(d.rotation, `${p}.rotation`, ZERO),
         scale: r.num(d.scale, `${p}.scale`, 1),
+        hideout: d.hideout === true,
       };
     }),
     portals: r.arr(o.portals, 'portals').map((raw, i): Portal => {
