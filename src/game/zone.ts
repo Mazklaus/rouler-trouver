@@ -26,6 +26,8 @@ export interface Block {
   visible: boolean;
   /** Le bloc n'existe (collision et rendu) qu'une fois cet interrupteur activé : pont, passage… */
   requires?: string;
+  /** Le bloc disparaît (collision et rendu) dès que cet interrupteur est activé : version fermée d'un objet. */
+  hiddenWhen?: string;
 }
 
 export const SECRET_TYPES = ['hidden', 'momentum', 'bounce', 'trigger', 'combo'] as const;
@@ -50,6 +52,10 @@ export interface Decor {
   model?: string;
   /** Cachette : vrai par défaut. Faux pour un décor traversable qui ne cache rien (pas d'indice posé dessus). */
   hideout: boolean;
+  /** Affiché seulement une fois cet interrupteur activé. */
+  requires?: string;
+  /** Caché dès que cet interrupteur est activé. */
+  hiddenWhen?: string;
 }
 
 /** Recoin d'une région : zone de réveil des couleurs et regroupement des secrets. */
@@ -77,6 +83,10 @@ export interface Prop {
    * mettre `hideout: true` sur un prop qui cache un secret (il reste opaque, silhouette de Bouli à la place).
    */
   hideout: boolean;
+  /** Affiché seulement une fois cet interrupteur activé (version ouverte d'un objet). */
+  requires?: string;
+  /** Caché dès que cet interrupteur est activé (version fermée d'un objet). */
+  hiddenWhen?: string;
 }
 
 /** Passage vers une autre zone ; il ne s'ouvre que si la zone cible est réveillée. */
@@ -267,6 +277,7 @@ function readBlock(r: Reader, raw: unknown, path: string, zoneSurface: Surface):
     model: r.optStr(o.model, `${path}.model`),
     visible: o.visible === undefined ? true : o.visible === true,
     ...(o.requires !== undefined && { requires: r.str(o.requires, `${path}.requires`) }),
+    ...(o.hiddenWhen !== undefined && { hiddenWhen: r.str(o.hiddenWhen, `${path}.hiddenWhen`) }),
   };
   if (shape === 'box') {
     return {
@@ -373,6 +384,8 @@ export function parseZone(raw: unknown, file = 'zone'): Zone {
         rotation: r.vec(d.rotation, `${p}.rotation`, ZERO),
         model: r.optStr(d.model, `${p}.model`),
         hideout: d.hideout === undefined ? true : d.hideout === true,
+        ...(d.requires !== undefined && { requires: r.str(d.requires, `${p}.requires`) }),
+        ...(d.hiddenWhen !== undefined && { hiddenWhen: r.str(d.hiddenWhen, `${p}.hiddenWhen`) }),
       };
     }),
     props: r.arr(o.props, 'props').map((raw, i): Prop => {
@@ -384,6 +397,8 @@ export function parseZone(raw: unknown, file = 'zone'): Zone {
         rotation: r.vec(d.rotation, `${p}.rotation`, ZERO),
         scale: r.num(d.scale, `${p}.scale`, 1),
         hideout: d.hideout === true,
+        ...(d.requires !== undefined && { requires: r.str(d.requires, `${p}.requires`) }),
+        ...(d.hiddenWhen !== undefined && { hiddenWhen: r.str(d.hiddenWhen, `${p}.hiddenWhen`) }),
       };
     }),
     portals: r.arr(o.portals, 'portals').map((raw, i): Portal => {
@@ -422,8 +437,18 @@ export function parseZone(raw: unknown, file = 'zone'): Zone {
     if (s.position.y < zone.killY) r.fail(`secret « ${s.id} » sous killY`);
   }
   if (new Set(switches.map((w) => w.id)).size !== switches.length) r.fail('interrupteur en double');
-  for (const b of zone.blocks) {
-    if (b.requires && !switches.some((w) => w.id === b.requires)) r.fail(`bloc : interrupteur « ${b.requires} » introuvable`);
+  const gatedThings: [string, { requires?: string; hiddenWhen?: string }[]][] = [
+    ['bloc', zone.blocks],
+    ['décor', zone.decors],
+    ['prop', zone.props],
+  ];
+  for (const [what, list] of gatedThings) {
+    for (const b of list) {
+      for (const id of [b.requires, b.hiddenWhen]) {
+        if (id !== undefined && !switches.some((w) => w.id === id)) r.fail(`${what} : interrupteur « ${id} » introuvable`);
+      }
+      if (b.requires !== undefined && b.requires === b.hiddenWhen) r.fail(`${what} : requires et hiddenWhen sur le même interrupteur « ${b.requires} » (jamais visible)`);
+    }
   }
   const nookIds = new Set(zone.nooks.map((n) => n.id));
   if (nookIds.size !== zone.nooks.length) r.fail('recoin en double');

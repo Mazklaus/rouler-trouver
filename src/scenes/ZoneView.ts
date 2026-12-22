@@ -43,7 +43,7 @@ export class ZoneView {
   /** Indices posés sur les cachettes : visibles seulement près de Bouli, tant qu'il reste un secret dedans. */
   private readonly hints: { object: THREE.Object3D; center: Vec3; size: Vec3; active: boolean; fade: number }[] = [];
   private readonly portalObjects: { to: string; mesh: THREE.Mesh }[] = [];
-  private readonly gatedBlocks: { requires: string; object: THREE.Object3D }[] = [];
+  private readonly gated: { requires?: string; hiddenWhen?: string; object: THREE.Object3D }[] = [];
   /** Instances de Monsieur Mèche, avec leur recoin (animées par le Gameplay Programmer). */
   readonly meches: { nook: number; object: THREE.Object3D }[] = [];
   /** Décors et props qui peuvent cacher Bouli (pour la transparence de la caméra). */
@@ -61,7 +61,7 @@ export class ZoneView {
       }
       set(o, b.center);
       rot(o, b.rotation);
-      if (b.requires) this.gatedBlocks.push({ requires: b.requires, object: o });
+      this.gate(b, o);
       this.root.add(o);
     }
 
@@ -73,6 +73,7 @@ export class ZoneView {
       if (d.model) o.position.y -= d.size.y / 2;
       rot(o, d.rotation);
       this.root.add(o);
+      this.gate(d, o);
       this.occluders.push({ object: o, hideout: d.hideout });
       if (!d.hideout) continue;
       // Indice lisible posé sur la cachette.
@@ -89,6 +90,7 @@ export class ZoneView {
       rot(o, p.rotation);
       o.scale.setScalar(p.scale);
       this.root.add(o);
+      this.gate(p, o);
       // Un meuble peut passer devant Bouli : transparent, sauf s'il est marqué cachette.
       this.occluders.push({ object: o, hideout: p.hideout });
     }
@@ -138,6 +140,12 @@ export class ZoneView {
   }
 
   /** Visibilité des secrets (trouvés, ou en attente d'un interrupteur) et état des portails/interrupteurs. */
+  /** Objet lié à un interrupteur : `requires` l'affiche, `hiddenWhen` le cache (voir sync). */
+  private gate(g: { requires?: string; hiddenWhen?: string }, object: THREE.Object3D): void {
+    if (!g.requires && !g.hiddenWhen) return;
+    this.gated.push({ object, ...(g.requires && { requires: g.requires }), ...(g.hiddenWhen && { hiddenWhen: g.hiddenWhen }) });
+  }
+
   sync(state: { isVisible: (secretId: string) => boolean; isPortalOpen: (zoneId: string) => boolean; isSwitchOn: (id: string) => boolean }): void {
     for (const [id, o] of this.secretObjects) o.visible = state.isVisible(id);
     // Une cachette n'a d'indice que si elle contient encore un secret disponible (boîte élargie d'1 m).
@@ -150,7 +158,9 @@ export class ZoneView {
       const on = state.isSwitchOn(id);
       if (!setSwitchOn(o, on)) o.scale.y = on ? 0.3 : 1;
     }
-    for (const g of this.gatedBlocks) g.object.visible = state.isSwitchOn(g.requires);
+    for (const g of this.gated) {
+      g.object.visible = (!g.requires || state.isSwitchOn(g.requires)) && (!g.hiddenWhen || !state.isSwitchOn(g.hiddenWhen));
+    }
   }
 
   /** Petite animation de découverte, puis le secret disparaît. */
