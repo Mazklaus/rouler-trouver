@@ -323,6 +323,21 @@
       "surface": "cardboard"
     },
     {
+      "shape": "box",
+      "center": [
+        -1.7,
+        5,
+        -8
+      ],
+      "size": [
+        0.7,
+        4,
+        0.7
+      ],
+      "visible": false,
+      "hiddenWhen": "bouton-marteau"
+    },
+    {
       "shape": "flat",
       "x": [
         -1.1,
@@ -500,6 +515,21 @@
       "width": 2,
       "thickness": 2.619,
       "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -11,
+        -5
+      ],
+      "z": [
+        -21,
+        -19
+      ],
+      "top": 2.7,
+      "bottom": 2.5,
+      "visible": false,
+      "hiddenWhen": "levier-fusee"
     },
     {
       "shape": "ramp",
