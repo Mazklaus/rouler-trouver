@@ -6,6 +6,7 @@
 import type { Camera } from 'three';
 import { Vector3 } from 'three';
 import type { EventBus } from '../game/events';
+import { stepGain } from '../game/audioSettings';
 import { mecheMood } from '../game/meche';
 import { furnitureId, hintTargets, lampId, sleepersFor, type ProgressView } from '../game/sound';
 import type { Zone } from '../game/zone';
@@ -58,6 +59,8 @@ export function installAudio(bus: EventBus, camera: () => Camera, progress: Prog
   bus.on('zone:unlocked', ({ zone: z }) => audio.wake(furnitureId(z.id)));
   bus.on('portal:locked', () => audio.knock());
   bus.on('ending', () => audio.ending());
+  // Volumes du carnet (crans 0 à 10).
+  bus.on('settings:audio', (v) => audio.setVolumes({ master: stepGain(v.master), music: stepGain(v.music), sfx: stepGain(v.effects) }));
   bus.on('notebook:toggle', ({ open }) => {
     paused = open;
     audio.ui(open ? 'open' : 'close');
