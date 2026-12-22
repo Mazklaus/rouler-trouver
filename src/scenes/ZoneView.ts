@@ -65,6 +65,9 @@ export class ZoneView {
       rot(o, b.rotation);
       this.gate(b, o);
       this.root.add(o);
+      // Murs, parois et plateaux visibles : transparents quand ils passent devant Bouli (règle du GD,
+      // pas seulement pour les petits objets). Un sol sous Bouli n'est jamais sur le rayon caméra → Bouli.
+      this.occluders.push({ object: o, hideout: false });
     }
 
     for (const d of zone.decors) {
