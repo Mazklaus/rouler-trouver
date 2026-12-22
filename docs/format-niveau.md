@@ -165,6 +165,7 @@ http://localhost:5173/?zone=malle            démarre dans la Malle, même endor
 http://localhost:5173/?zone=malle&spawn=depuis-plancher
 http://localhost:5173/?reset                 nouvelle partie
 http://localhost:5173/?zone=plancher&fin     rejoue la séquence de fin (sans toucher à la sauvegarde)
+http://localhost:5173/?chrono                temps de chaque secret et de chaque zone dans la console (carnet exclu)
 ```
 
 ## Fin douce : `trapdoor` (Plancher)
