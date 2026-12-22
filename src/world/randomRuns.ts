@@ -15,7 +15,7 @@ import { FIXED_DT, ZoneWorld } from './ZoneWorld';
 /** Seuil du Game Director. */
 export const MAX_RANDOM_RATE = 0.15;
 /**
- * Marge : sur 64 parcours, l'écart type d'un taux de 15 % est d'environ 4,5 points. Au-dessus de 10 %,
+ * Marge : sur 100 parcours, l'écart type d'un taux de 15 % est d'environ 3,6 points. Au-dessus de 10 %,
  * un avertissement (jamais bloquant) invite à vérifier en local avec HASARD_RUNS=150.
  */
 export const WATCH_RANDOM_RATE = 0.1;
@@ -26,8 +26,8 @@ export interface RandomRunOptions {
   seed: number;
 }
 
-/** Réglage de la CI : environ 15 s de calcul pour une région de 15 secrets. */
-export const CI_RUNS: RandomRunOptions = { runs: 64, seconds: 90, seed: 7 };
+/** Réglage de la CI : environ 24 s de calcul pour une région de 15 secrets. */
+export const CI_RUNS: RandomRunOptions = { runs: 100, seconds: 90, seed: 7 };
 
 export interface SecretExposure {
   id: string;
