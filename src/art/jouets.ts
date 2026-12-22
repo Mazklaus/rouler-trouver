@@ -301,17 +301,38 @@ export function createShelfKite(w = 6, h = 6, d = 1.5): THREE.Group {
   for (const x of [-w / 2 + 0.15, w / 2 - 0.15]) g.add(at(block(0.3, h, d, 'honey', { r: 0.06, outline: 0.03 }), x, 0, 0));
   for (const y of [h * 0.45, h - 0.25]) g.add(at(block(w, 0.25, d, 'honey', { r: 0.06, outline: 0.03 }), 0, y, 0));
   g.add(at(block(w, 0.3, 0.15, 'terracotta', { r: 0.04 }), 0, 0, -d / 2 + 0.08)); // plinthe arrière
-  // Cerf-volant en losange avec sa queue de nœuds.
-  const kite = withOutline(mesh(new THREE.CircleGeometry(1.0, 4), decor('terracotta')), 0.03);
-  kite.scale.set(0.8, 1.2, 1);
-  kite.position.set(-0.8, h + 1.1, 0);
-  kite.rotation.y = 0.3;
-  (kite.material as THREE.Material).side = THREE.DoubleSide;
+  // Cerf-volant adossé au fond du plateau du haut : silhouette de cerf-volant (pointe basse allongée),
+  // croisillon cacao et longue queue à nœuds qui pend devant l'étagère, pour ne pas ressembler à une gemme.
+  const kiteShape = new THREE.Shape();
+  kiteShape.moveTo(0, 0.7);
+  kiteShape.lineTo(0.65, 0.15);
+  kiteShape.lineTo(0, -1.2);
+  kiteShape.lineTo(-0.65, 0.15);
+  kiteShape.closePath();
+  const kiteGeo = new THREE.ExtrudeGeometry(kiteShape, { depth: 0.06, bevelEnabled: false });
+  const kite = new THREE.Group();
+  kite.add(withOutline(mesh(kiteGeo, decor('terracotta')), 0.03));
+  const spar = (len: number, y: number, rz: number) => {
+    const sp = mesh(new THREE.CylinderGeometry(0.04, 0.04, len, 5), toon(COCOA));
+    sp.rotation.z = rz;
+    sp.position.set(0, y, 0.09);
+    kite.add(sp);
+  };
+  spar(1.9, -0.25, 0);
+  spar(1.3, 0.15, Math.PI / 2);
+  const tilt = 0.3;
+  kite.rotation.x = -tilt;
+  kite.position.set(-1.2, h + 1.2 * Math.cos(tilt), -d / 2 + 0.25);
   g.add(kite);
+  // Queue : ficelle qui passe par-dessus le bord avant et pend le long de l'étagère, nœuds alternés.
+  const tailX = -1.2;
+  const tail = mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.4, 4), toon(COCOA));
+  tail.position.set(tailX, h - 1.0, d / 2 + 0.08);
+  g.add(tail);
   for (let i = 0; i < 4; i++) {
-    const bow = mesh(new THREE.ConeGeometry(0.12, 0.25, 3), decor(i % 2 ? 'lake' : 'honey'));
+    const bow = mesh(new THREE.ConeGeometry(0.14, 0.28, 3), decor(i % 2 ? 'lake' : 'honey'));
     bow.rotation.z = Math.PI / 2;
-    bow.position.set(-0.8 + 0.35 * i, h - 0.0 + 0.05, 0.1 * i);
+    bow.position.set(tailX, h - 0.1 - 0.55 * i, d / 2 + 0.1);
     g.add(bow);
   }
   // Livres et toupie sur l'étagère du milieu.
