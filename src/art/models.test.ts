@@ -5,6 +5,7 @@ import { BALL } from '../game/control';
 import { applyWake, decor } from './materials';
 import { MODELS } from './models';
 import { hintScaleForDistance } from './hint';
+import { setSwitchOn } from './switches';
 import { ASLEEP, AWAKE, HERO, HINT, RESERVED, wakeColor } from './palette';
 
 /** Couleurs de toutes les matières d'un objet. */
@@ -70,5 +71,18 @@ describe('indice', () => {
     expect(hintScaleForDistance(5)).toBe(1);
     expect(hintScaleForDistance(40)).toBeCloseTo(1.5);
     expect(hintScaleForDistance(17)).toBeGreaterThan(1);
+  });
+});
+
+describe('interrupteurs', () => {
+  it('chaque interrupteur montre son état activé par un mouvement', () => {
+    for (const key of ['plate', 'button', 'lever']) {
+      const o = MODELS[key]();
+      const before = new THREE.Box3().setFromObject(o);
+      expect(setSwitchOn(o, true)).toBe(true);
+      o.updateMatrixWorld(true);
+      const after = new THREE.Box3().setFromObject(o);
+      expect(after.equals(before)).toBe(false);
+    }
   });
 });
