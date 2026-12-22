@@ -58,6 +58,8 @@ export class GameScene {
   /** Séquence de fin en cours (t en s), ou départ vers la trappe en attente (travel en s). */
   private ending: { t: number } | null = null;
   private endingTravel: number | null = null;
+  /** Après la séquence : fondu de la lumière de la trappe (1 → 0), null une fois terminé. */
+  private glow: number | null = null;
   /** Bouli est sur la trappe fermée (l'étiquette ne s'affiche qu'une fois par passage). */
   private onTrapdoor = false;
 
@@ -113,7 +115,11 @@ export class GameScene {
     this.meches = new MecheAnimator(this.view.meches, (position) => this.bus.emit('meche:click', { position }));
     this.nookWake = new NookWake(zone, this.view.root, (n) => this.foundInNook(n), this.progress.wake(zone.id) >= 1);
     this.applyWakes();
-    if (this.endingSent && !this.ending) this.view.setTrapdoorOpen(1);
+    if (this.endingSent && !this.ending) {
+      this.view.setTrapdoorOpen(1);
+      this.view.setTrapdoorGlow(0);
+      this.glow = null;
+    }
 
     this.bouli.position.set(at.x, at.y, at.z);
     this.rig.snapTo(this.bouli.position);
@@ -265,6 +271,8 @@ export class GameScene {
     this.meches.spotlight(trap.position);
     this.rig.panTo(new THREE.Vector3(trap.position.x, trap.position.y, trap.position.z));
     this.view.setTrapdoorOpen(0);
+    this.view.setTrapdoorGlow(1);
+    this.glow = null;
   }
 
   private updateEnding(dt: number): void {
@@ -280,6 +288,11 @@ export class GameScene {
       }
       return;
     }
+    if (this.glow !== null) {
+      this.glow = Math.max(0, this.glow - dt / ENDING.glowFade);
+      this.view.setTrapdoorGlow(this.glow);
+      if (this.glow === 0) this.glow = null;
+    }
     if (!this.ending) return;
     this.ending.t += dt;
     const f = endingFrame(this.ending.t);
@@ -288,6 +301,7 @@ export class GameScene {
       this.ending = null;
       this.meches.spotlight(null);
       this.view.setTrapdoorOpen(1);
+      this.glow = 1;
     }
   }
 

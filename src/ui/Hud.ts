@@ -61,6 +61,11 @@ export class Hud {
     bus.on('zone:unlocked', ({ zone }) => this.say(`${zoneName(zone.id, zone.name)} s'éveille !`));
     bus.on('portal:locked', ({ zone }) => this.say(`${zoneName(zone.id, zone.name)} dort encore…`));
     // La séquence de fin est sans texte (Narrative Designer) ; seule l'étiquette de la trappe se lit, avant.
+    // Pas de rappel des touches pendant la séquence de fin (retour de la QA).
+    bus.on('ending', () => {
+      clearTimeout(this.helpTimer);
+      this.help.classList.add('hide');
+    });
     bus.on('trapdoor:near', () => this.say(`« ${endingTexts().trapdoorLabel} »`, 4000));
     this.refresh();
   }
