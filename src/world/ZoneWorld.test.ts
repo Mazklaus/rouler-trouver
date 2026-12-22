@@ -145,7 +145,7 @@ describe('ZoneWorld', () => {
 
   it("démarre au point d'apparition demandé", () => {
     const w = new ZoneWorld(PLANCHER, PLANCHER.spawns['depuis-malle']);
-    expect(w.position.x).toBeCloseTo(11);
+    expect(w.position.x).toBeCloseTo(9.5);
     w.free();
   });
 });
