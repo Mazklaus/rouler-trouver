@@ -1,9 +1,30 @@
 import RAPIER from '@dimforge/rapier3d-compat';
 import * as THREE from 'three';
-import { GardenScene } from './scenes/GardenScene';
+import { EventBus } from './game/events';
+import { browserStorage, Progress } from './game/progress';
+import { GameScene } from './scenes/GameScene';
+import { Hud } from './scenes/Hud';
+import { ZONES } from './zones';
 
+/**
+ * Paramètres d'URL utiles pour tester :
+ *   ?reset         repart d'une partie neuve
+ *   ?zone=malle    démarre dans une zone, même endormie (et ?spawn=… pour le point d'arrivée)
+ */
 async function start(): Promise<void> {
   await RAPIER.init();
+  const params = new URLSearchParams(location.search);
+
+  const progress = Progress.load(ZONES, browserStorage());
+  if (params.has('reset')) progress.reset();
+  const forced = params.get('zone');
+  if (forced && progress.zoneById(forced)) {
+    progress.zone = forced;
+    progress.spawn = params.get('spawn') ?? 'default';
+  }
+
+  // Bus d'évènements : brancher ici le son et toute autre écoute (voir src/game/events.ts).
+  const bus = new EventBus();
 
   const container = document.getElementById('game')!;
   const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -11,7 +32,8 @@ async function start(): Promise<void> {
   renderer.shadowMap.enabled = true;
   container.append(renderer.domElement);
 
-  const scene = new GardenScene(renderer);
+  new Hud(progress, bus);
+  const scene = new GameScene(renderer, progress, bus);
   const resize = (): void => {
     const { clientWidth: w, clientHeight: h } = container;
     renderer.setSize(w, h);

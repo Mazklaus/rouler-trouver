@@ -1,5 +1,5 @@
 /** Règles de contrôle de la boule, sans Three.js ni Rapier. */
-import type { Vec3 } from './level';
+import type { Vec3 } from './zone';
 
 export const BALL = {
   radius: 0.5,

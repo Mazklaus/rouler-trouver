@@ -1,0 +1,307 @@
+{
+  "format": 1,
+  "id": "plancher",
+  "name": "Plancher",
+  "unlockAt": 0,
+  "surface": "wood",
+  "killY": -10,
+  "_note": "Contenu provisoire repris du prototype Jardin (3 secrets). Le Level Designer le remplace par le vrai Plancher (6 secrets).",
+  "spawns": {
+    "default": [
+      0,
+      0.5,
+      0
+    ],
+    "depuis-malle": [
+      -6,
+      0.5,
+      -2
+    ],
+    "depuis-jouets": [
+      -3,
+      0.5,
+      -2
+    ],
+    "depuis-bureau": [
+      3,
+      0.5,
+      -2
+    ],
+    "depuis-etabli": [
+      6,
+      0.5,
+      -2
+    ],
+    "depuis-trappe": [
+      8.5,
+      0.5,
+      -2
+    ]
+  },
+  "blocks": [
+    {
+      "shape": "flat",
+      "x": [
+        -18,
+        -12
+      ],
+      "z": [
+        -5,
+        5
+      ],
+      "top": 4,
+      "bottom": -1
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -12,
+        -9
+      ],
+      "z": [
+        -5,
+        5
+      ],
+      "top": 0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -9,
+        10
+      ],
+      "z": [
+        -5,
+        5
+      ],
+      "top": 0
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        10,
+        0,
+        0
+      ],
+      "to": [
+        18,
+        4,
+        0
+      ],
+      "width": 10
+    },
+    {
+      "shape": "flat",
+      "x": [
+        18,
+        21
+      ],
+      "z": [
+        -5,
+        5
+      ],
+      "top": 4,
+      "bottom": 0
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        21,
+        4,
+        0
+      ],
+      "to": [
+        33,
+        0,
+        0
+      ],
+      "width": 10
+    },
+    {
+      "shape": "flat",
+      "x": [
+        38.5,
+        46
+      ],
+      "z": [
+        -5,
+        5
+      ],
+      "top": 0
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        46,
+        0,
+        0
+      ],
+      "to": [
+        54,
+        4,
+        0
+      ],
+      "width": 10
+    },
+    {
+      "shape": "flat",
+      "x": [
+        54,
+        57
+      ],
+      "z": [
+        -5,
+        5
+      ],
+      "top": 4,
+      "bottom": 0
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        57,
+        4,
+        0
+      ],
+      "to": [
+        65,
+        0,
+        0
+      ],
+      "width": 10
+    },
+    {
+      "shape": "flat",
+      "x": [
+        65,
+        90
+      ],
+      "z": [
+        -5,
+        5
+      ],
+      "top": 0
+    }
+  ],
+  "secrets": [
+    {
+      "id": "plancher-01",
+      "type": "bounce",
+      "nook": 1,
+      "position": [
+        -15,
+        4.6,
+        0
+      ]
+    },
+    {
+      "id": "plancher-02",
+      "type": "momentum",
+      "nook": 1,
+      "position": [
+        39.8,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": "plancher-03",
+      "type": "hidden",
+      "nook": 1,
+      "position": [
+        80,
+        0.6,
+        -1
+      ]
+    }
+  ],
+  "decors": [
+    {
+      "center": [
+        80,
+        1,
+        -0.5
+      ],
+      "size": [
+        3,
+        2,
+        3
+      ]
+    }
+  ],
+  "props": [],
+  "portals": [
+    {
+      "to": "malle",
+      "spawn": "depuis-plancher",
+      "center": [
+        -6,
+        1,
+        -4.2
+      ],
+      "size": [
+        1.6,
+        2,
+        1.2
+      ]
+    },
+    {
+      "to": "jouets",
+      "spawn": "depuis-plancher",
+      "center": [
+        -3,
+        1,
+        -4.2
+      ],
+      "size": [
+        1.6,
+        2,
+        1.2
+      ]
+    },
+    {
+      "to": "bureau",
+      "spawn": "depuis-plancher",
+      "center": [
+        3,
+        1,
+        -4.2
+      ],
+      "size": [
+        1.6,
+        2,
+        1.2
+      ]
+    },
+    {
+      "to": "etabli",
+      "spawn": "depuis-plancher",
+      "center": [
+        6,
+        1,
+        -4.2
+      ],
+      "size": [
+        1.6,
+        2,
+        1.2
+      ]
+    },
+    {
+      "to": "trappe",
+      "spawn": "depuis-plancher",
+      "center": [
+        8.5,
+        1,
+        -4.2
+      ],
+      "size": [
+        1.6,
+        2,
+        1.2
+      ]
+    }
+  ],
+  "switches": []
+}

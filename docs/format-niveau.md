@@ -1,0 +1,131 @@
+# Format de niveau (zones)
+
+Une zone = un fichier JSON dans `src/zones/`, déclaré dans `src/zones/index.ts` (ordre de progression).
+Le jeu lit et valide chaque fichier au chargement (`parseZone` dans `src/game/zone.ts`). Une erreur donne le fichier et le champ fautif, et fait échouer `npm test` donc la CI.
+
+Conventions : 1 unité = 1 mètre, **Y vers le haut**. Rotations en **radians**, ordre XYZ (comme Three.js). Un vecteur s'écrit `[x, y, z]` ou `{ "x": …, "y": …, "z": … }`.
+
+Les **textes** (noms des secrets, étiquettes, indices du carnet, nom de la région) ne sont **pas** dans les niveaux : ils sont dans `src/text/textes-fr.json` (Narrative Designer), reliés par l'`id` du secret et de la zone.
+
+## Squelette
+
+```json
+{
+  "format": 1,
+  "id": "plancher",
+  "name": "Plancher",
+  "unlockAt": 0,
+  "surface": "wood",
+  "killY": -10,
+  "spawns": { "default": [0, 0.5, 0], "depuis-malle": [-6, 0.5, -2] },
+  "blocks": [],
+  "secrets": [],
+  "decors": [],
+  "props": [],
+  "portals": [],
+  "switches": [],
+  "nooks": [],
+  "meches": []
+}
+```
+
+| Champ | Obligatoire | Rôle |
+|---|---|---|
+| `format` | oui | Toujours `1`. |
+| `id` | oui | Minuscules, chiffres, tirets. Sert aussi de clé pour l'art, le son et les textes. |
+| `name` | oui | Nom de secours (le nom affiché vient des textes). |
+| `unlockAt` | non (0) | Nombre total de secrets trouvés (toutes zones) qui réveille la zone. |
+| `surface` | non (`wood`) | Matière par défaut des blocs. |
+| `palette`, `music` | non (= `id`) | Clés pour l'art et le son, si une zone doit en partager une autre. |
+| `killY` | non (-10) | Sous cette hauteur, Bouli est tombé et revient au dernier point sûr. |
+| `spawns` | oui | Points d'apparition (position du centre de Bouli, rayon 0,5). `default` est obligatoire. |
+
+Matières (`surface`) : `wood`, `felt`, `cardboard`, `paper`, `wool`, `fabric`, `wicker`, `clay`, `metal`.
+
+## `blocks` : tout ce qui a une collision
+
+Trois formes, au choix (`shape`, par défaut `box`) :
+
+```json
+{ "shape": "flat", "x": [-9, 10], "z": [-5, 5], "top": 0 }
+{ "shape": "flat", "x": [18, 21], "z": [-5, 5], "top": 4, "bottom": 0 }
+{ "shape": "ramp", "from": [10, 0, 0], "to": [18, 4, 0], "width": 10 }
+{ "shape": "box", "center": [0, 1, 0], "size": [2, 2, 2], "rotation": [0, 0.5, 0] }
+```
+
+- `flat` : plateau aligné sur les axes ; `bottom` vaut `top - 1` par défaut.
+- `ramp` : pente dont la ligne du milieu du dessus va de `from` à `to`, dans n'importe quelle direction horizontale ; `thickness` vaut 1 par défaut.
+- `box` : pavé libre (`center`, `size` complète, `rotation`).
+
+Options communes : `kind` (`ground` par défaut, ou `bounce` = rebond), `surface`, `model` (clé d'art qui dessine le bloc à la place du pavé), `visible: false` (collision invisible, par exemple sous un prop), `requires` (id d'interrupteur : le bloc n'existe qu'une fois l'interrupteur activé, pour un pont ou un passage).
+
+## `secrets`
+
+```json
+{ "id": "plancher-01", "type": "hidden", "position": [80, 0.6, -1], "nook": 1 }
+{ "id": "bureau-07", "type": "trigger", "position": [3, 0.6, 2], "nook": 2, "requires": "plaque-encrier" }
+```
+
+- `id` : unique dans **tout le jeu**, identique à celui des textes (`plancher-01` … `etabli-15`).
+- `type` : `hidden`, `momentum`, `bounce`, `trigger`, `combo`.
+- `position` : centre du secret ; il est trouvé quand Bouli le touche (rayon 0,35 + 0,5).
+- `nook` : numéro du recoin (voir `nooks`).
+- `requires` : interrupteur à activer avant que le secret apparaisse.
+
+## `decors` : cachettes sans collision
+
+```json
+{ "center": [80, 1, -0.5], "size": [3, 2, 3], "model": "buisson" }
+```
+
+Bouli passe au travers. Par défaut c'est une cachette (`hideout: true`) : un indice turquoise est posé dessus et la caméra la rend transparente si elle cache Bouli. `hideout: false` pour un décor traversable qui ne cache rien.
+
+## `props` : objets purement visuels
+
+```json
+{ "model": "tabouret", "position": [4, 0, -3], "rotation": [0, 0.3, 0], "scale": 1 }
+```
+
+`model` est une clé de `src/art/models.ts`. Origine au centre, bas à y = 0. Pas de collision : ajouter un `block` (souvent `visible: false`) si le joueur doit pouvoir s'y cogner. Une clé inconnue s'affiche en cube gris avec un avertissement dans la console.
+
+## `portals` : passages entre zones
+
+```json
+{ "to": "malle", "spawn": "depuis-plancher", "center": [-6, 1, -4.2], "size": [1.6, 2, 1.2], "model": "porte-malle" }
+```
+
+Entrer dans la boîte `center`/`size` fait passer dans la zone `to`, au point `spawn` de celle-ci, **si elle est réveillée**. Sinon le joueur voit « … dort encore ». Ne pas poser un point d'arrivée dans une boîte de portail.
+
+## `switches` : déclencheurs
+
+```json
+{ "id": "plaque-encrier", "kind": "plate", "position": [10, 0.15, 0], "size": [1, 0.3, 1] }
+{ "id": "levier-tiroir", "kind": "lever", "position": [2, 0.5, 4], "pushDir": { "x": 1, "z": 0 } }
+```
+
+`kind` : `plate` (Bouli posé dessus), `button` (simple contact), `lever` (poussé assez vite dans `pushDir`). Un interrupteur activé le reste et est sauvegardé. Règles : `src/game/switches.ts`.
+
+## `nooks` et `meches`
+
+```json
+"nooks": [{ "id": 1, "center": [0, 0, 0], "radius": 12 }],
+"meches": [{ "nook": 1, "position": [3, 0, -2], "rotation": [0, 1.2, 0] }]
+```
+
+Un recoin sert au réveil des couleurs et regroupe ses secrets. Si `nooks` est rempli, chaque `nook` des secrets et des Monsieur Mèche doit y exister.
+
+## Tester une zone
+
+```
+npm run dev
+http://localhost:5173/?zone=malle            démarre dans la Malle, même endormie
+http://localhost:5173/?zone=malle&spawn=depuis-plancher
+http://localhost:5173/?reset                 nouvelle partie
+```
+
+## Pour le code : les accroches
+
+- **Bus d'évènements** (`src/game/events.ts`, créé dans `src/main.ts`) : `zone:enter`, `zone:unlocked`, `portal:locked`, `secret:found`, `secret:nearest` (chaque image), `switch:pressed`, `ball:jump`, `ball:bounce`, `ball:land` (avec `impact`), `ball:respawn`, `ball:roll` (vitesse et matière, chaque image), `notebook:toggle`, `ending` (seuil de la fin douce). Son et UI s'y abonnent sans toucher à la scène.
+- **Progression** (`src/game/progress.ts`) : secrets trouvés, interrupteurs, zone courante, réveil par zone (`wake`), sauvegarde dans `localStorage`.
+- **Art** (`src/art/models.ts`) : registre `MODELS` ; `applyWake(w, zone)` est appelé pour la région chargée (`'current'`) et pour les autres zones (1 si ouverte, 0 sinon).
+- **Rendu d'une zone** : `src/scenes/ZoneView.ts` (expose `meches` et `occluders`) ; **physique** : `src/world/ZoneWorld.ts` ; **scène** : `src/scenes/GameScene.ts`.

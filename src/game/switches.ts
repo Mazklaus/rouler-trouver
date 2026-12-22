@@ -1,5 +1,5 @@
 /** Déclencheurs : plaque, bouton, levier (règles de production 3D, partie 4). Sans Three.js ni Rapier. */
-import type { Vec3 } from './level';
+import type { Vec3 } from './zone';
 
 export const SWITCHES = {
   /** Vitesse minimale de poussée latérale d'un levier (m/s). */

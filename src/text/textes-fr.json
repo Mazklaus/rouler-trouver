@@ -1,0 +1,585 @@
+{
+  "_doc": "Textes du jeu Rouler-Trouver (fr). Fil des souvenirs de la Bricoleuse. Les noms et étiquettes sont des propositions par emplacement : le Level Designer choisit l'objet, je réajuste le texte. 'indices' (3 niveaux, du plus vague au plus précis) est rempli quand les secrets de la région sont placés. Chaque étiquette se lit seule : l'ordre de découverte est libre.",
+  "version": 2,
+  "regions": {
+    "plancher": {
+      "nom": "Plancher",
+      "theme": "Qui a construit tout ça ?"
+    },
+    "malle": {
+      "nom": "Malle de voyage",
+      "theme": "Les étés avec Mamie Rose"
+    },
+    "jouets": {
+      "nom": "Boîte à jouets",
+      "theme": "Les copains et les jeux"
+    },
+    "bureau": {
+      "nom": "Bureau-tiroirs",
+      "theme": "L'école et le carnet"
+    },
+    "etabli": {
+      "nom": "Établi",
+      "theme": "Les inventions"
+    },
+    "trappe": {
+      "nom": "Trappe",
+      "theme": "La fin douce"
+    }
+  },
+  "secrets": [
+    {
+      "id": "plancher-01",
+      "region": "plancher",
+      "recoin": 1,
+      "nom": "Le panneau d'entrée",
+      "etiquette": "Ma maquette. Défense d'entrer, sauf les billes. — L.",
+      "indices": [
+        "Sur le Tapis, tout près du départ, je t'attends.",
+        "Le rouleau de ficelle cache bien son jeu. Regarde derrière !",
+        "Du milieu du tapis, tourne-toi vers la boîte à jouets."
+      ]
+    },
+    {
+      "id": "plancher-02",
+      "region": "plancher",
+      "recoin": 1,
+      "nom": "Le ticket de grenier",
+      "etiquette": "Entrée du grenier : 1 bonbon. Gratuit le dimanche.",
+      "indices": [
+        "Sur le Tapis, j'ai glissé un ticket quelque part.",
+        "La pile de livres a un dos. Roule tout autour !",
+        "De l'autre côté de la pile, regarde vers la Malle."
+      ]
+    },
+    {
+      "id": "plancher-03",
+      "region": "plancher",
+      "recoin": 2,
+      "nom": "La photo à la pelote",
+      "etiquette": "Mamie Rose m'a donné sa laine rose. J'en ferai quelqu'un.",
+      "indices": [
+        "Sous la Lucarne, une photo près de la laine.",
+        "Le panier à tricot a un couvercle. Saute dessus !",
+        "À l'entrée du recoin, regarde vers le Bureau."
+      ]
+    },
+    {
+      "id": "plancher-04",
+      "region": "plancher",
+      "recoin": 2,
+      "nom": "La boîte à boutons",
+      "etiquette": "Des yeux de rechange. Pour quand il faudra.",
+      "indices": [
+        "Près de la Lucarne, une boîte pleine d'yeux.",
+        "Le carton a un rabat côté mur. Passe derrière !",
+        "Entre le carton et le mur, regarde vers le tapis."
+      ]
+    },
+    {
+      "id": "plancher-05",
+      "region": "plancher",
+      "recoin": 2,
+      "nom": "Le plan du royaume",
+      "etiquette": "Mon royaume : 4 mètres sur 6. Et la lucarne.",
+      "indices": [
+        "Mon plan est rangé tout près de la Lucarne.",
+        "Monte la règle en pente, puis regarde le mur.",
+        "En haut de la caisse, tourne-toi vers le mur."
+      ]
+    },
+    {
+      "id": "plancher-06",
+      "region": "plancher",
+      "recoin": 1,
+      "nom": "La clé en carton",
+      "etiquette": "Pour ouvrir la malle. Elle se mérite.",
+      "indices": [
+        "Une clé dort près du Tapis.",
+        "Sous le tabouret, il fait sombre. Regarde dessous !",
+        "Colle-toi au sol et regarde sous l'assise."
+      ]
+    },
+    {
+      "id": "malle-01",
+      "region": "malle",
+      "recoin": 1,
+      "nom": "Le billet poinçonné",
+      "etiquette": "Premier train toute seule. Enfin, avec Mamie Rose.",
+      "indices": null
+    },
+    {
+      "id": "malle-02",
+      "region": "malle",
+      "recoin": 1,
+      "nom": "La locomotive en bobine",
+      "etiquette": "Tchou-tchou en fil à coudre. Elle roule mieux que la vraie.",
+      "indices": null
+    },
+    {
+      "id": "malle-03",
+      "region": "malle",
+      "recoin": 1,
+      "nom": "Le sandwich en feutre",
+      "etiquette": "Mamie coupait toujours les croûtes. Pas moi.",
+      "indices": null
+    },
+    {
+      "id": "malle-04",
+      "region": "malle",
+      "recoin": 1,
+      "nom": "Le paysage qui défile",
+      "etiquette": "Par la fenêtre, les vaches comptaient les wagons.",
+      "indices": null
+    },
+    {
+      "id": "malle-05",
+      "region": "malle",
+      "recoin": 1,
+      "nom": "La valise minuscule",
+      "etiquette": "J'ai tout pris. Même mes bottes de pluie, sous le soleil.",
+      "indices": null
+    },
+    {
+      "id": "malle-06",
+      "region": "malle",
+      "recoin": 2,
+      "nom": "Le coquillage peint",
+      "etiquette": "Il fait encore le bruit de la mer. Écoute.",
+      "indices": null
+    },
+    {
+      "id": "malle-07",
+      "region": "malle",
+      "recoin": 2,
+      "nom": "La mer en papier calque",
+      "etiquette": "La vraie mer est plus grande. Mais la mienne ne mouille pas.",
+      "indices": null
+    },
+    {
+      "id": "malle-08",
+      "region": "malle",
+      "recoin": 2,
+      "nom": "Le château de sable",
+      "etiquette": "Il a tenu jusqu'à la marée. Record battu.",
+      "indices": null
+    },
+    {
+      "id": "malle-09",
+      "region": "malle",
+      "recoin": 2,
+      "nom": "Le phare en rouleau",
+      "etiquette": "J'ai compté ses clignotements jusqu'à dormir.",
+      "indices": null
+    },
+    {
+      "id": "malle-10",
+      "region": "malle",
+      "recoin": 2,
+      "nom": "Le bocal de sable",
+      "etiquette": "Un peu de plage pour l'hiver.",
+      "indices": null
+    },
+    {
+      "id": "malle-11",
+      "region": "malle",
+      "recoin": 3,
+      "nom": "Le sommet en livres",
+      "etiquette": "On est montées tout en haut. Mamie Rose a chanté.",
+      "indices": null
+    },
+    {
+      "id": "malle-12",
+      "region": "malle",
+      "recoin": 3,
+      "nom": "Le sac à dos à pois",
+      "etiquette": "Dedans : deux pommes, un caillou, une idée.",
+      "indices": null
+    },
+    {
+      "id": "malle-13",
+      "region": "malle",
+      "recoin": 3,
+      "nom": "Le chalet en allumettes",
+      "etiquette": "Il ne faut pas y allumer de feu. C'est le principe.",
+      "indices": null
+    },
+    {
+      "id": "malle-14",
+      "region": "malle",
+      "recoin": 3,
+      "nom": "La boussole en bouchon",
+      "etiquette": "Elle indique toujours le grenier. Je l'ai réglée comme ça.",
+      "indices": null
+    },
+    {
+      "id": "malle-15",
+      "region": "malle",
+      "recoin": 3,
+      "nom": "La carte postale",
+      "etiquette": "« Continue de construire, ma puce. » — Mamie Rose",
+      "indices": null
+    },
+    {
+      "id": "jouets-01",
+      "region": "jouets",
+      "recoin": 1,
+      "nom": "La bille porte-bonheur",
+      "etiquette": "Elle n'a jamais perdu. Enfin, presque jamais.",
+      "indices": null
+    },
+    {
+      "id": "jouets-02",
+      "region": "jouets",
+      "recoin": 1,
+      "nom": "La carte de membre",
+      "etiquette": "Club des Billes. Membres : moi, Lucien. Mascotte : le chat.",
+      "indices": null
+    },
+    {
+      "id": "jouets-03",
+      "region": "jouets",
+      "recoin": 1,
+      "nom": "Le circuit en carton",
+      "etiquette": "Pente, virage, tremplin : approuvé par le Club.",
+      "indices": null
+    },
+    {
+      "id": "jouets-04",
+      "region": "jouets",
+      "recoin": 1,
+      "nom": "Le trophée en capsule",
+      "etiquette": "Champions du couloir, catégorie glissade en chaussettes.",
+      "indices": null
+    },
+    {
+      "id": "jouets-05",
+      "region": "jouets",
+      "recoin": 1,
+      "nom": "Le chat en pâte à modeler",
+      "etiquette": "Mascotte officielle. Il dort pendant les réunions.",
+      "indices": null
+    },
+    {
+      "id": "jouets-06",
+      "region": "jouets",
+      "recoin": 2,
+      "nom": "La toupie qui penche",
+      "etiquette": "Elle tourne de travers, mais elle tourne longtemps.",
+      "indices": null
+    },
+    {
+      "id": "jouets-07",
+      "region": "jouets",
+      "recoin": 2,
+      "nom": "La cabane en coussins",
+      "etiquette": "Interdit aux adultes. Mot de passe : « chaussette ».",
+      "indices": null
+    },
+    {
+      "id": "jouets-08",
+      "region": "jouets",
+      "recoin": 2,
+      "nom": "Le dé à sept faces",
+      "etiquette": "Le 7, c'est quand on a le droit de tricher un peu.",
+      "indices": null
+    },
+    {
+      "id": "jouets-09",
+      "region": "jouets",
+      "recoin": 2,
+      "nom": "La marelle à la craie",
+      "etiquette": "Du ciel à la terre en trois sauts. Lucien en faisait deux.",
+      "indices": null
+    },
+    {
+      "id": "jouets-10",
+      "region": "jouets",
+      "recoin": 2,
+      "nom": "Le cerf-volant replié",
+      "etiquette": "Il a volé une fois, très haut, puis dans un arbre.",
+      "indices": null
+    },
+    {
+      "id": "jouets-11",
+      "region": "jouets",
+      "recoin": 3,
+      "nom": "Le camion de déménagement",
+      "etiquette": "Lucien part loin. Trop loin pour les billes.",
+      "indices": null
+    },
+    {
+      "id": "jouets-12",
+      "region": "jouets",
+      "recoin": 3,
+      "nom": "La moitié de bille",
+      "etiquette": "On l'a coupée en deux. Il a l'autre moitié.",
+      "indices": null
+    },
+    {
+      "id": "jouets-13",
+      "region": "jouets",
+      "recoin": 3,
+      "nom": "La lettre pliée en avion",
+      "etiquette": "Il m'écrit qu'il a trouvé un nouveau grenier.",
+      "indices": null
+    },
+    {
+      "id": "jouets-14",
+      "region": "jouets",
+      "recoin": 3,
+      "nom": "Le talkie-walkie en boîte",
+      "etiquette": "Ça ne capte pas jusque chez lui. J'essaie quand même.",
+      "indices": null
+    },
+    {
+      "id": "jouets-15",
+      "region": "jouets",
+      "recoin": 3,
+      "nom": "La promesse gravée",
+      "etiquette": "Club des Billes, pour toujours. Même de loin.",
+      "indices": null
+    },
+    {
+      "id": "bureau-01",
+      "region": "bureau",
+      "recoin": 1,
+      "nom": "Le cartable cabossé",
+      "etiquette": "Il pesait plus lourd que moi. C'était les cailloux.",
+      "indices": null
+    },
+    {
+      "id": "bureau-02",
+      "region": "bureau",
+      "recoin": 1,
+      "nom": "La dictée corrigée",
+      "etiquette": "Sept fautes. Mais un très beau dessin dans la marge.",
+      "indices": null
+    },
+    {
+      "id": "bureau-03",
+      "region": "bureau",
+      "recoin": 1,
+      "nom": "La gomme mâchouillée",
+      "etiquette": "Elle efface tout, sauf ce que je voulais garder.",
+      "indices": null
+    },
+    {
+      "id": "bureau-04",
+      "region": "bureau",
+      "recoin": 1,
+      "nom": "Le bonnet d'âne en papier",
+      "etiquette": "Je l'ai transformé en fusée. Problème réglé.",
+      "indices": null
+    },
+    {
+      "id": "bureau-05",
+      "region": "bureau",
+      "recoin": 1,
+      "nom": "La règle qui sert de pont",
+      "etiquette": "30 centimètres. Assez pour traverser un tiroir.",
+      "indices": null
+    },
+    {
+      "id": "bureau-06",
+      "region": "bureau",
+      "recoin": 2,
+      "nom": "Le bon point",
+      "etiquette": "Madame Ortie : « Tes idées sont trop grandes pour la marge. »",
+      "indices": null
+    },
+    {
+      "id": "bureau-07",
+      "region": "bureau",
+      "recoin": 2,
+      "nom": "Le carnet tout neuf",
+      "etiquette": "Elle me l'a offert. Pour y mettre les idées trop grandes.",
+      "indices": null
+    },
+    {
+      "id": "bureau-08",
+      "region": "bureau",
+      "recoin": 2,
+      "nom": "La première page",
+      "etiquette": "Idée n°1 : une maquette où l'on se perd exprès.",
+      "indices": null
+    },
+    {
+      "id": "bureau-09",
+      "region": "bureau",
+      "recoin": 2,
+      "nom": "La tache d'encre",
+      "etiquette": "Ça ressemblait à un nuage. Alors c'est devenu un nuage.",
+      "indices": null
+    },
+    {
+      "id": "bureau-10",
+      "region": "bureau",
+      "recoin": 2,
+      "nom": "Le compas à deux pattes",
+      "etiquette": "Il dessine des cercles parfaits. Moi, des presque-ronds.",
+      "indices": null
+    },
+    {
+      "id": "bureau-11",
+      "region": "bureau",
+      "recoin": 3,
+      "nom": "Le bulletin du collège",
+      "etiquette": "« Rêveuse. » Ils l'ont écrit comme si c'était un défaut.",
+      "indices": null
+    },
+    {
+      "id": "bureau-12",
+      "region": "bureau",
+      "recoin": 3,
+      "nom": "L'emploi du temps",
+      "etiquette": "Plus de mercredis. Plus beaucoup de grenier.",
+      "indices": null
+    },
+    {
+      "id": "bureau-13",
+      "region": "bureau",
+      "recoin": 3,
+      "nom": "Le mot du lundi",
+      "etiquette": "Je monterai samedi. Promis. (Samedi suivant, alors.)",
+      "indices": null
+    },
+    {
+      "id": "bureau-14",
+      "region": "bureau",
+      "recoin": 3,
+      "nom": "Le crayon tout court",
+      "etiquette": "Il a tout dessiné. Il ne reste que le bout qui sourit.",
+      "indices": null
+    },
+    {
+      "id": "bureau-15",
+      "region": "bureau",
+      "recoin": 3,
+      "nom": "La page « Plus tard »",
+      "etiquette": "Plus tard, je construirai des vraies choses. Et je reviendrai.",
+      "indices": null
+    },
+    {
+      "id": "etabli-01",
+      "region": "etabli",
+      "recoin": 1,
+      "nom": "Le tablier trop grand",
+      "etiquette": "C'était celui de Mamie Rose. Il me va presque.",
+      "indices": null
+    },
+    {
+      "id": "etabli-02",
+      "region": "etabli",
+      "recoin": 1,
+      "nom": "La boîte à vis triées",
+      "etiquette": "Par taille, par couleur, et par humeur.",
+      "indices": null
+    },
+    {
+      "id": "etabli-03",
+      "region": "etabli",
+      "recoin": 1,
+      "nom": "Le marteau en mousse",
+      "etiquette": "Pour taper fort sans rien casser. Invention n°12.",
+      "indices": null
+    },
+    {
+      "id": "etabli-04",
+      "region": "etabli",
+      "recoin": 1,
+      "nom": "Le pot de colle sèche",
+      "etiquette": "Elle a tout collé. Même mes doigts, deux fois.",
+      "indices": null
+    },
+    {
+      "id": "etabli-05",
+      "region": "etabli",
+      "recoin": 1,
+      "nom": "Monsieur Mèche, jeune",
+      "etiquette": "Ma lampe pour construire la nuit. Il ronfle déjà.",
+      "indices": null
+    },
+    {
+      "id": "etabli-06",
+      "region": "etabli",
+      "recoin": 2,
+      "nom": "La fusée qui n'a jamais volé",
+      "etiquette": "Ma première fusée. Elle n'a jamais volé. Elle a bien essayé.",
+      "indices": null
+    },
+    {
+      "id": "etabli-07",
+      "region": "etabli",
+      "recoin": 2,
+      "nom": "La machine à nouer les lacets",
+      "etiquette": "Elle fait des nœuds. Surtout là où il ne faut pas.",
+      "indices": null
+    },
+    {
+      "id": "etabli-08",
+      "region": "etabli",
+      "recoin": 2,
+      "nom": "Le parapluie à l'envers",
+      "etiquette": "Pour attraper la pluie. Ça marche trop bien.",
+      "indices": null
+    },
+    {
+      "id": "etabli-09",
+      "region": "etabli",
+      "recoin": 2,
+      "nom": "Le réveil qui chante faux",
+      "etiquette": "Il me réveille en riant. Mission accomplie.",
+      "indices": null
+    },
+    {
+      "id": "etabli-10",
+      "region": "etabli",
+      "recoin": 2,
+      "nom": "La roue carrée",
+      "etiquette": "Une roue qui ne roule pas. Bouli, ne regarde pas.",
+      "indices": null
+    },
+    {
+      "id": "etabli-11",
+      "region": "etabli",
+      "recoin": 3,
+      "nom": "Le plan de la maquette",
+      "etiquette": "Tout est là. Il manquait juste quelqu'un pour rouler dedans.",
+      "indices": null
+    },
+    {
+      "id": "etabli-12",
+      "region": "etabli",
+      "recoin": 3,
+      "nom": "La lettre d'école",
+      "etiquette": "Acceptée ! Je pars apprendre à construire en vrai.",
+      "indices": null
+    },
+    {
+      "id": "etabli-13",
+      "region": "etabli",
+      "recoin": 3,
+      "nom": "La pelote laissée là",
+      "etiquette": "Je laisse la laine ici. Elle saura quoi faire.",
+      "indices": null
+    },
+    {
+      "id": "etabli-14",
+      "region": "etabli",
+      "recoin": 3,
+      "nom": "La photo d'aujourd'hui",
+      "etiquette": "Une grande avec un tablier. Et une petite qui lui ressemble.",
+      "indices": null
+    },
+    {
+      "id": "etabli-15",
+      "region": "etabli",
+      "recoin": 3,
+      "nom": "Le dernier mot",
+      "etiquette": "Pour toi, qui as tout retrouvé. Merci d'avoir réveillé le grenier.",
+      "indices": null
+    }
+  ],
+  "fin": null
+}

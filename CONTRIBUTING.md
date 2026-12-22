@@ -38,3 +38,9 @@ asset: sprites provisoires du niveau 1
 - Rapier s'initialise une fois (`await RAPIER.init()`) avant de créer le monde ; pas de pas de simulation variable : pas fixe de 1/60 s.
 - Libérer les ressources Three.js (`geometry.dispose()`, `material.dispose()`) quand un niveau est retiré.
 - Code et noms en anglais, commentaires et docs en français.
+
+## Niveaux et accroches
+
+- Format des zones, textes, et points d'accroche pour l'art, le son et l'UI : [docs/format-niveau.md](docs/format-niveau.md).
+- Le son et l'UI écoutent le bus d'évènements (`src/game/events.ts`) au lieu de modifier `GameScene`.
+- Un fichier de zone invalide fait échouer `npm test` : lancer les tests avant de pousser.

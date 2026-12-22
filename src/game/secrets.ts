@@ -1,36 +1,36 @@
-/** Détection et suivi des secrets, sans Three.js ni Rapier. */
-import type { LevelDef, SecretDef, Vec3 } from './level';
+/** Détection des secrets d'une zone, sans Three.js ni Rapier. */
+import type { Progress } from './progress';
+import type { SecretDef, Vec3, Zone } from './zone';
 
 export const SECRET_RADIUS = 0.35;
 
-export class SecretTracker {
-  private readonly found = new Set<string>();
+/** Un secret « déclencheur » n'existe qu'une fois son interrupteur activé. */
+export function isAvailable(secret: SecretDef, progress: Progress): boolean {
+  return !secret.requires || progress.isSwitchOn(secret.requires);
+}
 
-  constructor(private readonly level: LevelDef) {}
+/** Secrets disponibles et non trouvés que la boule touche. Ne les marque pas. */
+export function touchedSecrets(zone: Zone, progress: Progress, center: Vec3, ballRadius: number): SecretDef[] {
+  return zone.secrets.filter(
+    (s) => !progress.isFound(s.id) && isAvailable(s, progress) && dist(s.position, center) <= ballRadius + SECRET_RADIUS,
+  );
+}
 
-  get total(): number {
-    return this.level.secrets.length;
-  }
-
-  get foundCount(): number {
-    return this.found.size;
-  }
-
-  isFound(id: string): boolean {
-    return this.found.has(id);
-  }
-
-  /** Découverte au simple contact. Renvoie les secrets trouvés à cet instant. */
-  touch(center: Vec3, ballRadius: number): SecretDef[] {
-    const newly: SecretDef[] = [];
-    for (const s of this.level.secrets) {
-      if (this.found.has(s.id)) continue;
-      const p = s.position;
-      if (Math.hypot(p.x - center.x, p.y - center.y, p.z - center.z) <= ballRadius + SECRET_RADIUS) {
-        this.found.add(s.id);
-        newly.push(s);
-      }
+/** Secret disponible non trouvé le plus proche. */
+export function nearestSecret(zone: Zone, progress: Progress, from: Vec3): { secret: SecretDef | null; distance: number } {
+  let best: SecretDef | null = null;
+  let distance = Infinity;
+  for (const s of zone.secrets) {
+    if (progress.isFound(s.id) || !isAvailable(s, progress)) continue;
+    const d = dist(s.position, from);
+    if (d < distance) {
+      distance = d;
+      best = s;
     }
-    return newly;
   }
+  return { secret: best, distance };
+}
+
+function dist(a: Vec3, b: Vec3): number {
+  return Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 }
