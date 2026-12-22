@@ -1,20 +1,17 @@
-/** Simule le Plancher provisoire (ex-Jardin) avec la vraie physique Rapier : chaque secret doit être atteignable. */
+/** Simule le Plancher (hub) avec la vraie physique Rapier : chaque secret doit être atteignable depuis le départ. */
 import RAPIER from '@dimforge/rapier3d-compat';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { BALL, type MoveInput } from '../game/control';
 import { memoryStorage, Progress } from '../game/progress';
 import { touchedSecrets } from '../game/secrets';
 import { ZONES } from '../zones';
-
-const GARDEN = ZONES.find((z) => z.id === 'plancher')!;
 import { FIXED_DT, ZoneWorld, type StepEvent } from './ZoneWorld';
+
+const PLANCHER = ZONES.find((z) => z.id === 'plancher')!;
 
 beforeAll(async () => {
   await RAPIER.init();
 });
-
-const RIGHT: MoveInput = { x: 1, y: 0 };
-const LEFT: MoveInput = { x: -1, y: 0 };
 
 interface Run {
   found: string[];
@@ -22,20 +19,23 @@ interface Run {
   world: ZoneWorld;
 }
 
-function play(
-  start: { x: number; y: number },
-  control: (w: ZoneWorld) => { move: MoveInput; jump?: boolean },
-  seconds: number,
-): Run {
-  const world = new ZoneWorld(GARDEN);
-  world.ball.setTranslation({ x: start.x, y: start.y, z: 0 }, true);
+type Control = (w: ZoneWorld) => { move: MoveInput; jump?: boolean };
+
+/** Caméra de face (yaw 0) : l'entrée x pousse vers +X, l'entrée y vers -Z. */
+const toward = (dx: number, dz: number): MoveInput => {
+  const len = Math.hypot(dx, dz) || 1;
+  return { x: dx / len, y: -dz / len };
+};
+
+function play(control: Control, seconds: number, start = PLANCHER.spawns['default']!): Run {
+  const world = new ZoneWorld(PLANCHER, start);
   const progress = new Progress(ZONES, memoryStorage());
   const found: string[] = [];
   const events: StepEvent[] = [];
   for (let t = 0; t < seconds; t += FIXED_DT) {
     const c = control(world);
     events.push(...world.step({ move: c.move, jump: c.jump ?? false, cameraYaw: 0 }));
-    for (const s of touchedSecrets(GARDEN, progress, world.position, BALL.radius)) {
+    for (const s of touchedSecrets(PLANCHER, progress, world.position, BALL.radius)) {
       progress.markFound(s.id);
       found.push(s.id);
     }
@@ -43,79 +43,94 @@ function play(
   return { found, events, world };
 }
 
-/** Saute au bord du trou (x = 33 en allant à droite, 38.5 en allant à gauche). */
-const jumpAtEdge = (edge: number, dirSign: number) => (w: ZoneWorld) => ({
-  move: dirSign > 0 ? RIGHT : LEFT,
-  jump: Math.abs(w.position.x - (edge - dirSign * 0.4)) < 0.4,
-});
+/**
+ * Suit des points de passage [x, z] en pilotant comme un joueur prudent : vise une vitesse qui baisse
+ * près du but (freinage avec la touche opposée). `jumpNear` saute quand Bouli passe près de ce point.
+ */
+function route(points: [number, number][], jumpNear?: [number, number], cruise = 3): Control {
+  let i = 0;
+  return (w) => {
+    const p = w.position;
+    const v = w.velocity;
+    let t = points[i]!;
+    if (i < points.length - 1 && Math.hypot(t[0] - p.x, t[1] - p.z) < 0.6) t = points[++i]!;
+    const dx = t[0] - p.x;
+    const dz = t[1] - p.z;
+    const dist = Math.hypot(dx, dz) || 1;
+    const speed = Math.min(cruise, dist * 1.5);
+    const wantX = (dx / dist) * speed - v.x;
+    const wantZ = (dz / dist) * speed - v.z;
+    const jump = jumpNear !== undefined && Math.hypot(jumpNear[0] - p.x, jumpNear[1] - p.z) < 0.5;
+    return { move: toward(wantX, wantZ), jump };
+  };
+}
 
-describe('Plancher provisoire en 3D (Rapier)', () => {
+describe('Plancher (Rapier)', () => {
+  it('a 6 secrets, tous cachés, en 2 recoins de 3', () => {
+    expect(PLANCHER.secrets).toHaveLength(6);
+    expect(PLANCHER.secrets.every((s) => s.type === 'hidden')).toBe(true);
+    expect(PLANCHER.secrets.filter((s) => s.nook === 1)).toHaveLength(3);
+  });
+
   it('la boule roule et garde de la vitesse sur le plat', () => {
-    const r = play({ x: 0, y: 0.5 }, () => ({ move: RIGHT }), 1.5);
+    const r = play(() => ({ move: { x: 1, y: 0 } }), 1.5);
     expect(r.world.velocity.x).toBeGreaterThan(3);
   });
 
-  it('secret de rebond : rouler à gauche sur le champignon', () => {
-    const r = play({ x: 0, y: 0.5 }, () => ({ move: LEFT }), 6);
-    expect(r.events).toContain('bounce');
+  it('S1 : le panneau derrière le rouleau de ficelle', () => {
+    const r = play(route([[3, 1], [3, 3.6], [1.5, 3.6]]), 6);
     expect(r.found).toContain('plancher-01');
   });
 
-  it('le pilier est trop haut pour un simple saut', () => {
-    const r = play({ x: -8, y: 0.5 }, () => ({ move: { x: 0, y: 0 }, jump: true }), 2);
-    expect(r.world.position.y).toBeLessThan(2);
-  });
-
-  it("secret d'élan : descendre la colline et sauter au bord du trou", () => {
-    const r = play({ x: 19.5, y: 4.5 }, jumpAtEdge(33, 1), 5);
+  it('S2 : le ticket au dos de la pile de livres', () => {
+    const r = play(route([[-3.5, 0.4], [-5, 0.4]]), 8);
     expect(r.found).toContain('plancher-02');
   });
 
-  it("secret d'élan : le trou ne se franchit pas sans élan", () => {
-    const r = play({ x: 29, y: 1.9 }, (w) => {
-      // Démarrage freiné : on limite la vitesse à celle du clavier.
-      if (w.velocity.x > BALL.maxInputSpeed) w.ball.setLinvel({ ...w.velocity, x: BALL.maxInputSpeed }, true);
-      return jumpAtEdge(33, 1)(w);
-    }, 5);
-    expect(r.found).not.toContain('plancher-02');
-    expect(r.events).toContain('respawn');
+  it('S3 : la clé sous le tabouret, en roulant à plat', () => {
+    const r = play(route([[2, -2], [5, -2]]), 6);
+    expect(r.found).toContain('plancher-06');
   });
 
-  it("retour possible depuis le plateau d'élan, par l'autre colline", () => {
-    const r = play({ x: 55.5, y: 4.5 }, jumpAtEdge(38.5, -1), 6);
-    expect(r.world.position.x).toBeLessThan(33);
-    expect(r.world.position.y).toBeGreaterThan(-1);
+  it('S4 : la boîte à boutons, dans le couloir derrière le carton', () => {
+    const r = play(route([[10, -6], [10, -13], [7, -13]]), 10);
+    expect(r.found).toContain('plancher-04');
   });
 
-  it('secret caché : traverser le buisson', () => {
-    const r = play({ x: 70, y: 0.5 }, () => ({ move: { x: 1, y: 0.15 } }), 4);
+  it('S5 : la photo sur le panier, avec le petit saut', () => {
+    const r = play(route([[-5, -6], [-5, -10]], [-5, -8.4]), 8);
     expect(r.found).toContain('plancher-03');
   });
 
-  it('une chute ramène au dernier point sûr, loin du bord', () => {
-    let fell = false;
-    const r = play({ x: 0, y: 0.5 }, (w) => {
-      fell ||= w.position.y < GARDEN.killY + 1;
-      return { move: fell ? { x: 0, y: 0 } : { x: 0, y: 1 } };
-    }, 5);
-    expect(r.events).toContain('respawn');
-    const p = r.world.position;
-    expect(Math.abs(p.z)).toBeLessThan(5 - 1);
+  it('S5 : sans saut, le panier ne se monte pas', () => {
+    const r = play(route([[-5, -6], [-5, -10]]), 8);
+    expect(r.found).not.toContain('plancher-03');
+  });
+
+  it('S6 : le plan du royaume, en montant la règle sur la caisse', () => {
+    const r = play(route([[4.3, -7], [4.3, -12.5], [-1.2, -12.5], [-1.5, -13.1]]), 14);
+    expect(r.found).toContain('plancher-05');
+  });
+
+  it('les murs retiennent Bouli dans le grenier', () => {
+    const r = play(() => ({ move: { x: 0, y: -1 }, jump: true }), 8);
+    expect(r.world.position.z).toBeLessThan(14);
+    expect(r.events).not.toContain('respawn');
   });
 });
 
 describe('ZoneWorld', () => {
-  it('signale atterrissage et matière du sol', () => {
-    const r = play({ x: 0, y: 3 }, () => ({ move: { x: 0, y: 0 } }), 1.5);
+  it('signale atterrissage et matière du sol (feutre du tapis)', () => {
+    const r = play(() => ({ move: { x: 0, y: 0 } }), 1.5, { x: 0, y: 3, z: 0 });
     expect(r.events).toContain('land');
-    expect(r.world.surface).toBe('wood');
+    expect(r.world.surface).toBe('felt');
     expect(r.world.lastImpact).toBeGreaterThan(3);
     r.world.free();
   });
 
-  it('démarre au point d\'apparition demandé', () => {
-    const w = new ZoneWorld(GARDEN, GARDEN.spawns['depuis-malle']);
-    expect(w.position.x).toBeCloseTo(-6);
+  it("démarre au point d'apparition demandé", () => {
+    const w = new ZoneWorld(PLANCHER, PLANCHER.spawns['depuis-malle']);
+    expect(w.position.x).toBeCloseTo(11);
     w.free();
   });
 });
