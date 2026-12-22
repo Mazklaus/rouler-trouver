@@ -9,6 +9,7 @@ import { decor, hintMaterial, mesh, toon, withOutline } from '../art/materials';
 import { MODELS } from '../art/models';
 import { AWAKE, COCOA } from '../art/palette';
 import { KIND_PALETTE, SURFACE_PALETTE } from '../art/surfaces';
+import { setSwitchOn } from '../art/switches';
 import { SECRET_RADIUS } from '../game/secrets';
 import type { Vec3, Zone } from '../game/zone';
 
@@ -108,9 +109,10 @@ export class ZoneView {
     }
 
     for (const s of zone.switches) {
-      // Provisoire : un pavé qui s'enfonce une fois activé. Modèles « plaque », « bouton », « levier » à venir.
       const o = MODELS[s.kind] ? createModel(s.kind) : mesh(new THREE.BoxGeometry(s.size.x, s.size.y, s.size.z), toon(AWAKE.terracotta));
       set(o, s.position);
+      // Le levier se modélise poussé le long de +X : on l'oriente selon pushDir.
+      if (s.kind === 'lever' && s.pushDir) o.rotation.y = Math.atan2(-s.pushDir.z, s.pushDir.x);
       this.switchObjects.set(s.id, o);
       this.root.add(o);
     }
@@ -129,7 +131,10 @@ export class ZoneView {
   sync(state: { isVisible: (secretId: string) => boolean; isPortalOpen: (zoneId: string) => boolean; isSwitchOn: (id: string) => boolean }): void {
     for (const [id, o] of this.secretObjects) o.visible = state.isVisible(id);
     for (const p of this.portalObjects) (p.mesh.material as THREE.MeshToonMaterial).color.setHex(state.isPortalOpen(p.to) ? AWAKE.honey : COCOA);
-    for (const [id, o] of this.switchObjects) o.scale.y = state.isSwitchOn(id) ? 0.3 : 1;
+    for (const [id, o] of this.switchObjects) {
+      const on = state.isSwitchOn(id);
+      if (!setSwitchOn(o, on)) o.scale.y = on ? 0.3 : 1;
+    }
     for (const g of this.gatedBlocks) g.object.visible = state.isSwitchOn(g.requires);
   }
 

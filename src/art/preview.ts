@@ -75,6 +75,12 @@ if (scene_ === 'plancher') {
   bouli = place('bouli', -1.3, 0.56, 0.6, 0.35);
   meche = place('meche', 1.2, 0.22, -0.6, -0.9);
   hint = place('indice', 2.6, 1.0, 1.4);
+  // Interrupteurs : au repos à gauche, activés à droite.
+  const on = params.get('on') === '1';
+  for (const [i, k] of ['plate', 'button', 'lever'].entries()) {
+    const o = place(k, -1.5 + i * 1.5, 0.45, 3.2);
+    (o.userData.setOn as (v: boolean) => void)(on);
+  }
   // Petits repères de palette pour juger la désaturation.
   (['cream', 'honey', 'terracotta', 'moss', 'fir', 'lake'] as const).forEach((k, i) => {
     const a = Math.PI * 0.95 + i * 0.22;
