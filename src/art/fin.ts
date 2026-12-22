@@ -6,6 +6,7 @@
  * `trappe-fin` a la même silhouette que `trappe` (2 × 2, dessus à y = 0,04) et expose
  * `userData.setOpen(k)` avec k de 0 (fermée, sans lumière) à 1 (entrouverte, lumière pleine).
  * Le code de la séquence fait varier k sur une ou deux secondes ; la pose finale reste à k = 1.
+ * `userData.setGlow(g)` : 1 (défaut) = pleine lumière de la séquence, 0 = lueur douce une fois la main rendue.
  */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -80,19 +81,59 @@ export function createTrapdoorEnding(size = 2): THREE.Group {
     g.add(m);
   }
 
-  const light = new THREE.PointLight(AWAKE.honey, 0, 4, 2);
-  light.position.set(0, 0.3, size / 2 + 0.2);
+  // Colonne de lumière chaude (retour du GD) : monte droit de la trappe, large, en couches additives
+  // pour un cœur plus clair et des bords doux. Hauteur 7 m pour se voir de loin dans le Plancher.
+  const columnMats: THREE.MeshBasicMaterial[] = [];
+  const column = new THREE.Group();
+  for (const [rTop, rBot, base] of [[1.6, 1.0, 0.08], [1.1, 0.75, 0.13], [0.6, 0.45, 0.2]] as const) {
+    const mat = new THREE.MeshBasicMaterial({
+      color: AWAKE.honey,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+    });
+    mat.userData.base = base;
+    columnMats.push(mat);
+    const geo = new THREE.CylinderGeometry(rTop, rBot, 7, 20, 1, true);
+    geo.translate(0, 3.5, 0);
+    const layer = new THREE.Mesh(geo, mat);
+    layer.renderOrder = 3;
+    column.add(layer);
+  }
+  column.position.set(0, 0, size * 0.15);
+  g.add(column);
+
+  // Lumière qui éclaire Bouli et les objets autour : forte pendant la séquence, douce ensuite.
+  const light = new THREE.PointLight(AWAKE.honey, 0, 12, 1.5);
+  light.position.set(0, 1.2, size / 2);
   g.add(light);
 
-  const setOpen: SetOpen = (k) => {
-    const t = Math.max(0, Math.min(1, k));
+  let open = 0;
+  let glowLevel = 1;
+  const apply = () => {
+    const t = open;
+    const power = t * (0.4 + 0.6 * glowLevel); // repos (glow 0) : 40 % de la séquence
     lid.rotation.x = -TRAPDOOR_MAX_ANGLE * t;
-    glowMat.opacity = 0.7 * t;
-    shaftMat.opacity = 0.16 * t;
+    glowMat.opacity = 0.9 * t;
+    shaftMat.opacity = 0.25 * t;
     shaft.scale.y = 0.3 + 0.7 * t;
-    for (const m of motes) (m.material as THREE.MeshBasicMaterial).opacity = 0.8 * t;
-    light.intensity = 1.2 * t;
+    for (const m of motes) (m.material as THREE.MeshBasicMaterial).opacity = 0.9 * t;
+    for (const m of columnMats) m.opacity = (m.userData.base as number) * power;
+    column.scale.set(0.8 + 0.2 * power, 0.25 + 0.75 * t, 0.8 + 0.2 * power);
+    light.intensity = 9 * power;
   };
+  const setOpen: SetOpen = (k) => {
+    open = Math.max(0, Math.min(1, k));
+    apply();
+  };
+  /** g = 1 pendant la séquence (pleine lumière), g = 0 ensuite (lueur douce et durable). */
+  const setGlow = (v: number) => {
+    glowLevel = Math.max(0, Math.min(1, v));
+    apply();
+  };
+  g.userData.setGlow = setGlow;
   setOpen(0);
   g.userData.setOpen = setOpen;
   return g;
