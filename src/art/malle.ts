@@ -371,10 +371,11 @@ export function createLighthouse(diameter = 2, height = 5, gallery = 4): THREE.G
 /* ------------------------------------------------------------------ */
 
 /**
- * Pile de livres paramétrable (plateau de la montagne) : w × h × d, livres de couleurs alternées
+ * Pile de livres paramétrable (plateau de la montagne) : w × h × d (3 m de haut par défaut ; on les empile
+ * jusqu'au sommet, qui dépasse les parois de 4 m), livres de couleurs alternées
  * et pages crème sur la tranche. Le Level Designer assemble la montagne avec ces piles.
  */
-export function createBookPile(w = 4, h = 2, d = 4): THREE.Group {
+export function createBookPile(w = 4, h = 3, d = 4): THREE.Group {
   const g = new THREE.Group();
   g.name = 'pile-livres';
   const keys: PaletteKey[] = ['terracotta', 'lake', 'fir', 'honey', 'moss'];
