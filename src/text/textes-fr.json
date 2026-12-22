@@ -1,6 +1,6 @@
 {
   "_doc": "Textes du jeu Rouler-Trouver (fr). Fil des souvenirs de la Bricoleuse. Les noms et étiquettes sont des propositions par emplacement : le Level Designer choisit l'objet, je réajuste le texte. 'indices' (3 niveaux, du plus vague au plus précis) est rempli quand les secrets de la région sont placés. Chaque étiquette se lit seule : l'ordre de découverte est libre.",
-  "version": 10,
+  "version": 11,
   "regions": {
     "plancher": {
       "nom": "Plancher",
@@ -36,8 +36,8 @@
       "etiquette": "Ma maquette. Défense d'entrer, sauf les billes. — L.",
       "indices": [
         "Sur le Tapis, tout près du départ, je t'attends.",
-        "Le rouleau de ficelle cache bien son jeu. Regarde derrière !",
-        "Du milieu du tapis, tourne-toi vers la boîte à jouets."
+        "Le rouleau de ficelle a un trou au milieu. Saute dedans !",
+        "Près du tabouret, regarde le haut du rouleau."
       ]
     },
     {
@@ -48,8 +48,8 @@
       "etiquette": "Entrée du grenier : 1 bonbon. Gratuit le dimanche.",
       "indices": [
         "Sur le Tapis, j'ai glissé un ticket quelque part.",
-        "La pile de livres a un dos. Roule tout autour !",
-        "De l'autre côté de la pile, regarde vers la Malle."
+        "Les livres du haut dépassent au dos. Glisse-toi dessous !",
+        "Côté lucarne de la pile, regarde sous les livres."
       ]
     },
     {
@@ -72,8 +72,8 @@
       "etiquette": "Des yeux de rechange. Pour quand il faudra.",
       "indices": [
         "Près de la Lucarne, une boîte pleine d'yeux.",
-        "Le carton a un rabat côté mur. Passe derrière !",
-        "Entre le carton et le mur, regarde vers le tapis."
+        "Deux cartons contre le mur : file dans la fente !",
+        "Face au mur, cherche la fente entre les cartons."
       ]
     },
     {
@@ -96,8 +96,8 @@
       "etiquette": "Pour ouvrir la malle. Elle se mérite.",
       "indices": [
         "Une clé dort près du Tapis.",
-        "Sous le tabouret, il fait sombre. Regarde dessous !",
-        "Colle-toi au sol et regarde sous l'assise."
+        "Sous le tabouret, il fait sombre. Entre côté jouets !",
+        "Côté boîte à jouets, baisse-toi sous le tabouret."
       ]
     },
     {
