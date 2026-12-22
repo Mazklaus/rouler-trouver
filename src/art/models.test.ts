@@ -86,3 +86,17 @@ describe('interrupteurs', () => {
     }
   });
 });
+
+describe('construction propre', () => {
+  it('aucun modèle ne provoque d’erreur console de Three.js', () => {
+    const errors: unknown[] = [];
+    const orig = console.error;
+    console.error = (...a: unknown[]) => errors.push(a);
+    try {
+      for (const make of Object.values(MODELS)) make();
+    } finally {
+      console.error = orig;
+    }
+    expect(errors).toEqual([]);
+  });
+});

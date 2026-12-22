@@ -23,7 +23,7 @@ function block(w: number, h: number, d: number, key: PaletteKey, opts: { r?: num
 function group(name: string, ...children: THREE.Object3D[]): THREE.Group {
   const g = new THREE.Group();
   g.name = name;
-  g.add(...children);
+  if (children.length) g.add(...children);
   return g;
 }
 
@@ -209,8 +209,8 @@ export function createCrate(): THREE.Group {
   return g;
 }
 
-/** Règle en bois 4 × 0,8, épaisseur 0,1, posée à plat le long de X (le niveau l'incline). */
-export function createRuler(length = 4, width = 0.8): THREE.Group {
+/** Règle en bois 4 × 1,4 (largeur de la rampe de collision), épaisseur 0,1, posée à plat le long de X (le niveau l'incline). */
+export function createRuler(length = 4, width = 1.4): THREE.Group {
   const g = group('regle', block(length, 0.1, width, 'honey', { r: 0.03, outline: 0.02 }));
   const tickMat = toon(COCOA);
   for (let i = 1; i < length * 4; i++) {
