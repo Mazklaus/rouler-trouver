@@ -448,7 +448,7 @@ export function createAtticModel(): THREE.Group {
 }
 
 export const ETABLI_MODELS: Record<string, () => THREE.Object3D> = {
-  'etabli-interieur': () => createWorkbenchInterior(),
+  'etabli-interieur': () => createWorkbenchInterior(40, 56),
   etau: createVise,
   tablier: () => createHangingApron(),
   'boite-vis': () => createScrewBox(false),

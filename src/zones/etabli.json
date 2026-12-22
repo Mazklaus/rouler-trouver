@@ -2,16 +2,14 @@
   "format": 1,
   "id": "etabli",
   "name": "Établi",
-  "draft": true,
   "unlockAt": 32,
   "surface": "wood",
   "killY": -10,
-  "_note": "Zone provisoire (sol plat et retour au Plancher) en attendant le Level Designer.",
   "spawns": {
     "default": [
       0,
       0.5,
-      0
+      6
     ],
     "depuis-plancher": [
       0,
@@ -23,34 +21,1879 @@
     {
       "shape": "flat",
       "x": [
-        -10,
-        10
+        -22,
+        22
       ],
       "z": [
-        -10,
+        -48,
+        -46
+      ],
+      "top": 16,
+      "bottom": -1,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -22,
+        22
+      ],
+      "z": [
+        10,
+        12
+      ],
+      "top": 16,
+      "bottom": -1,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -22,
+        -20
+      ],
+      "z": [
+        -46,
         10
       ],
-      "top": 0
+      "top": 16,
+      "bottom": -1,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        20,
+        22
+      ],
+      "z": [
+        -46,
+        10
+      ],
+      "top": 16,
+      "bottom": -1,
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -20,
+        20
+      ],
+      "z": [
+        -46,
+        10
+      ],
+      "top": 0,
+      "bottom": -1,
+      "surface": "wood",
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -20,
+        -17
+      ],
+      "z": [
+        -0.3,
+        0
+      ],
+      "top": 1.15,
+      "bottom": 0,
+      "surface": "felt"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -20,
+        -17
+      ],
+      "z": [
+        1.6,
+        1.9
+      ],
+      "top": 1.15,
+      "bottom": 0,
+      "surface": "felt"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -20,
+        -16.6
+      ],
+      "z": [
+        -0.3,
+        1.9
+      ],
+      "top": 1.4,
+      "bottom": 1.15,
+      "surface": "felt"
+    },
+    {
+      "shape": "box",
+      "center": [
+        -12,
+        1.025,
+        -1.5
+      ],
+      "size": [
+        4,
+        2.05,
+        3
+      ],
+      "visible": false,
+      "hiddenWhen": "plaque-vis"
+    },
+    {
+      "shape": "box",
+      "center": [
+        -13.9,
+        0.75,
+        -1.5
+      ],
+      "size": [
+        0.2,
+        1.5,
+        3
+      ],
+      "visible": false,
+      "requires": "plaque-vis"
+    },
+    {
+      "shape": "box",
+      "center": [
+        -10.1,
+        0.75,
+        -1.5
+      ],
+      "size": [
+        0.2,
+        1.5,
+        3
+      ],
+      "visible": false,
+      "requires": "plaque-vis"
+    },
+    {
+      "shape": "box",
+      "center": [
+        -12,
+        0.75,
+        -2.9
+      ],
+      "size": [
+        4,
+        1.5,
+        0.2
+      ],
+      "visible": false,
+      "requires": "plaque-vis"
+    },
+    {
+      "shape": "box",
+      "center": [
+        -12,
+        0.75,
+        -0.1
+      ],
+      "size": [
+        4,
+        1.5,
+        0.2
+      ],
+      "visible": false,
+      "requires": "plaque-vis"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -13,
+        -11
+      ],
+      "z": [
+        1.2,
+        3.2
+      ],
+      "top": 0.3,
+      "bottom": 0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        18,
+        20
+      ],
+      "z": [
+        -9,
+        -7
+      ],
+      "top": 5.5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        18,
+        5.5,
+        -8
+      ],
+      "to": [
+        11.81,
+        3,
+        -8
+      ],
+      "width": 2,
+      "thickness": 5.4,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        10.8,
+        18
+      ],
+      "z": [
+        -9,
+        -5
+      ],
+      "top": 3,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        16.5,
+        0,
+        2.43
+      ],
+      "to": [
+        16.5,
+        3,
+        -5
+      ],
+      "width": 2,
+      "thickness": 3.082,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        4,
+        5.9
+      ],
+      "z": [
+        -9.5,
+        -6.5
+      ],
+      "top": 3,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -5,
+        -1
+      ],
+      "z": [
+        -9.5,
+        -6.5
+      ],
+      "top": 3,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -5,
+        -1
+      ],
+      "z": [
+        -9.8,
+        -9.5
+      ],
+      "top": 9,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -1.1,
+        4.1
+      ],
+      "z": [
+        -8.6,
+        -7.4
+      ],
+      "top": 3,
+      "bottom": 2.75,
+      "visible": false,
+      "requires": "bouton-marteau"
+    },
+    {
+      "shape": "box",
+      "center": [
+        11,
+        0.86,
+        7
+      ],
+      "size": [
+        6,
+        0.25,
+        2
+      ],
+      "visible": false,
+      "hiddenWhen": "levier-colle"
+    },
+    {
+      "shape": "box",
+      "center": [
+        11,
+        0.8,
+        7
+      ],
+      "size": [
+        6,
+        0.25,
+        2
+      ],
+      "visible": false,
+      "rotation": [
+        0,
+        0,
+        -0.26
+      ],
+      "requires": "levier-colle"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        16.5,
+        20
+      ],
+      "z": [
+        5.8,
+        6.1
+      ],
+      "top": 3.5,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        16.5,
+        20
+      ],
+      "z": [
+        7.9,
+        8.2
+      ],
+      "top": 3.5,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -18,
+        -16
+      ],
+      "z": [
+        6.5,
+        8.5
+      ],
+      "top": 0.3,
+      "bottom": 0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -20,
+        -18.2
+      ],
+      "z": [
+        6.5,
+        9
+      ],
+      "top": 3.5,
+      "bottom": 3.2,
+      "surface": "wood",
+      "requires": "bouton-meche"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -20,
+        -17
+      ],
+      "z": [
+        -22,
+        -18
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -20,
+        -17
+      ],
+      "z": [
+        -22.3,
+        -22
+      ],
+      "top": 9,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "box",
+      "center": [
+        -19,
+        5.5,
+        -20
+      ],
+      "size": [
+        1.8,
+        6,
+        1.8
+      ],
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -12,
+        -6
+      ],
+      "z": [
+        -23,
+        -19
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        -8,
+        0,
+        -29.2
+      ],
+      "to": [
+        -8,
+        2.5,
+        -23
+      ],
+      "width": 2,
+      "thickness": 2.619,
+      "surface": "wood"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        -11,
+        2.5,
+        -20
+      ],
+      "to": [
+        -5.6,
+        5,
+        -20
+      ],
+      "width": 2,
+      "thickness": 4.837,
+      "surface": "wood",
+      "visible": false,
+      "requires": "levier-fusee"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -5.6,
+        -3.6
+      ],
+      "z": [
+        -21,
+        -19
+      ],
+      "top": 5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -16,
+        -14
+      ],
+      "z": [
+        -32,
+        -30
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        -7.8,
+        0,
+        -31
+      ],
+      "to": [
+        -14,
+        2.5,
+        -31
+      ],
+      "width": 2,
+      "thickness": 2.619,
+      "surface": "cardboard",
+      "requires": "plaque-lacets"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -20,
+        -17.5
+      ],
+      "z": [
+        -34,
+        -29
+      ],
+      "top": 5.5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -17,
+        -15
+      ],
+      "z": [
+        -41,
+        -39
+      ],
+      "top": 1.1,
+      "bottom": 0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -20,
+        -17.5
+      ],
+      "z": [
+        -46,
+        -43
+      ],
+      "top": 5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "box",
+      "center": [
+        -4.5,
+        1.75,
+        -38
+      ],
+      "size": [
+        3,
+        3.5,
+        1
+      ],
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -5.5,
+        -3.5
+      ],
+      "z": [
+        -36,
+        -34
+      ],
+      "top": 0.3,
+      "bottom": 0,
+      "kind": "bounce",
+      "requires": "reveil-a"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -12,
+        -9
+      ],
+      "z": [
+        -46,
+        -43
+      ],
+      "top": 3.6,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -12.3,
+        -12
+      ],
+      "z": [
+        -46,
+        -42
+      ],
+      "top": 9,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -3.7,
+        4.73
+      ],
+      "z": [
+        -46,
+        -42
+      ],
+      "top": 3.6,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        -3.7,
+        0
+      ],
+      "z": [
+        -42,
+        -41.7
+      ],
+      "top": 9,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        -2.7,
+        3.6,
+        -45
+      ],
+      "to": [
+        4.73,
+        6.6,
+        -45
+      ],
+      "width": 2,
+      "thickness": 6.42,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        4.73,
+        6.8
+      ],
+      "z": [
+        -46,
+        -44
+      ],
+      "top": 6.6,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        6.8,
+        7.1
+      ],
+      "z": [
+        -46,
+        -44
+      ],
+      "top": 10,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "box",
+      "center": [
+        1.75,
+        1.25,
+        -41.5
+      ],
+      "size": [
+        2.5,
+        2.5,
+        1
+      ],
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        1,
+        2.5
+      ],
+      "z": [
+        -41,
+        -39.8
+      ],
+      "top": 1.2,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        3,
+        7
+      ],
+      "z": [
+        -22.5,
+        -20
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        5,
+        0,
+        -13.8
+      ],
+      "to": [
+        5,
+        2.5,
+        -20
+      ],
+      "width": 2,
+      "thickness": 2.619,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        6.9,
+        12.6
+      ],
+      "z": [
+        -21.85,
+        -20.65
+      ],
+      "top": 2.5,
+      "bottom": 2.25,
+      "surface": "wood",
+      "requires": "plaque-etau"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        12.5,
+        13.5
+      ],
+      "z": [
+        -22.5,
+        -20
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        13.5,
+        15.5
+      ],
+      "z": [
+        -22.5,
+        -20
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        15.5,
+        16.5
+      ],
+      "z": [
+        -22.5,
+        -20
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "box",
+      "center": [
+        14.5,
+        2.5,
+        -18
+      ],
+      "size": [
+        4,
+        5,
+        3
+      ],
+      "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        17.5,
+        2.4,
+        -25.5
+      ],
+      "size": [
+        5,
+        2,
+        3
+      ],
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        15,
+        20
+      ],
+      "z": [
+        -24.2,
+        -24.0
+      ],
+      "top": 1.4,
+      "bottom": 0,
+      "surface": "felt"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        15,
+        15.2
+      ],
+      "z": [
+        -27.0,
+        -24.0
+      ],
+      "top": 1.4,
+      "bottom": 0,
+      "surface": "felt"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        15,
+        16.9
+      ],
+      "z": [
+        -27.0,
+        -26.8
+      ],
+      "top": 1.4,
+      "bottom": 0,
+      "surface": "felt"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        18.3,
+        20
+      ],
+      "z": [
+        -27.0,
+        -26.8
+      ],
+      "top": 1.4,
+      "bottom": 0,
+      "surface": "felt"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        16.9,
+        18.3
+      ],
+      "z": [
+        -27.0,
+        -26.8
+      ],
+      "top": 1.4,
+      "bottom": 1.1,
+      "surface": "felt"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        4,
+        2.5,
+        -22.5
+      ],
+      "to": [
+        4,
+        0,
+        -28.7
+      ],
+      "width": 2,
+      "thickness": 2.619,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        7.5,
+        9.5
+      ],
+      "z": [
+        -29.5,
+        -27.5
+      ],
+      "top": 0.3,
+      "bottom": 0,
+      "kind": "bounce",
+      "requires": "levier-pelote"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        10,
+        13
+      ],
+      "z": [
+        -30,
+        -27
+      ],
+      "top": 5.5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "box",
+      "center": [
+        16.5,
+        2,
+        -44.1
+      ],
+      "size": [
+        3,
+        4,
+        0.3
+      ],
+      "visible": false
+    },
+    {
+      "shape": "flat",
+      "x": [
+        14.7,
+        15
+      ],
+      "z": [
+        -46,
+        -43.95
+      ],
+      "top": 1.4,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        14.7,
+        18
+      ],
+      "z": [
+        -46,
+        -44.25
+      ],
+      "top": 1.4,
+      "bottom": 1.15,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        18,
+        20
+      ],
+      "z": [
+        -38,
+        -35
+      ],
+      "top": 5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        18,
+        20
+      ],
+      "z": [
+        -33,
+        -31
+      ],
+      "top": 0.3,
+      "bottom": 0,
+      "kind": "bounce"
+    },
+    {
+      "shape": "ramp",
+      "from": [
+        18,
+        5,
+        -36.5
+      ],
+      "to": [
+        11.8,
+        2.5,
+        -36.5
+      ],
+      "width": 2,
+      "thickness": 4.937,
+      "surface": "wood",
+      "requires": "bouton-maquette"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        10.8,
+        11.8
+      ],
+      "z": [
+        -38,
+        -35
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        3,
+        6.2
+      ],
+      "z": [
+        -38,
+        -35
+      ],
+      "top": 2.5,
+      "bottom": 0,
+      "surface": "wood"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        3,
+        6.2
+      ],
+      "z": [
+        -38.3,
+        -38
+      ],
+      "top": 9,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "flat",
+      "x": [
+        3,
+        6.2
+      ],
+      "z": [
+        -35,
+        -34.7
+      ],
+      "top": 9,
+      "bottom": 0,
+      "surface": "cardboard"
+    },
+    {
+      "shape": "box",
+      "center": [
+        3.5,
+        0.25,
+        3
+      ],
+      "size": [
+        0.8,
+        0.5,
+        1
+      ],
+      "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        -6,
+        0.25,
+        -28
+      ],
+      "size": [
+        0.8,
+        0.5,
+        1
+      ],
+      "visible": false
+    },
+    {
+      "shape": "box",
+      "center": [
+        8,
+        0.25,
+        -25
+      ],
+      "size": [
+        0.8,
+        0.5,
+        1
+      ],
+      "visible": false
     }
   ],
-  "secrets": [],
-  "decors": [],
-  "props": [],
+  "secrets": [
+    {
+      "id": "etabli-01",
+      "type": "hidden",
+      "nook": 1,
+      "position": [
+        -19.3,
+        0.6,
+        0.4
+      ]
+    },
+    {
+      "id": "etabli-02",
+      "type": "combo",
+      "nook": 1,
+      "position": [
+        -12,
+        0.6,
+        -1.5
+      ],
+      "requires": "plaque-vis"
+    },
+    {
+      "id": "etabli-03",
+      "type": "combo",
+      "nook": 1,
+      "position": [
+        -3.5,
+        3.5,
+        -8
+      ],
+      "requires": "bouton-marteau"
+    },
+    {
+      "id": "etabli-04",
+      "type": "trigger",
+      "nook": 1,
+      "position": [
+        18.1,
+        0.6,
+        7
+      ],
+      "requires": "levier-colle"
+    },
+    {
+      "id": "etabli-05",
+      "type": "combo",
+      "nook": 1,
+      "position": [
+        -19.1,
+        4.0,
+        7.75
+      ],
+      "requires": "bouton-meche"
+    },
+    {
+      "id": "etabli-06",
+      "type": "combo",
+      "nook": 2,
+      "position": [
+        -17.6,
+        3.0,
+        -20
+      ]
+    },
+    {
+      "id": "etabli-07",
+      "type": "combo",
+      "nook": 2,
+      "position": [
+        -19,
+        6.0,
+        -31.5
+      ]
+    },
+    {
+      "id": "etabli-08",
+      "type": "bounce",
+      "nook": 2,
+      "position": [
+        -19,
+        5.5,
+        -44.5
+      ]
+    },
+    {
+      "id": "etabli-09",
+      "type": "combo",
+      "nook": 2,
+      "position": [
+        -3.2,
+        0.6,
+        -36.9
+      ],
+      "requires": "reveil-b"
+    },
+    {
+      "id": "etabli-10",
+      "type": "momentum",
+      "nook": 2,
+      "position": [
+        -10.5,
+        4.1,
+        -44.5
+      ]
+    },
+    {
+      "id": "etabli-11",
+      "type": "combo",
+      "nook": 3,
+      "position": [
+        14.5,
+        5.5,
+        -17.8
+      ]
+    },
+    {
+      "id": "etabli-12",
+      "type": "hidden",
+      "nook": 3,
+      "position": [
+        15.9,
+        0.6,
+        -25.0
+      ]
+    },
+    {
+      "id": "etabli-13",
+      "type": "combo",
+      "nook": 3,
+      "position": [
+        11.5,
+        6.0,
+        -28.5
+      ]
+    },
+    {
+      "id": "etabli-14",
+      "type": "hidden",
+      "nook": 3,
+      "position": [
+        15.6,
+        0.6,
+        -45.3
+      ]
+    },
+    {
+      "id": "etabli-15",
+      "type": "combo",
+      "nook": 3,
+      "position": [
+        5.6,
+        3.1,
+        -36.5
+      ],
+      "requires": "bouton-maquette"
+    }
+  ],
+  "decors": [
+    {
+      "center": [
+        -3.5,
+        3.6,
+        -8
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        -19.1,
+        4.1,
+        7.75
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        -17.6,
+        3.1,
+        -20
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        -19,
+        6.1,
+        -31.5
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        -19,
+        5.6,
+        -44.5
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        -3.2,
+        0.6,
+        -36.9
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        -10.5,
+        4.2,
+        -44.5
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        14.5,
+        5.6,
+        -17.8
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        11.5,
+        6.1,
+        -28.5
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    },
+    {
+      "center": [
+        5.6,
+        3.1,
+        -36.5
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "hideout": true
+    }
+  ],
+  "props": [
+    {
+      "model": "etabli-interieur",
+      "position": [
+        0,
+        0,
+        -18.0
+      ]
+    },
+    {
+      "model": "tablier",
+      "position": [
+        -16.9,
+        0,
+        0.8
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ]
+    },
+    {
+      "model": "boite-vis",
+      "position": [
+        -12,
+        0,
+        -1.5
+      ],
+      "hiddenWhen": "plaque-vis"
+    },
+    {
+      "model": "boite-vis-ouverte",
+      "position": [
+        -12,
+        0,
+        -1.5
+      ],
+      "requires": "plaque-vis"
+    },
+    {
+      "model": "marteau",
+      "position": [
+        -1.7,
+        3,
+        -8
+      ],
+      "hiddenWhen": "bouton-marteau"
+    },
+    {
+      "model": "marteau-pont",
+      "position": [
+        0.9,
+        1.85,
+        -8
+      ],
+      "rotation": [
+        0,
+        3.1416,
+        0
+      ],
+      "requires": "bouton-marteau"
+    },
+    {
+      "model": "planche",
+      "position": [
+        11,
+        0,
+        7
+      ],
+      "hiddenWhen": "levier-colle"
+    },
+    {
+      "model": "planche-inclinee",
+      "position": [
+        11,
+        0,
+        7
+      ],
+      "requires": "levier-colle"
+    },
+    {
+      "model": "pot-colle",
+      "position": [
+        9.2,
+        0.98,
+        7
+      ],
+      "hiddenWhen": "levier-colle"
+    },
+    {
+      "model": "pot-colle",
+      "position": [
+        19,
+        0,
+        7
+      ],
+      "requires": "levier-colle"
+    },
+    {
+      "model": "fusee",
+      "position": [
+        -19,
+        2.5,
+        -20
+      ]
+    },
+    {
+      "model": "rampe",
+      "position": [
+        -11,
+        2.5,
+        -20
+      ],
+      "hiddenWhen": "levier-fusee"
+    },
+    {
+      "model": "rampe-dressee",
+      "position": [
+        -11,
+        2.5,
+        -20
+      ],
+      "requires": "levier-fusee"
+    },
+    {
+      "model": "parapluie",
+      "position": [
+        -16,
+        0,
+        -40
+      ]
+    },
+    {
+      "model": "reveil",
+      "position": [
+        -4.5,
+        0,
+        -38
+      ]
+    },
+    {
+      "model": "roue-carree",
+      "position": [
+        1.75,
+        0,
+        -41.5
+      ]
+    },
+    {
+      "model": "etau",
+      "position": [
+        14.5,
+        0,
+        -18
+      ]
+    },
+    {
+      "model": "boite-outils",
+      "position": [
+        17.5,
+        0,
+        -25.5
+      ]
+    },
+    {
+      "model": "cadre-photo",
+      "position": [
+        16.5,
+        0,
+        -44.1
+      ]
+    },
+    {
+      "model": "maquette-grenier",
+      "position": [
+        4.6,
+        2.5,
+        -36.5
+      ]
+    }
+  ],
   "portals": [
     {
       "to": "plancher",
       "spawn": "depuis-etabli",
       "center": [
         0,
-        1,
-        9
+        1.5,
+        9.4
       ],
       "size": [
-        2,
-        2,
+        4,
+        3,
         1.2
+      ],
+      "model": "porte-retour",
+      "rotation": [
+        0,
+        3.1416,
+        0
       ]
     }
   ],
-  "switches": []
+  "switches": [
+    {
+      "id": "plaque-vis",
+      "kind": "plate",
+      "position": [
+        -6,
+        0.15,
+        2.5
+      ]
+    },
+    {
+      "id": "bouton-marteau",
+      "kind": "button",
+      "position": [
+        4.95,
+        3.3,
+        -8
+      ],
+      "size": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "id": "levier-colle",
+      "kind": "lever",
+      "position": [
+        7,
+        0.5,
+        7
+      ],
+      "size": [
+        0.6,
+        1,
+        1.2
+      ],
+      "pushDir": {
+        "x": 1,
+        "z": 0
+      }
+    },
+    {
+      "id": "bouton-meche",
+      "kind": "button",
+      "position": [
+        -19.5,
+        5.6,
+        7.75
+      ],
+      "size": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "id": "levier-fusee",
+      "kind": "lever",
+      "position": [
+        -10.5,
+        0.5,
+        -25
+      ],
+      "size": [
+        1.2,
+        1,
+        0.6
+      ],
+      "pushDir": {
+        "x": 0,
+        "z": 1
+      }
+    },
+    {
+      "id": "plaque-lacets",
+      "kind": "plate",
+      "position": [
+        -2,
+        0.15,
+        -30
+      ]
+    },
+    {
+      "id": "reveil-a",
+      "kind": "button",
+      "position": [
+        -5.8,
+        1.0,
+        -37.3
+      ],
+      "size": [
+        0.6,
+        0.6,
+        0.4
+      ]
+    },
+    {
+      "id": "reveil-b",
+      "kind": "button",
+      "position": [
+        -4.5,
+        4.1,
+        -38
+      ],
+      "size": [
+        0.6,
+        1.2,
+        0.6
+      ]
+    },
+    {
+      "id": "plaque-etau",
+      "kind": "plate",
+      "position": [
+        4,
+        2.65,
+        -21.5
+      ]
+    },
+    {
+      "id": "levier-pelote",
+      "kind": "lever",
+      "position": [
+        4,
+        0.5,
+        -29.6
+      ],
+      "size": [
+        2,
+        1,
+        0.6
+      ],
+      "pushDir": {
+        "x": 0,
+        "z": -1
+      }
+    },
+    {
+      "id": "bouton-maquette",
+      "kind": "button",
+      "position": [
+        19,
+        5.3,
+        -36.5
+      ],
+      "size": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  ],
+  "nooks": [
+    {
+      "id": 1,
+      "center": [
+        0,
+        0,
+        -1
+      ],
+      "radius": 13
+    },
+    {
+      "id": 2,
+      "center": [
+        -10,
+        0,
+        -32
+      ],
+      "radius": 15
+    },
+    {
+      "id": 3,
+      "center": [
+        11,
+        0,
+        -30
+      ],
+      "radius": 15
+    }
+  ],
+  "meches": [
+    {
+      "nook": 1,
+      "position": [
+        3.5,
+        0,
+        3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "nook": 2,
+      "position": [
+        -6,
+        0,
+        -28
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "nook": 3,
+      "position": [
+        8,
+        0,
+        -25
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
 }
