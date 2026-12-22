@@ -6,9 +6,11 @@
 import type * as THREE from 'three';
 import { createBouli, createMeche } from './characters';
 import { createHint } from './hint';
+import { PLANCHER_MODELS } from './plancher';
 
 export const MODELS: Record<string, () => THREE.Object3D> = {
   bouli: createBouli,
   meche: createMeche,
   indice: createHint,
+  ...PLANCHER_MODELS,
 };

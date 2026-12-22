@@ -22,23 +22,29 @@ export function toon(color: number): THREE.MeshToonMaterial {
 }
 
 /**
- * Matière de décor liée à la palette : sa couleur suit le réveil de la région.
- * Une matière par clé suffit pour toute une région (cache partagé).
+ * Matière de décor liée à la palette : sa couleur suit le réveil d'une zone.
+ * `zone` vaut 'current' pour les props de la région chargée ; les meubles-portes
+ * des autres régions utilisent l'id de leur région (ex. 'malle') et restent endormis
+ * tant qu'on ne les réveille pas. Une matière par (zone, clé), partagée.
  */
-const decorCache = new Map<PaletteKey, THREE.MeshToonMaterial>();
-export function decor(key: PaletteKey): THREE.MeshToonMaterial {
-  let m = decorCache.get(key);
+const decorCache = new Map<string, THREE.MeshToonMaterial>();
+export function decor(key: PaletteKey, zone = 'current'): THREE.MeshToonMaterial {
+  const id = `${zone}:${key}`;
+  let m = decorCache.get(id);
   if (!m) {
     m = new THREE.MeshToonMaterial({ color: wakeColor(key, 0), gradientMap });
     m.userData.paletteKey = key;
-    decorCache.set(key, m);
+    m.userData.zone = zone;
+    decorCache.set(id, m);
   }
   return m;
 }
 
-/** Recolore toutes les matières de décor (0 = endormi, 1 = éveillé). */
-export function applyWake(wake: number): void {
-  for (const [key, m] of decorCache) wakeColor(key, wake, m.color);
+/** Recolore les matières de décor d'une zone (0 = endormi, 1 = éveillé). */
+export function applyWake(wake: number, zone = 'current'): void {
+  for (const m of decorCache.values()) {
+    if (m.userData.zone === zone) wakeColor(m.userData.paletteKey as PaletteKey, wake, m.color);
+  }
 }
 
 /**
