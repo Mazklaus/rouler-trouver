@@ -44,9 +44,10 @@ export function createFloor(width = 36, depth = 28): THREE.Group {
     // Lattes en quinconce : deux morceaux par rangée, joint décalé.
     const split = width * (0.35 + ((i * 37) % 30) / 100);
     const z = -depth / 2 + plank * (i + 0.5);
-    const key: PaletteKey = i % 3 === 1 ? 'cream' : 'honey';
-    g.add(at(block(split - 0.06, 0.12, plank - 0.06, key, { r: 0.04 }), -width / 2 + split / 2, -0.12, z));
-    g.add(at(block(width - split - 0.06, 0.12, plank - 0.06, key, { r: 0.04 }), width / 2 - (width - split) / 2, -0.12, z));
+    // Lattes surtout crème et miel ; la terre cuite ne se voit que dans les joints fins.
+    const key: PaletteKey = i % 3 === 2 ? 'honey' : 'cream';
+    g.add(at(block(split - 0.03, 0.12, plank - 0.03, key, { r: 0.04 }), -width / 2 + split / 2, -0.12, z));
+    g.add(at(block(width - split - 0.03, 0.12, plank - 0.03, key, { r: 0.04 }), width / 2 - (width - split) / 2, -0.12, z));
   }
   const h = 0.5;
   const t = 0.25;
