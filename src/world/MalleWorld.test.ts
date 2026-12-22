@@ -117,8 +117,8 @@ describe('Malle de voyage (Rapier)', () => {
       const r = play(route([[14.5, -15.5], [0, -15.5], [0, -19]]), 12, [15, 0.5, -12]);
       expect(r.end.y).toBeGreaterThan(4.6);
     });
-    it('sentier puis sommet de la Montagne (8 m)', () => {
-      const r = play(route([[0, -36.5], [0, -44.7], [0, -52.5]], (p) => p.y < 7.8), 14, [0, 0.5, -36]);
+    it('sentier puis sommet de la Montagne (8 m), en roulant sans sauter', () => {
+      const r = play(route([[-12, -39.6], [0.2, -39.6], [0, -41.5], [0, -52.5]]), 20, [-12, 0.5, -36.5]);
       expect(r.end.y).toBeGreaterThan(8.1);
     });
   });
@@ -132,7 +132,7 @@ describe('Malle de voyage (Rapier)', () => {
     ['malle-10', [0, 5, -17.5], 'z', -1, [-26.33, -25.95]],
     ['malle-14', [-1.5, 8.5, -52.5], 'x', 1, [7.39, 7.77]],
     ['malle-11', [1.5, 8.5, -52.5], 'x', -1, undefined],
-    ['malle-15', [-0.5, 4.5, -44.7], 'x', 1, undefined],
+    ['malle-15', [-0.5, 4.5, -39.6], 'x', 1, undefined],
   ];
 
   describe('élan : chaque secret d’élan s’atteint en fonçant depuis le haut', () => {
@@ -162,16 +162,16 @@ describe('Malle de voyage (Rapier)', () => {
       none(play(dash('x', 1, -6.2), 6, [8.9, 0.5, -6]), 'malle-05');
       none(play(dash('x', 1, -19.6), 6, [8.9, 0.5, -19]), 'malle-09');
       none(play(dash('x', -1, -52.6), 6, [-7.2, 4.5, -52.5]), 'malle-11');
-      none(play(dash('x', 1, -44.9), 6, [7.4, 0.5, -44.7]), 'malle-15');
+      none(play(dash('x', 1, -39.8), 6, [7.4, 0.5, -39.6]), 'malle-15');
     });
     it('pentes raides : impossible d’y entrer en biais depuis le sol (murets)', () => {
       none(play(route([[11.5, -6.2], [14.6, -6.2]], () => false, 5), 8, [5, 0.5, 6]), 'malle-05');
       none(play(route([[11.5, -19.6], [13.8, -19.6]], () => false, 5), 8, [3, 0.5, -12]), 'malle-09');
-      none(play(route([[10, -44.9], [12.7, -44.9]], () => false, 5), 8, [3, 0.5, -38]), 'malle-15');
+      none(play(route([[10, -39.8], [12.7, -39.8]], () => false, 5), 8, [5, 0.5, -45]), 'malle-15');
     });
     it('murets des pentes raides : hors de portée d’un saut depuis le sol (retour QA)', () => {
       // Cas de la QA : départ (11 ; -12), pousser vers -Z et sauter près du muret, puis viser le rebord.
-      for (const [id, zc, ledgeX] of [['malle-05', -6, 14.6], ['malle-09', -19, 13.8], ['malle-15', -44.7, 12.7]] as const) {
+      for (const [id, zc, ledgeX] of [['malle-05', -6, 14.6], ['malle-09', -19, 13.8], ['malle-15', -39.6, 12.7]] as const) {
         for (const side of [-1, 1]) {
           for (let x = 7.5; x <= 12.5; x += 1) {
             const z0 = zc + side * 5;
@@ -195,24 +195,25 @@ describe('Malle de voyage (Rapier)', () => {
       none(play(route([[-14.5, -6.2]], () => true, 5), 6, [-10, 0.5, -6]), 'malle-02');
       none(play(route([[-14.8, -19.2]], () => true, 5), 6, [-11, 0.5, -24]), 'malle-07');
       none(play(route([[0, -32.9]], () => true, 5), 6, [0, 0.5, -29]), 'malle-10');
-      // Depuis la plus basse marche du sentier de la Montagne, vers le plateau de malle-10.
-      none(play(dash('z', 1, 0, [-38.6, -38.4]), 5, [0, 1.3, -39.4]), 'malle-10');
-      none(play(dash('z', 1, 0, [-39.8, -39.6]), 5, [0, 2.1, -40.5]), 'malle-10');
+      // Du palier (4 m) ou des rampes du sentier de la Montagne, vers le plateau de malle-10 (falaise).
+      none(play(dash('z', 1, 0, [-38.6, -38.1]), 5, [0, 4.5, -40.8]), 'malle-10');
+      none(play(dash('z', 1, -1, [-39, -38.4]), 5, [-4, 3.3, -39.6]), 'malle-10');
+      none(play(dash('z', 1, 1, [-39, -38.4]), 5, [3, 3.4, -39.6]), 'malle-10');
     });
   });
 
   // [id, départ [x, z] au sol, points de passage]
   const hidden: [string, [number, number], [number, number][]][] = [
-    ['malle-01', [0, 7.5], [[-3, 8.5], [-10.5, 8.5], [-10.5, 3.3], [-8, 3.5]]],
-    ['malle-03', [0, 7.5], [[10, 7.5], [10.5, 3.0], [13, 3.0]]],
-    ['malle-04', [0, 7.5], [[10, 7.5], [15.2, 7.5], [15.2, 2.6]]],
+    ['malle-01', [0, 7.5], [[-3, 8], [-6, 4], [-6, -0.5], [-10, -0.5], [-10, 1.8]]],
+    ['malle-03', [0, 7.5], [[10, 7.5], [13, 3], [13, -2.4]]],
+    ['malle-04', [0, 7.5], [[10, 7.5], [13, 4], [13, -1.5], [15.2, -1.5], [15.2, -3.6]]],
     ['malle-06', [-4, -14], [[-7.4, -15], [-7.4, -19.4]]],
     ['malle-08', [4, -24], [[4, -32], [8, -32], [8, -27.6]]],
-    ['malle-12', [-4, -37], [[-7, -40], [-8.4, -42], [-8.4, -44.3]]],
-    ['malle-13', [8, -38], [[15.2, -39], [15.2, -45.4]]],
+    ['malle-12', [-4, -37], [[-12, -37], [-12, -42], [-8.4, -42], [-8.4, -44.3]]],
+    ['malle-13', [8, -34], [[15.2, -34.5], [15.2, -40.4]]],
   ];
 
-  describe('cachés : chaque secret caché s’atteint au sol en contournant', () => {
+  describe('cachés : chaque secret caché s’atteint au sol en contournant (malle-04 : par-dessous le wagon)', () => {
     for (const [id, [x, z], points] of hidden) {
       it(id, () => {
         const r = play(route(points), 14, [x, 0.5, z]);
