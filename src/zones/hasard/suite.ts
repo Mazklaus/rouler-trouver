@@ -1,7 +1,7 @@
 /**
  * Mesure du hasard pour une zone (critère du Game Director : aucun secret trouvé dans plus de 15 %
  * de parcours aléatoires). Un fichier par zone pour que Vitest les calcule en parallèle.
- * Lancée par `npm run check:levels`, pas par `npm test` (trop longue).
+ * Lancée par `npm run check:hasard` (job CI « hasard ») et `npm run check:levels`, pas par `npm test` (trop longue).
  */
 import RAPIER from '@dimforge/rapier3d-compat';
 import { beforeAll, expect, it } from 'vitest';
@@ -9,7 +9,7 @@ import { CI_RUNS, exposureIssues, measureExposure, pct, shardSpawns, type Random
 import { ZONES } from '..';
 import { report } from '../report';
 
-/** Plus de parcours par point d'arrivée en local, pour une mesure plus fine : HASARD_RUNS=150 npm run check:levels */
+/** Plus de parcours par point d'arrivée en local, pour une mesure plus fine : HASARD_RUNS=150 npm run check:hasard */
 const env = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
 const OPTS: RandomRunOptions = { ...CI_RUNS, runsPerSpawn: Number(env.HASARD_RUNS) || CI_RUNS.runsPerSpawn };
 

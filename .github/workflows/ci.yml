@@ -18,5 +18,20 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - name: Contrôle des niveaux (bilan et annotations)
-        run: npm run check:levels
+        run: npm run check:structure
       - run: npm run build
+
+  # Mesure du hasard (critère du Game Director : 15 % au plus depuis chaque arrivée).
+  # Job à part, en parallèle de « check », car elle demande environ 2 minutes de calcul.
+  # Bloquante comme le reste : la CI est rouge si un secret d'une zone non provisoire dépasse le seuil.
+  hasard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Secrets trouvés par hasard (parcours aléatoires)
+        run: npm run check:hasard
