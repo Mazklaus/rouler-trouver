@@ -110,5 +110,9 @@ describe('construction propre', () => {
     const light = o.children.find((c) => c instanceof THREE.PointLight) as THREE.PointLight;
     expect(light.intensity).toBeGreaterThan(0);
     expect(Number.isFinite(box0.max.y)).toBe(true);
+    const strong = light.intensity;
+    (o.userData.setGlow as (g: number) => void)(0);
+    expect(light.intensity).toBeGreaterThan(0);
+    expect(light.intensity).toBeLessThan(strong);
   });
 });

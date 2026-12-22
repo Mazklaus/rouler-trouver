@@ -49,6 +49,7 @@ if (scene_ === 'fin') {
   scene.add(floor);
   const trap = place('trappe-fin', 0, 0, 0);
   (trap.userData.setOpen as (k: number) => void)(params.has('open') ? Number(params.get('open')) : 1);
+  if (params.has('glow')) (trap.userData.setGlow as (g: number) => void)(Number(params.get('glow')));
   bouli = place('bouli', 0.4, 0.5, 2.6, 0.4);
   meche = place('meche', -2.4, 0.22, 2.2, Number(params.get('mr') ?? 2.4));
   hint = place('indice', 30, 0, 30);
