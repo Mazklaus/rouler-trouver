@@ -1,6 +1,6 @@
 {
   "_doc": "Textes du jeu Rouler-Trouver (fr). Fil des souvenirs de la Bricoleuse. Les noms et étiquettes sont des propositions par emplacement : le Level Designer choisit l'objet, je réajuste le texte. 'indices' (3 niveaux, du plus vague au plus précis) est rempli quand les secrets de la région sont placés. Chaque étiquette se lit seule : l'ordre de découverte est libre.",
-  "version": 3,
+  "version": 4,
   "regions": {
     "plancher": {
       "nom": "Plancher",
@@ -156,7 +156,7 @@
       "etiquette": "J'ai tout pris. Même mes bottes de pluie, sous le soleil.",
       "indices": [
         "À la gare, ma valise est montée bien haut.",
-        "Dévale le quai et prends le tremplin vers le filet !",
+        "Dévale le quai, puis grimpe la pente raide vers le filet !",
         "Sur le quai, lève les yeux vers la poignée qui pend."
       ]
     },
@@ -180,8 +180,8 @@
       "etiquette": "La vraie mer est plus grande. Mais la mienne ne mouille pas.",
       "indices": [
         "À la plage, la mer garde un trésor au large.",
-        "Dévale la dune, file sur le ponton et saute !",
-        "Au bout du ponton, regarde le rocher au large."
+        "Dévale la dune jusqu'au ponton, puis saute vers le rocher !",
+        "Du bout du ponton, regarde le rocher au large."
       ]
     },
     {
@@ -204,7 +204,7 @@
       "etiquette": "J'ai compté ses clignotements jusqu'à dormir.",
       "indices": [
         "À la plage, le phare clignote pour toi.",
-        "Dévale la dune et prends le tremplin vers le phare !",
+        "Dévale la dune, puis grimpe la pente raide vers le phare !",
         "Du haut de la dune, regarde la lumière du phare."
       ]
     },
@@ -252,8 +252,8 @@
       "etiquette": "Il ne faut pas y allumer de feu. C'est le principe.",
       "indices": [
         "À la montagne, le chalet cache son dos.",
-        "Contourne le chalet jusqu'à la paroi !",
-        "Côté paroi du fond, regarde derrière le chalet."
+        "Passe entre le chalet et la paroi de côté !",
+        "Entre le chalet et la paroi, regarde derrière lui."
       ]
     },
     {
@@ -276,8 +276,8 @@
       "etiquette": "« Continue de construire, ma puce. » — Mamie Rose",
       "indices": [
         "À la montagne, une carte attend sur un toit.",
-        "Prends le tremplin en bas du sentier vers le toit !",
-        "Au pied du sentier, lève les yeux vers le chalet."
+        "Du palier, dévale et grimpe la pente raide vers le toit !",
+        "Du palier à mi-sentier, lève les yeux vers le chalet."
       ]
     },
     {
