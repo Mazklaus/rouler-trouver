@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rouler-Trouver · Banc sonore</title>
+    <style>
+      :root { --creme:#FFF4E2; --miel:#F6C177; --terre:#E9875B; --mousse:#8FBF6A; --cacao:#3B2A24; --indice:#36E0C8; }
+      * { box-sizing: border-box; }
+      body { margin:0; background:var(--creme); color:var(--cacao); font:16px/1.5 system-ui, sans-serif; padding:16px; }
+      main { max-width:760px; margin:0 auto; }
+      h1 { font-size:1.6rem; margin:.2em 0; }
+      p.lead { margin-top:0; opacity:.8; }
+      section { background:#fff; border:2px solid var(--cacao); border-radius:14px; padding:12px 16px; margin:12px 0; }
+      h2 { font-size:1.05rem; margin:.1em 0 .5em; }
+      label { display:flex; gap:10px; align-items:center; margin:6px 0; flex-wrap:wrap; }
+      label span { min-width:150px; }
+      input[type=range] { flex:1; min-width:160px; accent-color:var(--terre); }
+      button, select { font:inherit; border:2px solid var(--cacao); background:var(--miel); color:var(--cacao); border-radius:10px; padding:6px 12px; cursor:pointer; margin:3px 4px 3px 0; }
+      button.secret { background:var(--indice); }
+      button.on { background:var(--mousse); }
+      #start { font-size:1.2rem; padding:10px 20px; background:var(--terre); color:var(--creme); }
+      .val { font-variant-numeric: tabular-nums; min-width:70px; }
+      small { opacity:.75; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Banc sonore</h1>
+      <p class="lead">Tous les sons de Rouler-Trouver, synthétisés en direct (Web Audio, aucun fichier). Mettez un casque pour l'indice spatialisé.</p>
+      <button id="start">▶ Démarrer le son</button>
+
+      <section>
+        <h2>Musique du Plancher</h2>
+        <label><span>Secrets trouvés</span><input id="found" type="range" min="0" max="6" step="1" value="0" /><b class="val" id="foundVal">0 / 6</b></label>
+        <small>Endormi : pad seul. Puis kalimba, basse marimba, boîte à musique, une couche tous les 2 secrets.</small>
+      </section>
+
+      <section>
+        <h2>Bouli qui roule</h2>
+        <label><span>Sol</span>
+          <select id="mat">
+            <option value="wood">Bois (plancher)</option><option value="felt">Feutre</option><option value="cardboard">Carton</option>
+            <option value="paper">Papier</option><option value="wool">Laine</option><option value="wicker">Osier</option><option value="fabric">Tissu</option><option value="clay">Pâte à modeler</option>
+          </select>
+        </label>
+        <label><span>Vitesse</span><input id="speed" type="range" min="0" max="10" step="0.1" value="0" /><b class="val" id="speedVal">0 m/s</b></label>
+        <label><span>Au sol</span><input id="grounded" type="checkbox" checked /></label>
+        <button data-act="jump">Saut</button><button data-act="land">Atterrissage</button><button data-act="bounce">Rebond</button><button data-act="respawn">Retour au point sûr</button>
+      </section>
+
+      <section>
+        <h2>Secret caché à proximité</h2>
+        <label><span>Distance</span><input id="dist" type="range" min="0.5" max="12" step="0.1" value="12" /><b class="val" id="distVal">12 m</b></label>
+        <label><span>Direction</span><input id="angle" type="range" min="-180" max="180" step="5" value="60" /><b class="val" id="angleVal">60°</b></label>
+        <button class="secret" data-act="discover">Découvrir le secret</button><button class="secret" data-act="discoverRare">Découverte rare</button>
+      </section>
+
+      <section>
+        <h2>Dormeurs du grenier</h2>
+        <small>Monsieur Mèche est à 3 m devant Bouli ; la Malle endormie à 7 m sur sa gauche.</small><br />
+        <button data-lamp="idle" class="on">Mèche ronfle</button><button data-lamp="blink" class="secret">Mèche clignote (secret proche)</button>
+        <button data-act="wake">Réveiller la Malle</button>
+      </section>
+
+      <section>
+        <h2>Interface</h2>
+        <button data-ui="tick">Clic</button><button data-ui="open">Ouvrir le carnet</button><button data-ui="close">Fermer le carnet</button>
+      </section>
+
+      <section>
+        <h2>Volumes</h2>
+        <label><span>Général</span><input data-vol="master" type="range" min="0" max="1" step="0.05" value="0.8" /></label>
+        <label><span>Musique</span><input data-vol="music" type="range" min="0" max="1" step="0.05" value="0.6" /></label>
+        <label><span>Effets</span><input data-vol="sfx" type="range" min="0" max="1" step="0.05" value="0.9" /></label>
+      </section>
+    </main>
+    <script type="module" src="/src/audio/demo.ts"></script>
+  </body>
+</html>
