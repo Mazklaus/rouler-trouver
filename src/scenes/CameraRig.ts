@@ -33,6 +33,8 @@ interface Occluder {
   /** Une cachette ne devient jamais transparente : elle révélerait le secret. */
   hideout: boolean;
   meshes: FadedMesh[];
+  /** Contours (coque inversée cacao) : masqués pendant le fondu, sinon un grand mur reste une plaque sombre. */
+  outlines: THREE.Object3D[];
   opacity: number;
 }
 
@@ -99,9 +101,10 @@ export class CameraRig {
    * de suivre le réveil des couleurs, qui recolore les matières partagées.
    */
   addOccluder(root: THREE.Object3D, hideout = false): void {
-    const o: Occluder = { root, hideout, meshes: [], opacity: 1 };
+    const o: Occluder = { root, hideout, meshes: [], outlines: [], opacity: 1 };
     root.traverse((child) => {
-      // Les contours (coque inversée) ne bloquent pas la vue et restent opaques.
+      // Les contours (coque inversée) ne bloquent pas la vue ; on les masque pendant le fondu.
+      if (child instanceof THREE.Mesh && child.name === 'outline') o.outlines.push(child);
       if (!(child instanceof THREE.Mesh) || child.name === 'outline') return;
       const originals = Array.isArray(child.material) ? [...child.material] : [child.material];
       o.meshes.push({ mesh: child, originals, copies: null });
@@ -174,6 +177,7 @@ export class CameraRig {
 
   private setOpacity(o: Occluder, opacity: number): void {
     o.opacity = opacity;
+    for (const line of o.outlines) line.visible = opacity > 0.9;
     for (const f of o.meshes) {
       if (opacity >= 1) {
         if (f.copies) {
