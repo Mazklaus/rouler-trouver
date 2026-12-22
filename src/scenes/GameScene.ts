@@ -5,33 +5,48 @@
 import * as THREE from 'three';
 import { createLighting, applyAtticBackground, type AtticLighting } from '../art/lighting';
 import { applyWake } from '../art/materials';
-import { BALL, type MoveInput } from '../game/control';
+import { loadSettings } from '../game/cameraSettings';
+import { BALL } from '../game/control';
+import { emptyFrame, type InputFrame } from '../game/input';
 import type { EventBus } from '../game/events';
 import type { Progress } from '../game/progress';
 import { isAvailable, nearestSecret, touchedSecrets } from '../game/secrets';
 import { activates } from '../game/switches';
 import { inBox, type Zone } from '../game/zone';
 import { ENDING_AT } from '../zones';
+import { Controls, movementKeysLabel } from '../input/Controls';
 import { FIXED_DT, ZoneWorld } from '../world/ZoneWorld';
+import { CameraRig } from './CameraRig';
+import { CameraSettingsPanel } from './CameraSettingsPanel';
+import { MecheAnimator } from './MecheAnimator';
+import { NookWake } from './NookWake';
 import { createModel, ZoneView } from './ZoneView';
 
-/** Caméra 3/4 plongeante en orbite autour de la boule. */
-const CAMERA = { distance: 16, minPitch: 0.35, maxPitch: 1.25, startPitch: 0.85, follow: 6, mouseSensitivity: 0.005 };
+/** Stockage des réglages (null si le navigateur le bloque). */
+function settingsStore(): Storage | undefined {
+  try {
+    return window.localStorage;
+  } catch {
+    return undefined;
+  }
+}
 /** Délai après une arrivée pendant lequel les portails sont ignorés (évite l'aller-retour immédiat). */
 const PORTAL_COOLDOWN = 0.75;
 
 export class GameScene {
   private readonly scene = new THREE.Scene();
-  readonly camera = new THREE.PerspectiveCamera(50, 1, 0.1, 300);
   private readonly lighting: AtticLighting;
   private readonly bouli: THREE.Object3D;
-  private readonly keys = new Set<string>();
-  private readonly cameraTarget = new THREE.Vector3();
+  private readonly controls: Controls;
+  private readonly rig: CameraRig;
+  /** Réglages de caméra à insérer dans le carnet. */
+  readonly cameraSettingsPanel: CameraSettingsPanel;
+  private input: InputFrame = emptyFrame();
   private world!: ZoneWorld;
   private view!: ZoneView;
   private zone!: Zone;
-  private yaw = 0;
-  private pitch = CAMERA.startPitch;
+  private meches!: MecheAnimator;
+  private nookWake!: NookWake;
   private jumpQueued = false;
   private paused = false;
   private accumulator = 0;
@@ -51,8 +66,22 @@ export class GameScene {
     this.bouli = createModel('bouli');
     this.scene.add(this.bouli);
     this.endingSent = progress.totalFound >= ENDING_AT;
-    this.bindInput();
+
+    this.rig = new CameraRig(this.scene, BALL.radius);
+    const store = settingsStore();
+    this.rig.settings = loadSettings(store);
+    this.cameraSettingsPanel = new CameraSettingsPanel(this.rig.settings, store, (s) => (this.rig.settings = s));
+    this.controls = new Controls(renderer.domElement);
+    const announce = async (): Promise<void> =>
+      this.bus.emit('input:device', { device: this.controls.device, moveKeys: await movementKeysLabel() });
+    this.controls.onDeviceChange = () => void announce();
+    void announce();
+
     this.loadZone(progress.zone, progress.spawn);
+  }
+
+  get camera(): THREE.PerspectiveCamera {
+    return this.rig.camera;
   }
 
   get currentZone(): Zone {
@@ -64,6 +93,7 @@ export class GameScene {
     const zone = this.progress.zoneById(zoneId) ?? this.progress.zones[0]!;
     const at = zone.spawns[spawn] ?? zone.spawns.default!;
     this.world?.free();
+    this.rig.clearOccluders();
     this.view?.dispose();
 
     this.zone = zone;
@@ -72,29 +102,37 @@ export class GameScene {
     this.scene.add(this.view.root);
     this.progress.enter(zone.id, zone.spawns[spawn] ? spawn : 'default');
     this.syncView();
+    for (const o of this.view.occluders) this.rig.addOccluder(o.object, o.hideout);
+    this.meches = new MecheAnimator(this.view.meches, (position) => this.bus.emit('meche:click', { position }));
+    this.nookWake = new NookWake(zone, this.view.root, (n) => this.foundInNook(n), this.progress.wake(zone.id) >= 1);
     this.applyWakes();
 
     this.bouli.position.set(at.x, at.y, at.z);
-    this.cameraTarget.copy(this.bouli.position);
+    this.rig.snapTo(this.bouli.position);
     this.accumulator = 0;
     this.portalCooldown = PORTAL_COOLDOWN;
     this.bus.emit('zone:enter', { zone, spawn, wake: this.progress.wake(zone.id) });
   }
 
   resize(width: number, height: number): void {
-    this.camera.aspect = width / height;
-    this.camera.updateProjectionMatrix();
+    this.rig.resize(width, height);
   }
 
   setPaused(paused: boolean): void {
     if (this.paused === paused) return;
     this.paused = paused;
-    this.keys.clear();
+    this.controls.clear();
+    this.jumpQueued = false;
     this.bus.emit('notebook:toggle', { open: paused });
   }
 
   /** Appelée à chaque image avec le temps écoulé en secondes. */
   update(dt: number): void {
+    this.input = this.controls.poll(dt);
+    if (this.input.notebook) this.setPaused(!this.paused);
+    else if (this.paused) this.cameraSettingsPanel.handle(this.input);
+    else if (this.input.jump) this.jumpQueued = true;
+
     if (!this.paused) {
       this.accumulator = Math.min(this.accumulator + dt, 0.25);
       while (this.accumulator >= FIXED_DT) {
@@ -113,14 +151,16 @@ export class GameScene {
     this.bouli.position.set(p.x, p.y, p.z);
     this.bouli.quaternion.set(r.x, r.y, r.z, r.w);
     this.view.update(this.elapsed, this.camera);
-    this.updateCamera(dt);
+    this.rig.update(this.paused ? emptyFrame() : this.input, this.bouli.position, dt);
+    this.meches.update({ ball: p, remaining: (n) => this.remainingInNook(n), time: this.elapsed }, dt);
+    this.nookWake.update(this.elapsed);
     this.lighting.update(this.bouli.position, this.elapsed);
     this.renderer.render(this.scene, this.camera);
   }
 
   /** Un pas de simulation. Renvoie vrai si la zone a changé. */
   private fixedStep(): boolean {
-    const events = this.world.step({ move: this.moveInput(), jump: this.jumpQueued, cameraYaw: this.yaw });
+    const events = this.world.step({ move: this.input.move, jump: this.jumpQueued, cameraYaw: this.rig.yaw });
     this.jumpQueued = false;
     const p = this.world.position;
     for (const e of events) {
@@ -141,12 +181,14 @@ export class GameScene {
         this.world.enableSwitch(s.id);
         this.bus.emit('switch:pressed', { id: s.id, zone: this.zone });
         this.syncView();
+        this.panToEffect(s.id);
       }
     }
 
     for (const s of touchedSecrets(this.zone, this.progress, p, BALL.radius)) {
       const unlocked = this.progress.markFound(s.id);
       const wake = this.progress.wake(this.zone.id);
+      this.nookWake.secretFound(s.nook, s.nook === undefined ? 0 : this.foundInNook(s.nook), wake >= 1, this.elapsed);
       this.applyWakes();
       this.view.pop(s.id);
       this.bus.emit('secret:found', {
@@ -183,7 +225,8 @@ export class GameScene {
 
   /** Réveil des couleurs : la région chargée selon ses secrets, les portes des autres zones selon leur ouverture. */
   private applyWakes(): void {
-    applyWake(this.progress.wake(this.zone.id), 'current');
+    // Avec des recoins, le réveil de la région chargée est animé par NookWake (recoin par recoin).
+    if (this.zone.nooks.length === 0) applyWake(this.progress.wake(this.zone.id), 'current');
     for (const z of this.progress.zones) if (z.id !== this.zone.id) applyWake(this.progress.isUnlocked(z.id) ? 1 : 0, z.id);
   }
 
@@ -198,57 +241,27 @@ export class GameScene {
     });
   }
 
-  private updateCamera(dt: number): void {
-    const p = this.bouli.position;
-    this.cameraTarget.lerp(p, 1 - Math.exp(-CAMERA.follow * dt));
-    const d = CAMERA.distance;
-    const horizontal = d * Math.cos(this.pitch);
-    this.camera.position.set(
-      this.cameraTarget.x + horizontal * Math.sin(this.yaw),
-      this.cameraTarget.y + d * Math.sin(this.pitch),
-      this.cameraTarget.z + horizontal * Math.cos(this.yaw),
+  private foundInNook(nook: number): number {
+    return this.zone.secrets.filter((s) => s.nook === nook && this.progress.isFound(s.id)).length;
+  }
+
+  /** Secrets du recoin pas encore trouvés (même ceux qu'un interrupteur garde encore cachés). */
+  private remainingInNook(nook: number): number {
+    return this.zone.secrets.filter((s) => s.nook === nook && !this.progress.isFound(s.id)).length;
+  }
+
+  /** Si l'effet d'un interrupteur (pont, secret qui apparaît) est hors champ, la caméra va le montrer. */
+  private panToEffect(switchId: string): void {
+    const targets = [
+      ...this.zone.blocks.filter((b) => b.requires === switchId).map((b) => b.center),
+      ...this.zone.secrets.filter((s) => s.requires === switchId).map((s) => s.position),
+    ];
+    const at = targets[0];
+    if (!at) return;
+    const point = new THREE.Vector3(at.x, at.y, at.z);
+    const frustum = new THREE.Frustum().setFromProjectionMatrix(
+      new THREE.Matrix4().multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse),
     );
-    this.camera.lookAt(this.cameraTarget);
-  }
-
-  private moveInput(): MoveInput {
-    // Touches lues par position physique (e.code) : ZQSD en AZERTY = WASD en QWERTY.
-    const k = this.keys;
-    const right = k.has('ArrowRight') || k.has('KeyD');
-    const left = k.has('ArrowLeft') || k.has('KeyA');
-    const up = k.has('ArrowUp') || k.has('KeyW');
-    const down = k.has('ArrowDown') || k.has('KeyS');
-    return { x: (right ? 1 : 0) - (left ? 1 : 0), y: (up ? 1 : 0) - (down ? 1 : 0) };
-  }
-
-  private bindInput(): void {
-    window.addEventListener('keydown', (e) => {
-      if (e.code === 'Tab' || e.code === 'Escape') {
-        e.preventDefault();
-        if (!e.repeat) this.setPaused(!this.paused);
-        return;
-      }
-      if (e.code === 'Space') {
-        e.preventDefault();
-        if (!e.repeat && !this.paused) this.jumpQueued = true;
-      }
-      this.keys.add(e.code);
-    });
-    window.addEventListener('keyup', (e) => this.keys.delete(e.code));
-    window.addEventListener('blur', () => this.keys.clear());
-
-    // Caméra : glisser avec la souris pour tourner autour de la boule.
-    const canvas = this.renderer.domElement;
-    let dragging = false;
-    canvas.addEventListener('pointerdown', (e) => {
-      dragging = true;
-      canvas.setPointerCapture(e.pointerId);
-    });
-    canvas.addEventListener('pointerup', () => (dragging = false));
-    canvas.addEventListener('pointermove', (e) => {
-      if (!dragging || this.paused) return;
-      this.yaw -= e.movementX * CAMERA.mouseSensitivity;
-      this.pitch = THREE.MathUtils.clamp(this.pitch + e.movementY * CAMERA.mouseSensitivity, CAMERA.minPitch, CAMERA.maxPitch);
-    });
+    if (!frustum.containsPoint(point)) this.rig.panTo(point);
   }
 }

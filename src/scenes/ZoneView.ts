@@ -40,7 +40,7 @@ export class ZoneView {
   private readonly gatedBlocks: { requires: string; object: THREE.Object3D }[] = [];
   /** Instances de Monsieur Mèche, avec leur recoin (animées par le Gameplay Programmer). */
   readonly meches: { nook: number; object: THREE.Object3D }[] = [];
-  /** Décors qui peuvent cacher Bouli (pour la transparence de la caméra). */
+  /** Décors et props qui peuvent cacher Bouli (pour la transparence de la caméra). */
   readonly occluders: { object: THREE.Object3D; hideout: boolean }[] = [];
 
   constructor(readonly zone: Zone) {
@@ -81,6 +81,8 @@ export class ZoneView {
       rot(o, p.rotation);
       o.scale.setScalar(p.scale);
       this.root.add(o);
+      // Un meuble peut passer devant Bouli : transparent, sauf s'il est marqué cachette.
+      this.occluders.push({ object: o, hideout: p.hideout });
     }
 
     for (const p of zone.portals) {
