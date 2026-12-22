@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import type { BlockKind, Surface } from '../game/zone';
+import { createDrum } from './jouets';
 import { decor, mesh, toon, withOutline } from './materials';
 import { COCOA, type PaletteKey } from './palette';
 
@@ -123,7 +124,15 @@ export function createSurfaceBlock(surface: Surface, kind: BlockKind, size: Size
   const key = KIND_PALETTE[kind] ?? SURFACE_PALETTE[surface];
   const thin = Math.min(size.x, size.y, size.z) < 0.35;
   let o: THREE.Object3D;
-  if (kind === 'bounce' || thin) o = rounded(size.x, size.y, size.z, key, kind === 'bounce' ? 0.25 : 0.05);
+  if (kind === 'bounce') {
+    // Tout bloc de rebond se dessine en tambour : le rebond se reconnaît au premier coup d'œil.
+    const d = Math.min(size.x, size.z);
+    const drum = createDrum(d, size.y);
+    drum.position.y = -size.y / 2;
+    drum.scale.set(size.x / d, 1, size.z / d);
+    o = new THREE.Group();
+    o.add(drum);
+  } else if (thin) o = rounded(size.x, size.y, size.z, key, 0.05);
   else if (surface === 'paper') o = bookStack(size);
   else if (surface === 'wood') o = planks(size);
   else if (surface === 'cardboard') o = cardboard(size);
