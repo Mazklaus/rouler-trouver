@@ -2,6 +2,7 @@
   "format": 1,
   "id": "etabli",
   "name": "Établi",
+  "draft": true,
   "unlockAt": 32,
   "surface": "wood",
   "killY": -10,

@@ -2,6 +2,7 @@
   "format": 1,
   "id": "malle",
   "name": "Malle de voyage",
+  "draft": true,
   "unlockAt": 3,
   "surface": "fabric",
   "killY": -10,
