@@ -2,6 +2,7 @@ import RAPIER from '@dimforge/rapier3d-compat';
 import * as THREE from 'three';
 import { EventBus } from './game/events';
 import { browserStorage, Progress } from './game/progress';
+import { installAudio } from './audio/install';
 import { GameScene } from './scenes/GameScene';
 import { Hud } from './scenes/Hud';
 import { ZONES } from './zones';
@@ -32,6 +33,8 @@ async function start(): Promise<void> {
   renderer.shadowMap.enabled = true;
   container.append(renderer.domElement);
 
+  // Avant la scène, pour entendre le premier « zone:enter » ; la caméra est lue à chaque image.
+  installAudio(bus, () => scene.camera, progress);
   new Hud(progress, bus);
   const scene = new GameScene(renderer, progress, bus);
   const resize = (): void => {

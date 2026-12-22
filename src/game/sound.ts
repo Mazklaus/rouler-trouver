@@ -4,10 +4,12 @@
  * Référence : /mnt/project-files/son/note-intentions-sonores.md (validée par le Game Director).
  */
 
+import type { Surface, Zone } from './zone';
+
 export type Vec3Like = { x: number; y: number; z: number };
 
 /** Matières de sol du grenier. Chaque bloc de niveau pourra en porter une. */
-export type SurfaceMaterial = 'wood' | 'felt' | 'cardboard' | 'paper' | 'wool' | 'fabric' | 'clay' | 'wicker';
+export type SurfaceMaterial = Surface;
 
 export interface MaterialVoice {
   /** Fréquence du filtre (Hz) à vitesse nulle, puis à vitesse max. */
@@ -35,6 +37,7 @@ export const MATERIALS: Record<SurfaceMaterial, MaterialVoice> = {
   wool: { cutoffMin: 200, cutoffMax: 550, filter: 'lowpass', q: 0.4, gain: 0.4, wobble: 0.15, crackle: 0, body: 0 },
   fabric: { cutoffMin: 300, cutoffMax: 900, filter: 'lowpass', q: 0.6, gain: 0.45, wobble: 0.25, crackle: 0, body: 0 },
   wicker: { cutoffMin: 700, cutoffMax: 2200, filter: 'bandpass', q: 1.2, gain: 0.4, wobble: 0.45, crackle: 6, body: 420 },
+  metal: { cutoffMin: 900, cutoffMax: 3000, filter: 'bandpass', q: 3, gain: 0.3, wobble: 0.3, crackle: 0, body: 760 },
   clay: { cutoffMin: 150, cutoffMax: 450, filter: 'lowpass', q: 1.4, gain: 0.5, wobble: 0.5, crackle: 0, body: 140 },
 };
 
@@ -129,3 +132,46 @@ export const PLANCHER_CHORDS: number[][] = [
   [-7, -3, 0], // si bémol
   [-5, -1, 2], // do
 ];
+
+/** Couches actives d'après le réveil de la zone (0 à 1), comme envoyé par le jeu. */
+export function layersFromWake(wake: number): number {
+  const w = Math.min(Math.max(wake, 0), 1);
+  return Math.min(LAYER_ORDER.length, 1 + Math.floor(w * (LAYER_ORDER.length - 1) + 1e-9));
+}
+
+/** Ce que le son doit savoir de la progression (sous-ensemble de Progress). */
+export interface ProgressView {
+  isFound(secretId: string): boolean;
+  isUnlocked(zoneId: string): boolean;
+  isSwitchOn(id: string): boolean;
+}
+
+/** Secrets qui tintent : pas encore trouvés, et déjà apparus (interrupteur pressé si besoin). */
+export function hintTargets(zone: Zone, progress: ProgressView): { id: string; position: Vec3Like }[] {
+  return zone.secrets
+    .filter((s) => !progress.isFound(s.id) && (!s.requires || progress.isSwitchOn(s.requires)))
+    .map((s) => ({ id: s.id, position: s.position }));
+}
+
+export interface SleeperDef {
+  id: string;
+  position: Vec3Like;
+  kind: 'lamp' | 'furniture';
+}
+
+/**
+ * Dormeurs de la zone : chaque Monsieur Mèche dont le recoin a encore des secrets,
+ * et chaque passage vers une zone encore endormie (le meuble ronfle jusqu'à son réveil).
+ */
+export function sleepersFor(zone: Zone, progress: ProgressView): SleeperDef[] {
+  const lamps: SleeperDef[] = zone.meches
+    .filter((m) => zone.secrets.some((s) => s.nook === m.nook && !progress.isFound(s.id)))
+    .map((m) => ({ id: lampId(m.nook), position: m.position, kind: 'lamp' }));
+  const furniture: SleeperDef[] = zone.portals
+    .filter((p) => !progress.isUnlocked(p.to))
+    .map((p) => ({ id: furnitureId(p.to), position: p.center, kind: 'furniture' }));
+  return [...lamps, ...furniture];
+}
+
+export const lampId = (nook: number): string => `meche-${nook}`;
+export const furnitureId = (zoneId: string): string => `meuble-${zoneId}`;
