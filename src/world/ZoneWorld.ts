@@ -30,8 +30,10 @@ export class ZoneWorld {
   readonly ball: RAPIER.RigidBody;
   private readonly bounceColliders = new Set<number>();
   private readonly surfaces = new Map<number, Surface>();
-  /** Colliders des blocs qui attendent un interrupteur. */
-  private readonly gated = new Map<string, RAPIER.Collider[]>();
+  /** Colliders des blocs liés à un interrupteur (`requires` / `hiddenWhen`). */
+  private readonly gated: { collider: RAPIER.Collider; requires?: string; hiddenWhen?: string }[] = [];
+  /** Interrupteurs activés, vus par le monde physique. */
+  private readonly switchesOn = new Set<string>();
   private wasGrounded = true;
   /** Matière sous la boule au dernier pas (null en l'air). */
   surface: Surface | null = null;
@@ -60,11 +62,11 @@ export class ZoneWorld {
       const collider = this.world.createCollider(desc, body);
       if (b.kind === 'bounce') this.bounceColliders.add(collider.handle);
       this.surfaces.set(collider.handle, b.surface);
-      if (b.requires) {
-        collider.setEnabled(isSwitchOn(b.requires));
-        const list = this.gated.get(b.requires) ?? [];
-        list.push(collider);
-        this.gated.set(b.requires, list);
+      if (b.requires || b.hiddenWhen) {
+        for (const id of [b.requires, b.hiddenWhen]) if (id && isSwitchOn(id)) this.switchesOn.add(id);
+        const g = { collider, ...(b.requires && { requires: b.requires }), ...(b.hiddenWhen && { hiddenWhen: b.hiddenWhen }) };
+        this.gated.push(g);
+        this.applyGate(g);
       }
     }
 
@@ -162,7 +164,13 @@ export class ZoneWorld {
 
   /** Active les blocs qui attendaient cet interrupteur. */
   enableSwitch(id: string): void {
-    for (const c of this.gated.get(id) ?? []) c.setEnabled(true);
+    this.switchesOn.add(id);
+    for (const g of this.gated) if (g.requires === id || g.hiddenWhen === id) this.applyGate(g);
+  }
+
+  private applyGate(g: { collider: RAPIER.Collider; requires?: string; hiddenWhen?: string }): void {
+    const shown = (!g.requires || this.switchesOn.has(g.requires)) && (!g.hiddenWhen || !this.switchesOn.has(g.hiddenWhen));
+    g.collider.setEnabled(shown);
   }
 
   /** Bouli est-il posé au sol (au dernier pas) ? */

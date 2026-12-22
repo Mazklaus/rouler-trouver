@@ -206,7 +206,8 @@ export class CameraRig {
   private blockingOccluders(ball: THREE.Vector3): Set<Occluder> {
     const found = new Set<Occluder>();
     if (this.occluders.size === 0) return found;
-    const meshes = [...this.meshOwner.keys()];
+    // Un objet caché par un interrupteur (hiddenWhen / requires) ne bloque pas la vue.
+    const meshes = [...this.meshOwner].filter(([, o]) => o.root.visible).map(([m]) => m);
     const from = this.camera.position;
     const right = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 0).multiplyScalar(0.3);
     const probes = [ball, ball.clone().add(new THREE.Vector3(0, 0.3, 0)), ball.clone().add(right), ball.clone().sub(right)];
