@@ -1,6 +1,6 @@
 {
   "_doc": "Textes du jeu Rouler-Trouver (fr). Fil des souvenirs de la Bricoleuse. Les noms et étiquettes sont des propositions par emplacement : le Level Designer choisit l'objet, je réajuste le texte. 'indices' (3 niveaux, du plus vague au plus précis) est rempli quand les secrets de la région sont placés. Chaque étiquette se lit seule : l'ordre de découverte est libre.",
-  "version": 5,
+  "version": 8,
   "regions": {
     "plancher": {
       "nom": "Plancher",
@@ -466,7 +466,11 @@
       "recoin": 1,
       "nom": "Le cartable cabossé",
       "etiquette": "Il pesait plus lourd que moi. C'était les cailloux.",
-      "indices": null
+      "indices": [
+        "Près de la trousse, mon cartable cache son dos.",
+        "Le cartable est collé à la paroi. Passe derrière !",
+        "Derrière le cartable, regarde vers le fond du bureau."
+      ]
     },
     {
       "id": "bureau-02",
@@ -474,7 +478,11 @@
       "recoin": 1,
       "nom": "La dictée corrigée",
       "etiquette": "Sept fautes. Mais un très beau dessin dans la marge.",
-      "indices": null
+      "indices": [
+        "Près de la trousse, ma dictée est bien rangée.",
+        "Roule sur la plaque du cahier : la trousse s'ouvrira !",
+        "Sur le cahier, regarde le rabat de la trousse."
+      ]
     },
     {
       "id": "bureau-03",
@@ -482,7 +490,11 @@
       "recoin": 1,
       "nom": "La gomme mâchouillée",
       "etiquette": "Elle efface tout, sauf ce que je voulais garder.",
-      "indices": null
+      "indices": [
+        "Près de la trousse, une gomme fait la sieste.",
+        "La trousse a un dessous. Roule dessous !",
+        "Baisse-toi au ras du sol, face à la trousse."
+      ]
     },
     {
       "id": "bureau-04",
@@ -490,7 +502,11 @@
       "recoin": 1,
       "nom": "Le bonnet d'âne en papier",
       "etiquette": "Je l'ai transformé en fusée. Problème réglé.",
-      "indices": null
+      "indices": [
+        "Près de la trousse, un bonnet est monté très haut.",
+        "La gomme rebondit comme un tambour. Essaie !",
+        "Près de la gomme, lève les yeux vers le pot à crayons."
+      ]
     },
     {
       "id": "bureau-05",
@@ -498,7 +514,11 @@
       "recoin": 1,
       "nom": "La règle qui sert de pont",
       "etiquette": "30 centimètres. Assez pour traverser un tiroir.",
-      "indices": null
+      "indices": [
+        "Près de la trousse, une fente coupe le chemin.",
+        "Touche le bouton : la règle fera un pont !",
+        "Au bord de la fente, regarde de l'autre côté."
+      ]
     },
     {
       "id": "bureau-06",
@@ -506,7 +526,11 @@
       "recoin": 2,
       "nom": "Le bon point",
       "etiquette": "Madame Ortie : « Tes idées sont trop grandes pour la marge. »",
-      "indices": null
+      "indices": [
+        "Dans le tiroir du carnet, un bon point attend.",
+        "Roule sur la plaque au fond du tiroir !",
+        "Suis le fil turquoise qui part de la plaque."
+      ]
     },
     {
       "id": "bureau-07",
@@ -514,7 +538,11 @@
       "recoin": 2,
       "nom": "Le carnet tout neuf",
       "etiquette": "Elle me l'a offert. Pour y mettre les idées trop grandes.",
-      "indices": null
+      "indices": [
+        "Dans le tiroir du carnet, mon carnet tout neuf.",
+        "La couverture est soulevée. Glisse-toi dessous !",
+        "Baisse-toi au ras du sol, face au carnet."
+      ]
     },
     {
       "id": "bureau-08",
@@ -522,7 +550,11 @@
       "recoin": 2,
       "nom": "La première page",
       "etiquette": "Idée n°1 : une maquette où l'on se perd exprès.",
-      "indices": null
+      "indices": [
+        "Dans le tiroir du carnet, une page cache un passage.",
+        "Pousse le levier : la page géante va tourner !",
+        "Près du levier, regarde la grande page."
+      ]
     },
     {
       "id": "bureau-09",
@@ -530,7 +562,11 @@
       "recoin": 2,
       "nom": "La tache d'encre",
       "etiquette": "Ça ressemblait à un nuage. Alors c'est devenu un nuage.",
-      "indices": null
+      "indices": [
+        "Dans le tiroir du carnet, l'encre a coulé.",
+        "Dévale la rampe du tiroir et saute l'encrier !",
+        "Du haut de la rampe, regarde au-delà de l'encrier."
+      ]
     },
     {
       "id": "bureau-10",
@@ -538,7 +574,11 @@
       "recoin": 2,
       "nom": "Le compas à deux pattes",
       "etiquette": "Il dessine des cercles parfaits. Moi, des presque-ronds.",
-      "indices": null
+      "indices": [
+        "Dans le tiroir du carnet, le compas se replie.",
+        "Saute de la gomme pour toucher le bouton en haut !",
+        "Près de la gomme, lève les yeux vers le bouton."
+      ]
     },
     {
       "id": "bureau-11",
@@ -546,7 +586,11 @@
       "recoin": 3,
       "nom": "Le bulletin du collège",
       "etiquette": "« Rêveuse. » Ils l'ont écrit comme si c'était un défaut.",
-      "indices": null
+      "indices": [
+        "Dans le tiroir du collège, le classeur est fermé.",
+        "Deux plaques, dans l'ordre : la première allume l'autre.",
+        "Après la première plaque, cherche celle qui brille."
+      ]
     },
     {
       "id": "bureau-12",
@@ -554,7 +598,11 @@
       "recoin": 3,
       "nom": "L'emploi du temps",
       "etiquette": "Plus de mercredis. Plus beaucoup de grenier.",
-      "indices": null
+      "indices": [
+        "Dans le tiroir du collège, le classeur cache son dos.",
+        "Fais le tour du classeur et tourne la caméra !",
+        "Côté fond du tiroir, regarde derrière le classeur."
+      ]
     },
     {
       "id": "bureau-13",
@@ -562,7 +610,11 @@
       "recoin": 3,
       "nom": "Le mot du lundi",
       "etiquette": "Je monterai samedi. Promis. (Samedi suivant, alors.)",
-      "indices": null
+      "indices": [
+        "Dans le tiroir du collège, la boîte aux lettres attend.",
+        "Dévale la rampe et pousse le levier bien lancé !",
+        "Du haut de la rampe, regarde le levier en bas."
+      ]
     },
     {
       "id": "bureau-14",
@@ -570,7 +622,11 @@
       "recoin": 3,
       "nom": "Le crayon tout court",
       "etiquette": "Il a tout dessiné. Il ne reste que le bout qui sourit.",
-      "indices": null
+      "indices": [
+        "Dans le tiroir du collège, un crayon tout court.",
+        "Deux tambours à la suite, jusqu'au-dessus de la lampe !",
+        "Au pied de la lampe, lève les yeux tout en haut."
+      ]
     },
     {
       "id": "bureau-15",
@@ -578,7 +634,11 @@
       "recoin": 3,
       "nom": "La page « Plus tard »",
       "etiquette": "Plus tard, je construirai des vraies choses. Et je reviendrai.",
-      "indices": null
+      "indices": [
+        "Dans le tiroir du collège, la dernière page attend.",
+        "Après les trois plaques, touche le bouton de l'agenda !",
+        "Une fois les plaques faites, lève les yeux vers l'agenda."
+      ]
     },
     {
       "id": "etabli-01",
@@ -586,7 +646,11 @@
       "recoin": 1,
       "nom": "Le tablier trop grand",
       "etiquette": "C'était celui de Mamie Rose. Il me va presque.",
-      "indices": null
+      "indices": [
+        "À l'atelier, mon tablier pend encore.",
+        "Le tablier suspendu a un dessous. Roule dessous !",
+        "Côté fond de l'établi, baisse-toi sous le tablier."
+      ]
     },
     {
       "id": "etabli-02",
@@ -594,7 +658,11 @@
       "recoin": 1,
       "nom": "La boîte à vis triées",
       "etiquette": "Par taille, par couleur, et par humeur.",
-      "indices": null
+      "indices": [
+        "À l'atelier, mes vis sont bien triées.",
+        "Plaque d'abord, puis rebondis sur le couvercle !",
+        "Une fois le couvercle ouvert, regarde le tiroir à vis."
+      ]
     },
     {
       "id": "etabli-03",
@@ -602,7 +670,11 @@
       "recoin": 1,
       "nom": "Le marteau en mousse",
       "etiquette": "Pour taper fort sans rien casser. Invention n°12.",
-      "indices": null
+      "indices": [
+        "À l'atelier, un marteau ne demande qu'à tomber.",
+        "Dévale la pente et saute sur le bouton !",
+        "Du haut de la pente, regarde le bouton au bout."
+      ]
     },
     {
       "id": "etabli-04",
@@ -610,7 +682,11 @@
       "recoin": 1,
       "nom": "Le pot de colle sèche",
       "etiquette": "Elle a tout collé. Même mes doigts, deux fois.",
-      "indices": null
+      "indices": [
+        "À l'atelier, mon pot de colle est coincé.",
+        "Pousse le levier : la planche va pencher !",
+        "Près du levier, regarde la planche basculante."
+      ]
     },
     {
       "id": "etabli-05",
@@ -618,7 +694,11 @@
       "recoin": 1,
       "nom": "Monsieur Mèche, jeune",
       "etiquette": "Ma lampe pour construire la nuit. Il ronfle déjà.",
-      "indices": null
+      "indices": [
+        "À l'atelier, une vieille lampe attend qu'on l'allume.",
+        "Rebondis sur la boîte, puis touche le bouton en haut !",
+        "Sur la boîte, lève les yeux vers le bouton."
+      ]
     },
     {
       "id": "etabli-06",
@@ -626,7 +706,11 @@
       "recoin": 2,
       "nom": "La fusée qui n'a jamais volé",
       "etiquette": "Ma première fusée. Elle n'a jamais volé. Elle a bien essayé.",
-      "indices": null
+      "indices": [
+        "Parmi les inventions, ma fusée attend son envol.",
+        "Pousse le levier lancé, puis dévale la rampe et saute !",
+        "Une fois la rampe dressée, regarde la fusée en face."
+      ]
     },
     {
       "id": "etabli-07",
@@ -634,7 +718,11 @@
       "recoin": 2,
       "nom": "La machine à nouer les lacets",
       "etiquette": "Elle fait des nœuds. Surtout là où il ne faut pas.",
-      "indices": null
+      "indices": [
+        "Parmi les inventions, une machine fait des nœuds.",
+        "Laisse la pente te porter jusqu'au tambour !",
+        "Du haut de la pente, regarde le tambour en bas."
+      ]
     },
     {
       "id": "etabli-08",
@@ -642,7 +730,11 @@
       "recoin": 2,
       "nom": "Le parapluie à l'envers",
       "etiquette": "Pour attraper la pluie. Ça marche trop bien.",
-      "indices": null
+      "indices": [
+        "Parmi les inventions, un parapluie à l'envers.",
+        "Le parapluie retourné rebondit. Essaie !",
+        "Près du parapluie, lève les yeux vers le plateau."
+      ]
     },
     {
       "id": "etabli-09",
@@ -650,7 +742,11 @@
       "recoin": 2,
       "nom": "Le réveil qui chante faux",
       "etiquette": "Il me réveille en riant. Mission accomplie.",
-      "indices": null
+      "indices": [
+        "Parmi les inventions, un réveil chante faux.",
+        "Deux boutons, dans le bon ordre. Rien n'est perdu !",
+        "Près du réveil, regarde les deux boutons."
+      ]
     },
     {
       "id": "etabli-10",
@@ -658,7 +754,11 @@
       "recoin": 2,
       "nom": "La roue carrée",
       "etiquette": "Une roue qui ne roule pas. Bouli, ne regarde pas.",
-      "indices": null
+      "indices": [
+        "Parmi les inventions, une roue qui ne roule pas.",
+        "Monte sur la roue carrée, dévale et saute le vide !",
+        "Sur la roue carrée, regarde de l'autre côté du vide."
+      ]
     },
     {
       "id": "etabli-11",
@@ -666,7 +766,11 @@
       "recoin": 3,
       "nom": "Le plan de la maquette",
       "etiquette": "Tout est là. Il manquait juste quelqu'un pour rouler dedans.",
-      "indices": null
+      "indices": [
+        "Près de la maquette, mon plan est en haut de l'étau.",
+        "Plaque, puis pont, puis rebond : dans cet ordre !",
+        "Une fois le pont ouvert, lève les yeux vers l'étau."
+      ]
     },
     {
       "id": "etabli-12",
@@ -674,7 +778,11 @@
       "recoin": 3,
       "nom": "La lettre d'école",
       "etiquette": "Acceptée ! Je pars apprendre à construire en vrai.",
-      "indices": null
+      "indices": [
+        "Près de la maquette, une lettre sous les outils.",
+        "La boîte à outils a un dessous. Tourne la caméra !",
+        "Baisse-toi et fais le tour de la boîte à outils."
+      ]
     },
     {
       "id": "etabli-13",
@@ -682,7 +790,11 @@
       "recoin": 3,
       "nom": "La pelote laissée là",
       "etiquette": "Je laisse la laine ici. Elle saura quoi faire.",
-      "indices": null
+      "indices": [
+        "Près de la maquette, ma pelote attend là-haut.",
+        "Dévale la pente lancé dans le levier, puis rebondis !",
+        "Une fois le tambour sorti, lève les yeux."
+      ]
     },
     {
       "id": "etabli-14",
@@ -690,7 +802,11 @@
       "recoin": 3,
       "nom": "La photo d'aujourd'hui",
       "etiquette": "Une grande avec un tablier. Et une petite qui lui ressemble.",
-      "indices": null
+      "indices": [
+        "Près de la maquette, une photo cache son dos.",
+        "Le cadre est contre la paroi. Passe derrière !",
+        "Derrière le cadre, regarde vers la paroi."
+      ]
     },
     {
       "id": "etabli-15",
@@ -698,8 +814,25 @@
       "recoin": 3,
       "nom": "Le dernier mot",
       "etiquette": "Pour toi, qui as tout retrouvé. Merci d'avoir réveillé le grenier.",
-      "indices": null
+      "indices": [
+        "Près de la maquette, mon dernier mot t'attend.",
+        "Rebond, bouton, puis descente et saut vers la maquette !",
+        "Du haut de la descente, regarde la petite maquette."
+      ]
     }
   ],
-  "fin": null
+  "fin": {
+    "_doc": "Fin douce : trappe au seuil de 45 secrets, sans dialogue. 'sequence' = déroulé pour programmation, DA et son ; les textes affichés sont 'etiquette_trappe', 'page_fin', 'apres_fin' et 'page_complete'.",
+    "etiquette_trappe": "Ne pas ouvrir avant que le grenier se réveille. — L.",
+    "sequence": [
+      "Au 45e secret, Monsieur Mèche se réveille d'un coup et éclaire la trappe (Miel).",
+      "Un filet de lumière chaude passe par la fente ; on entend des pas qui montent un escalier, en bas.",
+      "La trappe s'entrouvre de quelques centimètres. Rien d'autre ne s'ouvre ni n'entre.",
+      "Courte séquence de quelques secondes, sans texte : Bouli roule jusqu'au bord de la lumière et tourne sur lui-même.",
+      "Le joueur reprend la main au bord de la trappe et peut continuer à explorer. 'page_fin' s'ajoute au carnet, sans l'ouvrir d'elle-même."
+    ],
+    "page_fin": "Tu as réveillé mon grenier. Quelqu'un monte, je crois. — L.",
+    "apres_fin": "Il reste des secrets. Le grenier t'attend, rien ne presse.",
+    "page_complete": "Tout est retrouvé. Maintenant, à toi de construire. — L."
+  }
 }
