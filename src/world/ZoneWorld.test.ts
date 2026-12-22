@@ -77,13 +77,13 @@ describe('Plancher (Rapier)', () => {
     expect(r.world.velocity.x).toBeGreaterThan(3);
   });
 
-  it('S1 : le panneau derrière le rouleau de ficelle', () => {
-    const r = play(route([[3, 1], [3, 3.6], [1.5, 3.6]]), 6);
+  it('S1 : le panneau derrière le rouleau de ficelle (côté nord, caché par la ficelle)', () => {
+    const r = play(route([[1.5, 1.6]]), 6);
     expect(r.found).toContain('plancher-01');
   });
 
   it('S2 : le ticket au dos de la pile de livres', () => {
-    const r = play(route([[-3.5, 0.4], [-5, 0.4]]), 8);
+    const r = play(route([[-3.5, 0.6], [-5, 0.6]]), 8);
     expect(r.found).toContain('plancher-02');
   });
 
