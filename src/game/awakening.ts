@@ -7,69 +7,62 @@ export const AWAKENING = {
   regionDuration: 3,
 } as const;
 
-/** Une vague de couleur qui part d'un point. */
-interface Wave {
-  origin: { x: number; z: number };
-  /** Cran atteint quand la vague est passée, de 0 à 1. */
-  from: number;
-  to: number;
-  start: number;
+/**
+ * Niveau de réveil affiché d'un recoin, de 0 (palette endormie) à 1 (palette chaude).
+ * Chaque secret ajoute un cran (1/n) ; la couleur y monte en douceur en AWAKENING.secretDuration.
+ */
+export class NookAwakening {
+  private from = 0;
+  private to = 0;
+  private start = -Infinity;
+
+  /** @param secretsInNook nombre de secrets du recoin (5, ou 3 au Plancher) */
+  constructor(private readonly secretsInNook: number) {}
+
+  /** Niveau final, une fois la transition terminée. */
+  get target(): number {
+    return this.to;
+  }
+
+  /** Fixe le niveau sans animation (entrée dans la zone, sauvegarde). */
+  setFound(count: number): void {
+    this.from = this.to = this.levelFor(count);
+    this.start = -Infinity;
+  }
+
+  /** Un secret du recoin vient d'être trouvé : `count` secrets trouvés au temps `now` (s). */
+  found(count: number, now: number): void {
+    this.from = this.value(now);
+    this.to = this.levelFor(count);
+    this.start = now;
+  }
+
+  value(now: number): number {
+    const x = Math.min(1, Math.max(0, (now - this.start) / AWAKENING.secretDuration));
+    return this.from + (this.to - this.from) * x * x * (3 - 2 * x);
+  }
+
+  private levelFor(count: number): number {
+    return this.secretsInNook > 0 ? Math.min(1, count / this.secretsInNook) : 1;
+  }
 }
 
 /**
- * Niveau de réveil d'un recoin, de 0 (palette endormie) à 1 (palette chaude).
- * Chaque secret ajoute un cran (1/n), qui s'étend depuis le secret jusqu'au bord du recoin en 2 s.
+ * Recoin auquel appartient un objet de rayon `boundRadius` centré en `center` :
+ * le plus proche qui le contient en entier. Un objet trop grand ou hors de tout recoin
+ * (sol, murs, liaisons) renvoie null : il ne se réveille qu'avec la région complète.
  */
-export class NookAwakening {
-  private waves: Wave[] = [];
-  private level = 0;
-
-  /**
-   * @param secretsInNook nombre de secrets du recoin (5, ou 3 au Plancher)
-   * @param radius rayon du recoin (m) : la vague le parcourt en AWAKENING.secretDuration
-   */
-  constructor(
-    private readonly secretsInNook: number,
-    private readonly radius: number,
-  ) {}
-
-  /** Niveau final, une fois toutes les vagues passées. */
-  get target(): number {
-    return this.level;
-  }
-
-  /** Un secret du recoin vient d'être trouvé, à `origin`, au temps `now` (s). */
-  secretFound(origin: { x: number; z: number }, now: number): void {
-    const from = this.level;
-    this.level = Math.min(1, this.level + 1 / this.secretsInNook);
-    this.waves.push({ origin, from, to: this.level, start: now });
-  }
-
-  /** Restaure un état sauvegardé, sans animation. */
-  setFound(count: number): void {
-    this.level = Math.min(1, count / this.secretsInNook);
-    this.waves = [];
-  }
-
-  /** Niveau de réveil d'un point du recoin au temps `now`. */
-  levelAt(p: { x: number; z: number }, now: number): number {
-    let value = this.waves.length ? this.waves[0]!.from : this.level;
-    for (const w of this.waves) {
-      const front = ((now - w.start) / AWAKENING.secretDuration) * this.radius;
-      const d = Math.hypot(p.x - w.origin.x, p.z - w.origin.z);
-      // Bord adouci de 1 m pour que la couleur coule au lieu de sauter.
-      const k = Math.min(1, Math.max(0, (front - d) / 1 + 0.5));
-      value = w.from + (w.to - w.from) * k;
-      if (k < 1) break;
+export function nookOf(center: { x: number; z: number }, boundRadius: number, nooks: readonly { id: number; center: { x: number; z: number }; radius: number }[]): number | null {
+  let best: number | null = null;
+  let bestD = Infinity;
+  for (const n of nooks) {
+    const d = Math.hypot(center.x - n.center.x, center.z - n.center.z);
+    if (d + boundRadius <= n.radius && d < bestD) {
+      bestD = d;
+      best = n.id;
     }
-    return value;
   }
-
-  /** Oublie les vagues terminées. */
-  prune(now: number): void {
-    const done = (w: Wave): boolean => now - w.start > AWAKENING.secretDuration * 2;
-    while (this.waves.length && done(this.waves[0]!)) this.waves.shift();
-  }
+  return best;
 }
 
 /** Réveil général d'une région complète (sol, murs, liaisons entre recoins), de 0 à 1. */

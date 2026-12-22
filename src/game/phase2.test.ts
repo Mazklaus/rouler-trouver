@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mixColor, NookAwakening, regionWake } from './awakening';
+import { mixColor, NookAwakening, nookOf, regionWake } from './awakening';
 import { beamAngle, blinkClick, blinkLit, MECHE, mecheMood } from './meche';
 import { activates, SwitchBoard, type SwitchDef } from './switches';
 
@@ -33,18 +33,29 @@ describe('Monsieur Mèche', () => {
 });
 
 describe('Réveil des couleurs', () => {
-  it('chaque secret ajoute un cran, qui part du secret et couvre le recoin en 2 s', () => {
-    const a = new NookAwakening(5, 6);
-    a.secretFound({ x: 0, z: 0 }, 0);
-    expect(a.target).toBeCloseTo(0.2);
-    expect(a.levelAt({ x: 0, z: 0 }, 0.3)).toBeCloseTo(0.2);
-    expect(a.levelAt({ x: 6, z: 0 }, 0.3)).toBeCloseTo(0);
-    expect(a.levelAt({ x: 6, z: 0 }, 2.5)).toBeCloseTo(0.2);
+  it('chaque secret ajoute un cran, atteint en 2 s', () => {
+    const a = new NookAwakening(5);
+    a.found(1, 10);
+    expect(a.value(10)).toBeCloseTo(0);
+    expect(a.value(11)).toBeCloseTo(0.1);
+    expect(a.value(12)).toBeCloseTo(0.2);
+    a.found(2, 12.5);
+    expect(a.value(14.5)).toBeCloseTo(0.4);
   });
   it('un recoin du Plancher (3 secrets) est pleinement réveillé au 3e', () => {
-    const a = new NookAwakening(3, 6);
+    const a = new NookAwakening(3);
     a.setFound(3);
-    expect(a.levelAt({ x: 1, z: 1 }, 0)).toBe(1);
+    expect(a.value(0)).toBe(1);
+  });
+  it('rattache un objet au recoin qui le contient, sinon aux liaisons', () => {
+    const nooks = [
+      { id: 1, center: { x: 0, z: 0 }, radius: 8 },
+      { id: 2, center: { x: 0, z: -12 }, radius: 6 },
+    ];
+    expect(nookOf({ x: 2, z: 1 }, 1, nooks)).toBe(1);
+    expect(nookOf({ x: 0, z: -11 }, 1, nooks)).toBe(2);
+    expect(nookOf({ x: 0, z: 0 }, 20, nooks)).toBeNull(); // le sol entier
+    expect(nookOf({ x: 30, z: 0 }, 1, nooks)).toBeNull();
   });
   it('réveil général de la région en 3 s', () => {
     expect(regionWake(0)).toBe(0);

@@ -22,6 +22,10 @@ export interface GameEvents {
   /** À chaque image : vitesse (m/s) et matière sous la boule (null en l'air). */
   'ball:roll': { speed: number; surface: Surface | null; position: Vec3 };
   'notebook:toggle': { open: boolean };
+  /** Déclic de Monsieur Mèche (après ses deux clignements turquoise, toutes les 8 s). */
+  'meche:click': { position: Vec3 };
+  /** Le joueur change de périphérique ; `moveKeys` = lettres de déplacement du clavier (« ZQSD », « WASD »…). */
+  'input:device': { device: 'keyboard' | 'gamepad'; moveKeys: string };
   /** Seuil de la fin douce atteint (la trappe s'entrouvre). */
   ending: { totalFound: number };
 }

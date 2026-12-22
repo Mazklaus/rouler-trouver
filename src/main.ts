@@ -32,8 +32,9 @@ async function start(): Promise<void> {
   renderer.shadowMap.enabled = true;
   container.append(renderer.domElement);
 
-  new Hud(progress, bus);
+  const hud = new Hud(progress, bus);
   const scene = new GameScene(renderer, progress, bus);
+  hud.addNotebookSection(scene.cameraSettingsPanel.element);
   const resize = (): void => {
     const { clientWidth: w, clientHeight: h } = container;
     renderer.setSize(w, h);

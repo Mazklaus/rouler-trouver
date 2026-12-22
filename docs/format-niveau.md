@@ -78,7 +78,7 @@ Options communes : `kind` (`ground` par défaut, ou `bounce` = rebond), `surface
 { "center": [80, 1, -0.5], "size": [3, 2, 3], "model": "buisson" }
 ```
 
-Bouli passe au travers. Par défaut c'est une cachette (`hideout: true`) : un indice turquoise est posé dessus et la caméra la rend transparente si elle cache Bouli. `hideout: false` pour un décor traversable qui ne cache rien.
+Bouli passe au travers. Par défaut c'est une cachette (`hideout: true`) : un indice turquoise est posé dessus, et elle **reste opaque** quand elle cache Bouli (la silhouette de Bouli s'affiche à travers), pour ne pas révéler le secret. `hideout: false` pour un décor traversable qui ne cache rien.
 
 ## `props` : objets purement visuels
 
@@ -86,7 +86,7 @@ Bouli passe au travers. Par défaut c'est une cachette (`hideout: true`) : un in
 { "model": "tabouret", "position": [4, 0, -3], "rotation": [0, 0.3, 0], "scale": 1 }
 ```
 
-`model` est une clé de `src/art/models.ts`. Origine au centre, bas à y = 0. Pas de collision : ajouter un `block` (souvent `visible: false`) si le joueur doit pouvoir s'y cogner. Une clé inconnue s'affiche en cube gris avec un avertissement dans la console.
+`model` est une clé de `src/art/models.ts`. Origine au centre, bas à y = 0. Un prop qui passe devant Bouli devient transparent ; s'il cache un secret, mettre `"hideout": true` : il reste alors opaque et la silhouette de Bouli s'affiche à travers (règle du Game Director). Pas de collision : ajouter un `block` (souvent `visible: false`) si le joueur doit pouvoir s'y cogner. Une clé inconnue s'affiche en cube gris avec un avertissement dans la console.
 
 ## `portals` : passages entre zones
 

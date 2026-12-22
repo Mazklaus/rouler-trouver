@@ -20,11 +20,19 @@ export const RIG = {
   panDuration: 1.5,
 } as const;
 
-interface Occluder {
+interface FadedMesh {
   mesh: THREE.Mesh;
+  /** Matières d'origine (souvent partagées et recolorées par le réveil). */
+  originals: THREE.Material[];
+  /** Copies transparentes, créées seulement pendant le fondu. */
+  copies: THREE.Material[] | null;
+}
+
+interface Occluder {
+  root: THREE.Object3D;
   /** Une cachette ne devient jamais transparente : elle révélerait le secret. */
   hideout: boolean;
-  materials: THREE.Material[];
+  meshes: FadedMesh[];
   opacity: number;
 }
 
@@ -42,6 +50,8 @@ export class CameraRig {
   private orbit: Orbit = { yaw: 0, pitch: RIG.startPitch, distance: RIG.startDistance };
   private readonly target = new THREE.Vector3();
   private readonly occluders = new Map<THREE.Object3D, Occluder>();
+  /** Mesh touché par un rayon → décor auquel il appartient. */
+  private readonly meshOwner = new Map<THREE.Object3D, Occluder>();
   private readonly raycaster = new THREE.Raycaster();
   private readonly silhouette: THREE.Mesh;
   private pan: Pan | null = null;
@@ -84,25 +94,27 @@ export class CameraRig {
   }
 
   /**
-   * Déclare un décor susceptible de passer devant Bouli.
-   * Ses matériaux sont clonés pour pouvoir le rendre transparent sans toucher aux autres objets.
+   * Déclare un décor (mesh ou groupe) susceptible de passer devant Bouli.
+   * Ses matières ne sont copiées que pendant le fondu, puis rendues : le décor continue
+   * de suivre le réveil des couleurs, qui recolore les matières partagées.
    */
-  addOccluder(mesh: THREE.Mesh, hideout = false): void {
-    const list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-    const materials = list.map((m) => {
-      const c = m.clone();
-      c.transparent = true;
-      return c;
+  addOccluder(root: THREE.Object3D, hideout = false): void {
+    const o: Occluder = { root, hideout, meshes: [], opacity: 1 };
+    root.traverse((child) => {
+      // Les contours (coque inversée) ne bloquent pas la vue et restent opaques.
+      if (!(child instanceof THREE.Mesh) || child.name === 'outline') return;
+      const originals = Array.isArray(child.material) ? [...child.material] : [child.material];
+      o.meshes.push({ mesh: child, originals, copies: null });
+      this.meshOwner.set(child, o);
     });
-    mesh.material = Array.isArray(mesh.material) ? materials : materials[0]!;
-    this.occluders.set(mesh, { mesh, hideout, materials, opacity: 1 });
+    this.occluders.set(root, o);
   }
 
-  removeOccluder(mesh: THREE.Mesh): void {
-    const o = this.occluders.get(mesh);
-    if (!o) return;
-    for (const m of o.materials) m.dispose();
-    this.occluders.delete(mesh);
+  /** Oublie tous les décors (changement de zone) en leur rendant leurs matières d'origine. */
+  clearOccluders(): void {
+    for (const o of this.occluders.values()) this.setOpacity(o, 1);
+    this.occluders.clear();
+    this.meshOwner.clear();
   }
 
   /** Regarde brièvement un point (effet d'un déclencheur), puis revient. Bouger la caméra l'interrompt. */
@@ -152,23 +164,49 @@ export class CameraRig {
       const inFront = blocking.has(o);
       if (inFront && o.hideout) this.hiddenBehindHideout = true;
       const goal = inFront && !o.hideout ? RIG.fadedOpacity : 1;
-      o.opacity += (goal - o.opacity) * k;
-      if (Math.abs(goal - o.opacity) < 0.01) o.opacity = goal;
-      for (const m of o.materials) {
-        m.opacity = o.opacity;
-        // Un objet opaque garde l'écriture de profondeur pour un tri correct.
-        m.depthWrite = o.opacity > 0.99;
-      }
+      let opacity = o.opacity + (goal - o.opacity) * k;
+      if (Math.abs(goal - opacity) < 0.01) opacity = goal;
+      this.setOpacity(o, opacity);
     }
     this.silhouette.visible = this.hiddenBehindHideout;
     this.silhouette.position.copy(ball);
+  }
+
+  private setOpacity(o: Occluder, opacity: number): void {
+    o.opacity = opacity;
+    for (const f of o.meshes) {
+      if (opacity >= 1) {
+        if (f.copies) {
+          f.mesh.material = Array.isArray(f.mesh.material) ? f.originals : f.originals[0]!;
+          for (const c of f.copies) c.dispose();
+          f.copies = null;
+        }
+        continue;
+      }
+      if (!f.copies) {
+        f.copies = f.originals.map((m) => {
+          const c = m.clone();
+          c.transparent = true;
+          c.depthWrite = false;
+          return c;
+        });
+        f.mesh.material = Array.isArray(f.mesh.material) ? f.copies : f.copies[0]!;
+      }
+      f.copies.forEach((c, i) => {
+        c.opacity = opacity;
+        // Le réveil peut recolorer l'original pendant le fondu.
+        const src = f.originals[i] as THREE.Material & { color?: THREE.Color };
+        const dst = c as THREE.Material & { color?: THREE.Color };
+        if (src.color && dst.color) dst.color.copy(src.color);
+      });
+    }
   }
 
   /** Décors traversés par les rayons caméra → Bouli (centre, haut et côtés, pour ne pas rater un bord). */
   private blockingOccluders(ball: THREE.Vector3): Set<Occluder> {
     const found = new Set<Occluder>();
     if (this.occluders.size === 0) return found;
-    const meshes = [...this.occluders.keys()];
+    const meshes = [...this.meshOwner.keys()];
     const from = this.camera.position;
     const right = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 0).multiplyScalar(0.3);
     const probes = [ball, ball.clone().add(new THREE.Vector3(0, 0.3, 0)), ball.clone().add(right), ball.clone().sub(right)];
@@ -178,7 +216,7 @@ export class CameraRig {
       this.raycaster.set(from, dir.normalize());
       this.raycaster.far = dist - 0.05;
       for (const hit of this.raycaster.intersectObjects(meshes, false)) {
-        const o = this.occluders.get(hit.object);
+        const o = this.meshOwner.get(hit.object);
         if (o) found.add(o);
       }
     }
