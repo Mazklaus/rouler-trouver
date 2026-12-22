@@ -53,12 +53,12 @@ function hinge(x: number, y: number, z: number, ...children: THREE.Object3D[]): 
  */
 export function createWorkbenchInterior(width = 32, depth = 44, height = 5): THREE.Group {
   const g = group('etabli-interieur');
-  // Plateau : planches le long de Z, une sur quatre miel (sol calme).
+  // Plateau : planches le long de Z, une sur cinq miel (sol calme).
   const plank = 2;
   const n = Math.round(width / plank);
   for (let i = 0; i < n; i++) {
     const x = -width / 2 + plank * (i + 0.5);
-    g.add(at(block(plank - 0.06, 0.3, depth, i % 4 === 1 ? 'honey' : 'cream', { r: 0.05 }), x, -0.3, 0));
+    g.add(at(block(plank - 0.06, 0.3, depth, i % 5 === 2 ? 'honey' : 'cream', { r: 0.05 }), x, -0.3, 0));
   }
   // Quelques taches et marques de travail : cercles de pot, trait de crayon.
   for (const [x, z, r] of [[-8, -10, 1.2], [9, 6, 0.9], [-3, 14, 0.7]] as const) {
