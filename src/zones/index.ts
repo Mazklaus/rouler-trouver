@@ -8,9 +8,8 @@ import etabli from './etabli.json';
 import jouets from './jouets.json';
 import malle from './malle.json';
 import plancher from './plancher.json';
-import trappe from './trappe.json';
 
-const FILES: Record<string, unknown> = { plancher, malle, jouets, bureau, etabli, trappe };
+const FILES: Record<string, unknown> = { plancher, malle, jouets, bureau, etabli };
 
 /** Toutes les zones, validées au chargement (une erreur de format bloque le build par les tests). */
 export const ZONES: readonly Zone[] = Object.entries(FILES).map(([file, raw]) => parseZone(raw, `src/zones/${file}.json`));

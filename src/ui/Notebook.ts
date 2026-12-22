@@ -9,12 +9,15 @@ import { loadSettings, saveSettings, SENSITIVITY_STEPS, type CameraSettings } fr
 import type { EventBus } from '../game/events';
 import type { Progress } from '../game/progress';
 import type { Zone } from '../game/zone';
-import { secretText, zoneName, zoneTheme } from '../text/texts';
+import { ENDING_AT } from '../zones';
+import { endingTexts, secretText, zoneName, zoneTheme } from '../text/texts';
 import type { HintBook } from './hintBook';
 import { button, el } from './style';
 import type { UiInput } from './UiInput';
 
 const SETTINGS = '__reglages';
+/** Page ajoutée par la fin douce (sans ouvrir le carnet). */
+const ENDING_PAGE = '__fin';
 
 export class Notebook {
   readonly root = el('div', 'nb');
@@ -82,6 +85,7 @@ export class Notebook {
     const focused = focusKey ?? (document.activeElement as HTMLElement | null)?.dataset.key;
     this.renderTabs();
     if (this.tab === SETTINGS) this.renderSettings();
+    else if (this.tab === ENDING_PAGE) this.renderEnding();
     else this.renderRegion(this.progress.zoneById(this.tab)!);
     this.renderFoot();
     if (this.open) this.input.focus(focused);
@@ -97,6 +101,9 @@ export class Notebook {
       else n.append('endormie');
       t.append(el('span', '', zoneName(z.id, z.name)), n);
       this.tabs.append(t);
+    }
+    if (this.progress.totalFound >= ENDING_AT) {
+      this.tabs.append(button(`tab${this.tab === ENDING_PAGE ? ' on' : ''}`, 'La trappe', () => this.select(ENDING_PAGE), `tab:${ENDING_PAGE}`));
     }
     this.tabs.append(button(`tab${this.tab === SETTINGS ? ' on' : ''}`, '⚙ Réglages', () => this.select(SETTINGS), `tab:${SETTINGS}`));
   }
@@ -138,6 +145,15 @@ export class Notebook {
       p.append(row);
     }
     if (this.selected) p.append(this.detail(this.selected));
+  }
+
+  /** Page de la fin douce : le mot de la Bricoleuse, puis ce qui reste à trouver (ou que tout est retrouvé). */
+  private renderEnding(): void {
+    const t = endingTexts();
+    const all = this.regions().reduce((n, z) => n + z.secrets.length, 0);
+    const p = this.page;
+    p.replaceChildren(el('h3', '', 'La trappe'), el('p', 'label', t.page));
+    p.append(el('p', 'theme', this.progress.totalFound >= all ? t.complete : t.after));
   }
 
   private pick(id: string): void {

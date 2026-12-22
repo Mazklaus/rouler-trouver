@@ -32,8 +32,8 @@ export function installAudio(bus: EventBus, camera: () => Camera, progress: Prog
 
   bus.on('zone:enter', ({ zone: z, wake }) => {
     zone = z;
-    // Après la fin douce, la Trappe joue la berceuse de la fin.
-    const theme = ended && z.id === 'trappe' ? THEMES.fin : themeFor(z.music);
+    // Après la fin douce, le Plancher (où se trouve la trappe) joue la berceuse de la fin.
+    const theme = ended && z.trapdoor ? THEMES.fin : themeFor(z.music);
     audio.setZone(theme, 0, z.secrets.length);
     // Une zone sans secret (la Trappe) est d'emblée entièrement éveillée.
     audio.setWake(z.secrets.length === 0 ? 1 : wake);

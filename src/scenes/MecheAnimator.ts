@@ -34,6 +34,8 @@ export interface MecheTick {
 
 export class MecheAnimator {
   private readonly list: Tracked[];
+  /** Fin douce : la lampe la plus proche de ce point l'éclaire en Miel, quoi qu'il arrive. */
+  private spot: { target: THREE.Vector3; index: number } | null = null;
 
   /** @param onClick appelé pour chaque déclic (le son s'y abonne via le bus). */
   constructor(
@@ -43,8 +45,24 @@ export class MecheAnimator {
     this.list = meches.map((m) => ({ ...m, pivot: wrapBeam(m.object), baseY: m.object.position.y, mood: 'asleep', since: 0 }));
   }
 
+  /** Braque la lampe la plus proche sur `target` (null : rend les lampes à leur humeur). */
+  spotlight(target: Vec3 | null): void {
+    if (!target || this.list.length === 0) {
+      this.spot = null;
+      return;
+    }
+    const d = (m: Tracked) => m.object.position.distanceToSquared(new THREE.Vector3(target.x, target.y, target.z));
+    let index = 0;
+    this.list.forEach((m, i) => d(m) < d(this.list[index]!) && (index = i));
+    this.spot = { target: new THREE.Vector3(target.x, target.y, target.z), index };
+  }
+
   update({ ball, remaining, time }: MecheTick, dt: number): void {
-    for (const m of this.list) {
+    for (const [i, m] of this.list.entries()) {
+      if (this.spot?.index === i) {
+        this.aim(m, this.spot.target);
+        continue;
+      }
       const p = m.object.position;
       const distance = Math.hypot(ball.x - p.x, ball.y - p.y, ball.z - p.z);
       const mood = mecheMood(distance, remaining(m.nook));
@@ -78,6 +96,20 @@ export class MecheAnimator {
         if (distance < MECHE.wakeRadius) m.object.position.y = m.baseY + Math.abs(Math.sin(time * 6)) * 0.12;
       }
     }
+  }
+
+  private aim(m: Tracked, target: THREE.Vector3): void {
+    const lens = m.object.userData.lens as THREE.MeshBasicMaterial | undefined;
+    const beam = m.object.userData.beam as THREE.MeshBasicMaterial | undefined;
+    m.object.position.y = m.baseY;
+    if (!lens || !beam || !m.pivot) return;
+    lens.color.copy(HONEY);
+    beam.color.copy(HONEY);
+    beam.opacity = 0.45;
+    // Le faisceau part le long de +Z du pivot : lookAt l'oriente vers la trappe.
+    m.object.updateWorldMatrix(true, false);
+    m.pivot.rotation.set(0, 0, 0);
+    m.pivot.lookAt(target);
   }
 
   moodOf(index: number): MecheMood | undefined {

@@ -141,6 +141,18 @@ export interface Zone {
   switches: Switch[];
   nooks: Nook[];
   meches: MechePlacement[];
+  /** Trappe de la fin douce (Plancher seulement) : s'entrouvre au seuil ENDING_AT. */
+  trapdoor?: Trapdoor;
+}
+
+/** Trappe de la fin douce : modèle `trappe-fin` posé par son bas à `position`. */
+export interface Trapdoor {
+  position: Vec3;
+  rotation: Vec3;
+  /** Bord de la lumière : Bouli y roule pendant la séquence de fin. */
+  edge: Vec3;
+  /** Point d'arrivée (clé de `spawns`) quand la fin se déclenche dans une autre zone. */
+  spawn: string;
 }
 
 export const ZONE_FORMAT_VERSION = 1;
@@ -421,6 +433,17 @@ export function parseZone(raw: unknown, file = 'zone'): Zone {
       if (radius <= 0) r.fail(`${p}.radius doit être positif`);
       return { id: r.num(d.id, `${p}.id`), center: r.vec(d.center, `${p}.center`), radius };
     }),
+    ...(o.trapdoor !== undefined && {
+      trapdoor: ((): Trapdoor => {
+        const d = r.obj(o.trapdoor, 'trapdoor');
+        return {
+          position: r.vec(d.position, 'trapdoor.position'),
+          rotation: r.vec(d.rotation, 'trapdoor.rotation', ZERO),
+          edge: r.vec(d.edge, 'trapdoor.edge'),
+          spawn: r.str(d.spawn ?? 'default', 'trapdoor.spawn'),
+        };
+      })(),
+    }),
     meches: r.arr(o.meches, 'meches').map((raw, i): MechePlacement => {
       const p = `meches[${i}]`;
       const d = r.obj(raw, p);
@@ -450,6 +473,7 @@ export function parseZone(raw: unknown, file = 'zone'): Zone {
       if (b.requires !== undefined && b.requires === b.hiddenWhen) r.fail(`${what} : requires et hiddenWhen sur le même interrupteur « ${b.requires} » (jamais visible)`);
     }
   }
+  if (zone.trapdoor && !zone.spawns[zone.trapdoor.spawn]) r.fail(`trapdoor.spawn : point d'arrivée « ${zone.trapdoor.spawn} » introuvable`);
   const nookIds = new Set(zone.nooks.map((n) => n.id));
   if (nookIds.size !== zone.nooks.length) r.fail('recoin en double');
   if (nookIds.size > 0) {

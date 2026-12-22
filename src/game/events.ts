@@ -30,6 +30,8 @@ export interface GameEvents {
   'input:device': { device: 'keyboard' | 'gamepad'; moveKeys: string };
   /** Seuil de la fin douce atteint (la trappe s'entrouvre). */
   ending: { totalFound: number };
+  /** Bouli arrive sur la trappe encore fermée (avant la fin) : le HUD montre son étiquette. */
+  'trapdoor:near': Record<string, never>;
   /** Réglages changés dans le carnet (et une fois au démarrage). Déjà sauvegardés. */
   'settings:camera': CameraSettings;
   'settings:audio': AudioSettings;
